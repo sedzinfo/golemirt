@@ -78,7 +78,7 @@ this function should return the same result as catR::Pi(model="MGRM") \cr
       theta strongly on very discriminating items are affected \cr
       adding the same constant to the b_j and to the c_k of a block leaves every \cr
       probability unchanged so a constraint is needed \cr
-      Muraki centres the c_k of each block at zero while mirt sets b_j=0 for the \cr
+      Muraki centers the c_k of each block at zero while mirt sets b_j=0 for the \cr
       first item of each block and both give the same probabilities
 }
 \examples{

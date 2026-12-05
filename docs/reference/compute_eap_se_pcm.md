@@ -60,7 +60,7 @@ pass the EAP estimate as theta to obtain the posterior standard
 deviation\
 any other value returns the posterior root mean squared deviation around
 it\
-so the curve is minimised at the EAP estimate
+so the curve is minimized at the EAP estimate
 
 ## Examples
 

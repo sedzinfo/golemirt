@@ -4,7 +4,7 @@
 #' Plot category response curves
 #'
 #' Draws the probability of each response category against ability, as in the
-#' single-trait tabs of the Models menu: one coloured line per category with a
+#' single-trait tabs of the Models menu: one colored line per category with a
 #' marker at every ability, a gray line at a probability of 0.5, and a legend
 #' in which a click hides or shows a curve.
 #'
@@ -83,7 +83,7 @@ plot_tirt <- function(eta, p) {
 #' Plot a surface over the ability plane
 #'
 #' Draws a matrix from \code{\link{prob_mirt}()} or \code{\link{info_mirt}()}
-#' as an interactive 3-D surface, coloured from purple (low) to yellow (high),
+#' as an interactive 3-D surface, colored from purple (low) to yellow (high),
 #' that can be rotated and zoomed with the mouse.
 #'
 #' @param theta1,theta2 Abilities on the two dimensions.
@@ -125,7 +125,7 @@ plot_mirt_surface <- function(theta1, theta2, z, xlab = NULL, ylab = NULL, zlab 
 #' Plot the contours of a two-dimensional item
 #'
 #' Draws the response surface of \code{\link{prob_mirt}()} seen from above, as
-#' labelled contour lines of equal probability, with the zero lines of both
+#' labeled contour lines of equal probability, with the zero lines of both
 #' axes, a thick line at one probability (usually halfway between the
 #' asymptotes) and, optionally, the item vector as a blue arrow. Both axes have
 #' the same scale, so the angle of the arrow is true.
@@ -308,9 +308,9 @@ plot_loglik_surface <- function(loglik, a = attr(loglik, "a"), b = attr(loglik, 
 #' Plot log-likelihood surfaces for several lower asymptotes
 #'
 #' Draws one surface from \code{\link{loglik_surface}()} for each assumed lower
-#' asymptote (guessing value), in different colours on one vertical scale, each
+#' asymptote (guessing value), in different colors on one vertical scale, each
 #' with a dot at its highest point. The legend gives the guessing value of each
-#' colour, and a click on an entry hides or shows that surface.
+#' color, and a click on an entry hides or shows that surface.
 #'
 #' @param surfaces List of log-likelihood matrices, one for each value of
 #'   \code{guesses}, on the same grids.
@@ -515,7 +515,7 @@ plot_eap_combined <- function(estimate) {
 #'
 #' An interactive \code{plotly} chart in two panels side by side: the
 #' standardized ability estimate and its standard error after each answer, across the
-#' whole test, one colour per scale. Hovering a point shows the statement and the
+#' whole test, one color per scale. Hovering a point shows the statement and the
 #' answer; a dashed line marks the standard error at which a scale stops.
 #'
 #' @param s A CAT session with at least one answer (see \code{\link{cat_start}}).
@@ -532,7 +532,7 @@ plot_eap_combined <- function(estimate) {
 plot_cat_trajectory <- function(s) {
   log <- s$log
   if (!nrow(log)) stop("no answers yet", call. = FALSE)
-  # Okabe-Ito colours, readable on light and dark and for colour-blind readers
+  # Okabe-Ito colors, readable on light and dark and for color-blind readers
   palette <- c("#0072B2", "#E69F00", "#009E73", "#CC79A7", "#D55E00", "#56B4E9", "#F0E442", "#999999")
   colours <- stats::setNames(rep_len(palette, length(s$scales)), s$scales)
   # dark mode: dark_mode.css lightens the text and grid of every chart

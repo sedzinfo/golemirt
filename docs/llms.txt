@@ -334,7 +334,7 @@ packages, which golemirt brings together as one golem app:
 
 - consolidating the IRT models and estimation methods into a single
   interface
-- rebuilding the visualisations with Plotly for interactivity
+- rebuilding the visualizations with Plotly for interactivity
 - adding further IRT models
 - improving the user interface
 

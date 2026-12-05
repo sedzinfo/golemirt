@@ -22,7 +22,7 @@
 #   a1, ak0..akK, d0..dK     Rasch with more than two categories (partial credit) and nominal
 #   prior_mean, prior_sd     mean and sd of the latent trait of the scale (default 0 and 1;
 #                            mirt estimates the sd for rsm and Rasch)
-# The engines take the catR parameterisation, so every row is converted, model by model
+# The engines take the catR parameterization, so every row is converted, model by model
 # (all checked against mirt::probtrace to 1e-15):
 #   graded   a = a1, b_k = -d_k / a1                       -> GRM
 #   Rasch    delta_t = d_(t-1) - d_t                       -> PCM

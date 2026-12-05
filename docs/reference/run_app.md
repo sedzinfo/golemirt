@@ -111,7 +111,7 @@ the other models are given in their sections.
 
 The five tabs on a single trait, Rasch-4PL to NRM, share a layout. A
 Scaling Constant choice sets \\D\\ to 1 (the default) or 1.702. The
-ability axis runs from -6 to 6, so a curve centred beyond that range,
+ability axis runs from -6 to 6, so a curve centered beyond that range,
 which most location sliders allow (they reach -10 and 10), moves out of
 view. The plots have a marker at every 0.1 of ability: hovering shows
 the values, clicking a legend entry hides or shows its curve, and the
@@ -198,7 +198,7 @@ sum is 0, so that category 1 has the numerator 1.
   0.75, which the sliders round to one decimal).
 
 - **Plot:** the probabilities of the five categories, \\P(X = 1 \mid
-  \theta)\\ to \\P(X = 5 \mid \theta)\\, one coloured curve each. The
+  \theta)\\ to \\P(X = 5 \mid \theta)\\, one colored curve each. The
   title reads Partial Credit Model (Masters, 1982) when \\a = 1\\ and
   Generalized Partial Credit Model (Muraki, 1992) otherwise. A
   discrimination of 0 is rejected with a message in place of the plot.
@@ -240,7 +240,7 @@ P^\*\_{m-1}(\theta) - P^\*\_m(\theta)\\ for \\m = 1, \ldots, 5\\, with
   none.
 
 - **Plot:** \\P(X = 1 \mid \theta)\\ to \\P(X = 5 \mid \theta)\\, one
-  coloured curve each, titled Graded Response Model.
+  colored curve each, titled Graded Response Model.
 
 Each difficulty \\\delta_k\\ is the ability at which a response above
 category \\k\\ becomes as likely as not. Only the first and the last can
@@ -269,10 +269,10 @@ the same for all items that share a response scale.
   the four thresholds (-10 to 10; defaults -1, -0.4, 0.4 and 1).
 
 - **Plot:** \\P(X = 1 \mid \theta)\\ to \\P(X = 5 \mid \theta)\\, one
-  coloured curve each. The title reads Rating Scale Model
-  (Andrich, 1978) when \\a = 1\\ and Generalized Rating Scale Model
-  (Muraki, 1990) otherwise. A discrimination of 0 is rejected with a
-  message in place of the plot.
+  colored curve each. The title reads Rating Scale Model (Andrich, 1978)
+  when \\a = 1\\ and Generalized Rating Scale Model (Muraki, 1990)
+  otherwise. A discrimination of 0 is rejected with a message in place
+  of the plot.
 
 Adjacent curves \\k\\ and \\k + 1\\ cross at \\\theta = \delta +
 \tau_k\\. Changing the difficulty shifts all five curves along the
@@ -283,7 +283,7 @@ discrimination sets how peaked the curves are.
 ## NRM
 
 Category response curves of an item with five unordered categories,
-labelled a to e, under the nominal response model (NRM). Category a is
+labeled a to e, under the nominal response model (NRM). Category a is
 the reference category, whose exponent is fixed at 0, and each of the
 other four categories has its own discrimination \\\alpha_k\\ (written
 with a Greek letter here, to avoid confusion with category a) and
@@ -299,7 +299,7 @@ intercept.
   the \\j\\-th category after a: 1 to b, 2 to c, 3 to d and 4 to e.
 
 - **Plot:** \\P(X = a \mid \theta)\\ to \\P(X = e \mid \theta)\\, one
-  coloured curve each, titled Nominal Response Model, with a note on a
+  colored curve each, titled Nominal Response Model, with a note on a
   second, smaller line of the title that Baker's (1992)
   reparameterization is used.
 
@@ -349,7 +349,7 @@ formula, with these functions and controls:
   and each \\\beta = \lambda / \sqrt{\psi_i + \psi_k}\\; with their
   defaults, both sub-tabs show \\\Phi(0.5 \eta)\\.
 
-- **Range:** each sub-tab also has a slider labelled \\\eta\\ (1 to 100,
+- **Range:** each sub-tab also has a slider labeled \\\eta\\ (1 to 100,
   default 6) that sets no parameter: it sets the range of the horizontal
   axis, from \\-\eta\\ to \\\eta\\.
 
@@ -380,28 +380,28 @@ other. Here \\a_1\\ and \\a_2\\ are the discriminations, \\\delta_1\\
 and \\\delta_2\\ the locations on the two dimensions, and \\c\\ and
 \\d\\ the lower and upper asymptotes.
 
-- **Controls:** a choice labelled Item Response Function, which sets the
+- **Controls:** a choice labeled Item Response Function, which sets the
   scaling constant of the logistic function: Logistic gives \\D = 1\\,
   and Normal ogive approximation (the default) gives \\D = 1.702\\,
   which makes the logistic curve almost identical to the normal ogive;
   whether the model is compensatory (Yes, the default, or No); the
-  item's location on each dimension, labelled \\\theta_1\\ location and
+  item's location on each dimension, labeled \\\theta_1\\ location and
   \\\theta_2\\ location (-10 to 10, default 0); its discrimination on
-  each dimension, labelled \\\theta_1\\ discrimination and \\\theta_2\\
+  each dimension, labeled \\\theta_1\\ discrimination and \\\theta_2\\
   discrimination (-10 to 10, default 1; a value of 0 is rejected with a
   message); the lower asymptote \\c\\ (0 to 0.4 in steps of 0.1,
   default 0) and the upper asymptote \\d\\ (0 to 1, default 1); and
-  optional names for the two dimensions. The axes are labelled
+  optional names for the two dimensions. The axes are labeled
   \\\theta_1\\ and \\\theta_2\\, and a name typed in is shown in front
   of the symbol, for example Math (\\\theta_1\\).
 
 - **Item Response Surface sub-tab:** \\P(\theta_1, \theta_2)\\ as an
-  interactive 3-D surface, coloured from purple (low) to yellow (high
+  interactive 3-D surface, colored from purple (low) to yellow (high
   probability), with P(Y = 1) from 0 to 1 on the vertical axis; drag it
   to rotate it.
 
 - **Contour Plot sub-tab:** the same surface seen from above, as contour
-  lines of equal probability, each labelled with its probability;
+  lines of equal probability, each labeled with its probability;
   hovering shows the abilities and the probability under the pointer. A
   slider sets the approximate number of contour levels (10 to 100,
   default 10). Black lines mark \\\theta_1 = 0\\ and \\\theta_2 = 0\\,
@@ -504,8 +504,8 @@ guessing values, 0.05, 0.10, ..., 0.60.
   and location.
 
 - **Plot:** the twelve surfaces drawn over each other in different
-  colours, each with a dot at its highest point; the legend gives the
-  guessing value of each colour, and clicking an entry hides or shows
+  colors, each with a dot at its highest point; the legend gives the
+  guessing value of each color, and clicking an entry hides or shows
   that surface. All surfaces share one vertical scale.
 
 ## EAP-MAP Rasch
@@ -570,7 +570,7 @@ adapted from catR, and give the same results as catR.
   correct option is highlighted.
 
 - **Plot:** the standardized ability estimate and its standard error
-  after every answer, one colour per scale, with the stopping threshold
+  after every answer, one color per scale, with the stopping threshold
   as a dashed line; hovering a point shows the item and the answer
   ([`plot_cat_trajectory()`](https://sedzinfo.github.io/golemirt/reference/plot_cat_trajectory.md)).
 
@@ -586,7 +586,7 @@ CRAN at <https://cran.r-project.org/package=irtDemo>; the title of the
 app, IRT Models and Estimation based on irtDemo, reflects this origin.
 Dimitrios Zacharatos modified and expanded them in the modelsirt and
 mleirt packages, which this package brings together: he consolidated the
-IRT models into a single interface, rebuilt the visualisations with
+IRT models into a single interface, rebuilt the visualizations with
 Plotly for interactivity, added further IRT models and improved the user
 interface. Special thanks to Kostas Maistrelis
 (<https://github.com/maisk>) for contributing the implementation of the

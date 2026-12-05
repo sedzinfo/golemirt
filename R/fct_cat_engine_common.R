@@ -1,7 +1,7 @@
 # Ported unchanged from the cat_irt_eap tutorials (sedzinfo/vignettes, quarto/cat_irt_eap/R/cat_eap_common.R).
 # Only the roxygen examples were changed: they run only when catR is installed.
 ##########################################################################################
-# CATR ACKNOWLEDGEMENT
+# CATR ACKNOWLEDGMENT
 ##########################################################################################
 # integrate_cat in this file is adapted from integrate.catR of the catR package
 # version 3.17 by David Magis Gilles Raiche and Juan Ramon Barrada

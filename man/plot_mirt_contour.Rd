@@ -37,7 +37,7 @@ A \code{plotly} object.
 }
 \description{
 Draws the response surface of \code{\link{prob_mirt}()} seen from above, as
-labelled contour lines of equal probability, with the zero lines of both
+labeled contour lines of equal probability, with the zero lines of both
 axes, a thick line at one probability (usually halfway between the
 asymptotes) and, optionally, the item vector as a blue arrow. Both axes have
 the same scale, so the angle of the arrow is true.

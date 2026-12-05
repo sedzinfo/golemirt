@@ -34,7 +34,7 @@ this function should return the same result as \cr
       function takes the first \cr
       with randomesque above 1 catR also keeps every item tied with the last one kept \cr
       so it can draw from more than randomesque items \cr
-      under the graded response model there is no nearest neighbour shortcut because \cr
+      under the graded response model there is no nearest neighbor shortcut because \cr
       the information curves differ in height and shape so the information of every \cr
       available item has to be computed at theta \cr
       an item with a large alpha_j whose thresholds cover the current theta wins most \cr

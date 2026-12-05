@@ -14,7 +14,7 @@ mod_nrm_server(id)
 None. Called for its side effect of registering the module server.
 }
 \description{
-Plots the category response curves of \code{\link{prob_nrm}()}, labelled
+Plots the category response curves of \code{\link{prob_nrm}()}, labeled
 a to e, with a note on Baker's (1992) reparameterization under the title.
 }
 \examples{

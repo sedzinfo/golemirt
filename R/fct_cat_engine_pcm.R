@@ -1,7 +1,7 @@
 # Ported unchanged from the cat_irt_eap tutorials (sedzinfo/vignettes, quarto/cat_irt_eap/R/cat_eap_pcm.R).
 # Only the roxygen examples were changed: they run only when catR is installed.
 ##########################################################################################
-# CATR ACKNOWLEDGEMENT
+# CATR ACKNOWLEDGMENT
 ##########################################################################################
 # the response probability item information likelihood and EAP functions in this file
 # are adapted from the source code of the catR package version 3.17 by David Magis
@@ -311,7 +311,7 @@ compute_eap_pcm<-function (bank,x,D=1,priorPar=c(0,1),lower=-4,upper=4,nqp=33) {
 #' @note this function should return the same result as catR::eapSem(model="PCM") \cr
 #'       pass the EAP estimate as theta to obtain the posterior standard deviation \cr
 #'       any other value returns the posterior root mean squared deviation around it \cr
-#'       so the curve is minimised at the EAP estimate
+#'       so the curve is minimized at the EAP estimate
 #' @export
 #' @examplesIf requireNamespace("catR", quietly = TRUE)
 #' bank<-matrix(c(-1.853,-2.214,-0.936,-1.508,-0.412,

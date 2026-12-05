@@ -105,7 +105,7 @@ theta strongly on very discriminating items are affected\
 adding the same constant to the b_j and to the c_k of a block leaves
 every\
 probability unchanged so a constraint is needed\
-Muraki centres the c_k of each block at zero while mirt sets b_j=0 for
+Muraki centers the c_k of each block at zero while mirt sets b_j=0 for
 the\
 first item of each block and both give the same probabilities
 

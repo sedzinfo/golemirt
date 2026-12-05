@@ -1,7 +1,7 @@
 # Ported unchanged from the cat_irt_eap tutorials (sedzinfo/vignettes, quarto/cat_irt_eap/R/cat_eap_dichotomous.R).
 # Only the roxygen examples were changed: they run only when catR is installed.
 ##########################################################################################
-# CATR ACKNOWLEDGEMENT
+# CATR ACKNOWLEDGMENT
 ##########################################################################################
 # the response probability item information likelihood and EAP functions in this file
 # are adapted from the source code of the catR package version 3.17 by David Magis

@@ -277,7 +277,7 @@ golemirt is written and maintained by **Dimitrios Zacharatos**.
 Its plots started from the [irtDemo](https://cran.r-project.org/package=irtDemo) package on CRAN by **Wes Bonifay** and **Metin Bulus** (Bulus & Bonifay, 2022). Dimitrios Zacharatos modified and expanded them in the modelsirt and mleirt packages, which golemirt brings together as one golem app:
 
 - consolidating the IRT models and estimation methods into a single interface
-- rebuilding the visualisations with Plotly for interactivity
+- rebuilding the visualizations with Plotly for interactivity
 - adding further IRT models
 - improving the user interface
 

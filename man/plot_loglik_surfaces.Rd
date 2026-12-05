@@ -25,9 +25,9 @@ A \code{plotly} object.
 }
 \description{
 Draws one surface from \code{\link{loglik_surface}()} for each assumed lower
-asymptote (guessing value), in different colours on one vertical scale, each
+asymptote (guessing value), in different colors on one vertical scale, each
 with a dot at its highest point. The legend gives the guessing value of each
-colour, and a click on an entry hides or shows that surface.
+color, and a click on an entry hides or shows that surface.
 }
 \examples{
 set.seed(1)

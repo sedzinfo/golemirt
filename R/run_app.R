@@ -36,7 +36,7 @@
 #'
 #' The five tabs on a single trait, Rasch-4PL to NRM, share a layout. A Scaling Constant
 #' choice sets \eqn{D} to 1 (the default) or 1.702. The ability axis runs from -6 to 6, so a
-#' curve centred beyond that range, which most location sliders allow (they reach -10 and 10),
+#' curve centered beyond that range, which most location sliders allow (they reach -10 and 10),
 #' moves out of view. The plots have a marker at every 0.1 of ability: hovering shows the
 #' values, clicking a legend entry hides or shows its curve, and the plot can be zoomed and
 #' panned. A horizontal gray line marks a probability of 0.5, and the vertical line at 0 is the
@@ -105,7 +105,7 @@
 #'     decimal).
 #'   \item \strong{Plot:} the probabilities of the five categories,
 #'     \eqn{P(X = 1 \mid \theta)}{P(X = 1 | theta)} to
-#'     \eqn{P(X = 5 \mid \theta)}{P(X = 5 | theta)}, one coloured curve each. The title reads
+#'     \eqn{P(X = 5 \mid \theta)}{P(X = 5 | theta)}, one colored curve each. The title reads
 #'     Partial Credit Model (Masters, 1982) when \eqn{a = 1} and Generalized Partial Credit
 #'     Model (Muraki, 1992) otherwise. A discrimination of 0 is rejected with a message in
 #'     place of the plot.
@@ -141,7 +141,7 @@
 #'     boundary curve is flat at 0.5, so categories 1 and 5 each get probability 0.5 and the
 #'     middle categories none.
 #'   \item \strong{Plot:} \eqn{P(X = 1 \mid \theta)}{P(X = 1 | theta)} to
-#'     \eqn{P(X = 5 \mid \theta)}{P(X = 5 | theta)}, one coloured curve each, titled Graded
+#'     \eqn{P(X = 5 \mid \theta)}{P(X = 5 | theta)}, one colored curve each, titled Graded
 #'     Response Model.
 #' }
 #' Each difficulty \eqn{\delta_k}{delta_k} is the ability at which a response above category
@@ -164,7 +164,7 @@
 #'     default 1); the difficulty \eqn{\delta}{delta} (-10 to 10, default 0); and the four
 #'     thresholds (-10 to 10; defaults -1, -0.4, 0.4 and 1).
 #'   \item \strong{Plot:} \eqn{P(X = 1 \mid \theta)}{P(X = 1 | theta)} to
-#'     \eqn{P(X = 5 \mid \theta)}{P(X = 5 | theta)}, one coloured curve each. The title reads
+#'     \eqn{P(X = 5 \mid \theta)}{P(X = 5 | theta)}, one colored curve each. The title reads
 #'     Rating Scale Model (Andrich, 1978) when \eqn{a = 1} and Generalized Rating Scale Model
 #'     (Muraki, 1990) otherwise. A discrimination of 0 is rejected with a message in place of
 #'     the plot.
@@ -175,7 +175,7 @@
 #' set the spacing of the crossings around the difficulty, and the discrimination sets how
 #' peaked the curves are.
 #' @section NRM:
-#' Category response curves of an item with five unordered categories, labelled a to e, under
+#' Category response curves of an item with five unordered categories, labeled a to e, under
 #' the nominal response model (NRM). Category a is the reference category, whose exponent is
 #' fixed at 0, and each of the other four categories has its own discrimination
 #' \eqn{\alpha_k}{alpha_k} (written with a Greek letter here, to avoid confusion with
@@ -189,7 +189,7 @@
 #'     Discrimination \eqn{j} and difficulty \eqn{j} belong to the \eqn{j}-th category after
 #'     a: 1 to b, 2 to c, 3 to d and 4 to e.
 #'   \item \strong{Plot:} \eqn{P(X = a \mid \theta)}{P(X = a | theta)} to
-#'     \eqn{P(X = e \mid \theta)}{P(X = e | theta)}, one coloured curve each, titled Nominal
+#'     \eqn{P(X = e \mid \theta)}{P(X = e | theta)}, one colored curve each, titled Nominal
 #'     Response Model, with a note on a second, smaller line of the title that Baker's (1992)
 #'     reparameterization is used.
 #' }
@@ -232,7 +232,7 @@
 #'     \eqn{\alpha = -\gamma / \sqrt{\psi_i + \psi_k}}{alpha = -gamma / sqrt(psi_i + psi_k)}
 #'     and each \eqn{\beta = \lambda / \sqrt{\psi_i + \psi_k}}{beta = lambda / sqrt(psi_i + psi_k)};
 #'     with their defaults, both sub-tabs show \eqn{\Phi(0.5 \eta)}{Phi(0.5 * eta)}.
-#'   \item \strong{Range:} each sub-tab also has a slider labelled \eqn{\eta}{eta} (1 to 100,
+#'   \item \strong{Range:} each sub-tab also has a slider labeled \eqn{\eta}{eta} (1 to 100,
 #'     default 6) that sets no parameter: it sets the range of the horizontal axis, from
 #'     \eqn{-\eta}{-eta} to \eqn{\eta}{eta}.
 #'   \item \strong{Plot:} the probability, from 0 to 1, against \eqn{\eta}{eta}: a single
@@ -256,23 +256,23 @@
 #' \eqn{\delta_2}{delta_2} the locations on the two dimensions, and \eqn{c} and \eqn{d} the
 #' lower and upper asymptotes.
 #' \itemize{
-#'   \item \strong{Controls:} a choice labelled Item Response Function, which sets the scaling
+#'   \item \strong{Controls:} a choice labeled Item Response Function, which sets the scaling
 #'     constant of the logistic function: Logistic gives \eqn{D = 1}, and Normal ogive
 #'     approximation (the default) gives \eqn{D = 1.702}, which makes the logistic curve almost
 #'     identical to the normal ogive; whether the model is compensatory (Yes, the
-#'     default, or No); the item's location on each dimension, labelled
+#'     default, or No); the item's location on each dimension, labeled
 #'     \eqn{\theta_1}{theta1} location and \eqn{\theta_2}{theta2} location (-10 to 10, default
-#'     0); its discrimination on each dimension, labelled \eqn{\theta_1}{theta1} discrimination
+#'     0); its discrimination on each dimension, labeled \eqn{\theta_1}{theta1} discrimination
 #'     and \eqn{\theta_2}{theta2} discrimination (-10 to 10, default 1; a value of 0 is rejected
 #'     with a message); the lower asymptote \eqn{c} (0 to 0.4 in steps of 0.1, default 0)
 #'     and the upper asymptote \eqn{d} (0 to 1, default 1); and optional names for the two
-#'     dimensions. The axes are labelled \eqn{\theta_1}{theta1} and \eqn{\theta_2}{theta2}, and a
+#'     dimensions. The axes are labeled \eqn{\theta_1}{theta1} and \eqn{\theta_2}{theta2}, and a
 #'     name typed in is shown in front of the symbol, for example Math (\eqn{\theta_1}{theta1}).
 #'   \item \strong{Item Response Surface sub-tab:} \eqn{P(\theta_1, \theta_2)}{P(theta1, theta2)}
-#'     as an interactive 3-D surface, coloured from purple (low) to yellow (high probability),
+#'     as an interactive 3-D surface, colored from purple (low) to yellow (high probability),
 #'     with P(Y = 1) from 0 to 1 on the vertical axis; drag it to rotate it.
 #'   \item \strong{Contour Plot sub-tab:} the same surface seen from above, as contour lines of
-#'     equal probability, each labelled with its probability; hovering shows the abilities and
+#'     equal probability, each labeled with its probability; hovering shows the abilities and
 #'     the probability under the pointer. A slider sets the approximate number of contour
 #'     levels (10 to 100, default 10). Black lines mark \eqn{\theta_1 = 0}{theta1 = 0} and
 #'     \eqn{\theta_2 = 0}{theta2 = 0}, and both axes have the same scale. A thick line marks
@@ -351,9 +351,9 @@
 #' \itemize{
 #'   \item \strong{Controls:} the true lower asymptote (0.05 to 0.60), discrimination and
 #'     location.
-#'   \item \strong{Plot:} the twelve surfaces drawn over each other in different colours,
+#'   \item \strong{Plot:} the twelve surfaces drawn over each other in different colors,
 #'     each with a dot at its highest point; the legend gives the guessing value of each
-#'     colour, and clicking an entry hides or shows that surface. All surfaces share one
+#'     color, and clicking an entry hides or shows that surface. All surfaces share one
 #'     vertical scale.
 #' }
 #' @section EAP-MAP Rasch:
@@ -405,7 +405,7 @@
 #'     item whose text is not public, such as those of SAT12, the correct option is
 #'     highlighted.
 #'   \item \strong{Plot:} the standardized ability estimate and its standard error after
-#'     every answer, one colour per scale, with the stopping threshold as a dashed line;
+#'     every answer, one color per scale, with the stopping threshold as a dashed line;
 #'     hovering a point shows the item and the answer
 #'     (\code{\link{plot_cat_trajectory}()}).
 #'   \item \strong{Tables:} the progress of each scale (items answered, estimate, standard
@@ -417,7 +417,7 @@
 #' \url{https://cran.r-project.org/package=irtDemo}; the title of the app, IRT Models and
 #' Estimation based on irtDemo, reflects this origin. Dimitrios Zacharatos modified and expanded
 #' them in the modelsirt and mleirt packages, which this package brings together: he
-#' consolidated the IRT models into a single interface, rebuilt the visualisations with Plotly
+#' consolidated the IRT models into a single interface, rebuilt the visualizations with Plotly
 #' for interactivity, added further IRT models and improved the user interface. Special thanks
 #' to Kostas Maistrelis (\url{https://github.com/maisk}) for contributing the implementation of
 #' the Thurstonian IRT curves.

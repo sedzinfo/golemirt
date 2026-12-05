@@ -32,7 +32,7 @@ A \code{plotly} object.
 }
 \description{
 Draws the probability of each response category against ability, as in the
-single-trait tabs of the Models menu: one coloured line per category with a
+single-trait tabs of the Models menu: one colored line per category with a
 marker at every ability, a gray line at a probability of 0.5, and a legend
 in which a click hides or shows a curve.
 }

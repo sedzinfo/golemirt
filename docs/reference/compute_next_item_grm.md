@@ -48,7 +48,7 @@ function takes the first\
 with randomesque above 1 catR also keeps every item tied with the last
 one kept\
 so it can draw from more than randomesque items\
-under the graded response model there is no nearest neighbour shortcut
+under the graded response model there is no nearest neighbor shortcut
 because\
 the information curves differ in height and shape so the information of
 every\

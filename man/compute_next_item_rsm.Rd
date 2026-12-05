@@ -32,7 +32,7 @@ this function should return the same result as \cr
       randomesque is 1 \cr
       under the rating scale model this is equivalent to picking the item whose \cr
       lambdaj sits closest to theta because all information curves are identical \cr
-      in shape so the maximum is a pure nearest neighbour lookup on lambdaj
+      in shape so the maximum is a pure nearest neighbor lookup on lambdaj
 }
 \examples{
 \dontshow{if (requireNamespace("catR", quietly = TRUE)) withAutoprint(\{ # examplesIf}

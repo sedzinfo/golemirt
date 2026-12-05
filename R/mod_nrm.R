@@ -41,7 +41,7 @@ mod_nrm_ui <- function(id) {
 ##########################################################################################
 #' NRM module - server
 #'
-#' Plots the category response curves of \code{\link{prob_nrm}()}, labelled
+#' Plots the category response curves of \code{\link{prob_nrm}()}, labeled
 #' a to e, with a note on Baker's (1992) reparameterization under the title.
 #'
 #' @param id Character. Module namespace id, must match the id used in

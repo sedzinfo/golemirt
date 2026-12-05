@@ -55,7 +55,7 @@ axis_title <- function(name, symbol) {
 #' the whole width of the plot.
 #'
 #' @param y Height of the line, in the units of the y axis.
-#' @param color Colour of the line.
+#' @param color Color of the line.
 #'
 #' @return A list describing a plotly line shape.
 #'
@@ -75,7 +75,7 @@ hline_shape <- function(y, color = "gray") {
 #' the whole height of the plot.
 #'
 #' @param x Position of the line, in the units of the x axis.
-#' @param color Colour of the line.
+#' @param color Color of the line.
 #' @param dash Line style: \code{"solid"}, \code{"dot"}, \code{"dash"}, ...
 #'
 #' @return A list describing a plotly line shape.
@@ -90,9 +90,9 @@ vline_shape <- function(x, color, dash = "solid") {
 ##########################################################################################
 #
 ##########################################################################################
-#' Colours of the response categories
+#' Colors of the response categories
 #'
-#' The first colours of the ColorBrewer Set2 palette, which plotly uses by
+#' The first colors of the ColorBrewer Set2 palette, which plotly uses by
 #' default for a few categories; naming them avoids the warning plotly gives
 #' when a plot has fewer than three categories.
 #'

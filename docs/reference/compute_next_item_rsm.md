@@ -46,7 +46,7 @@ under the rating scale model this is equivalent to picking the item
 whose\
 lambdaj sits closest to theta because all information curves are
 identical\
-in shape so the maximum is a pure nearest neighbour lookup on lambdaj
+in shape so the maximum is a pure nearest neighbor lookup on lambdaj
 
 ## Examples
 

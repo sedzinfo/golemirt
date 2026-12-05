@@ -33,7 +33,7 @@ A \code{plotly} object.
 }
 \description{
 Draws a matrix from \code{\link{prob_mirt}()} or \code{\link{info_mirt}()}
-as an interactive 3-D surface, coloured from purple (low) to yellow (high),
+as an interactive 3-D surface, colored from purple (low) to yellow (high),
 that can be rotated and zoomed with the mouse.
 }
 \examples{

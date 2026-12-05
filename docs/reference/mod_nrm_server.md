@@ -2,7 +2,7 @@
 
 Plots the category response curves of
 [`prob_nrm()`](https://sedzinfo.github.io/golemirt/reference/prob_nrm.md),
-labelled a to e, with a note on Baker's (1992) reparameterization under
+labeled a to e, with a note on Baker's (1992) reparameterization under
 the title.
 
 ## Usage
