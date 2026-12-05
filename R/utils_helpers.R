@@ -101,24 +101,6 @@ category_colours <- c("#66C2A5", "#FC8D62", "#8DA0CB", "#E78AC3", "#A6D854")
 ##########################################################################################
 #
 ##########################################################################################
-#' Credit line of a tab
-#'
-#' The line under the navigation bar that credits the author of a tab.
-#'
-#' @param text Character, the credit.
-#'
-#' @return An \code{h4} tag.
-#'
-#' @noRd
-#'
-#' @examples
-#' credit_line("by Metin Bulus")
-credit_line <- function(text) {
-  h4(text, style = "margin: 10px 0 20px;")
-}
-##########################################################################################
-#
-##########################################################################################
 #' Escape text for html
 #'
 #' For texts that go where html is read, such as plotly hover and legend text, which
