@@ -52,6 +52,6 @@ bank<-matrix(c(0.614,0.782,0.297,1.036,0.521,
              dimnames=list(c(1,2,3,4,5),
                            c("alpha1","c1","alpha2","c2","alpha3","c3","alpha4","c4")))
 catR::nextItem(bank,model="NRM",theta=0,criterion="MFI") # with catR installed
-compute_next_item_nrm(theta=0,bank)
+compute_next_item_nrm(theta=0,bank=bank)
 \dontshow{\}) # examplesIf}
 }

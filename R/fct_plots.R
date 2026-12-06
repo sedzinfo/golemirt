@@ -24,9 +24,11 @@
 #'
 #' @examples
 #' theta <- seq(-6, 6, by = 0.1)
-#' plot_category_curves(theta, prob_grm(theta), "Graded Response Model")
-#' p <- prob_4pl(theta, c = 0.2)
-#' plot_category_curves(theta, cbind("1" = p, "0" = 1 - p), "3PL Model", ylab = "P(x)")
+#' plot_category_curves(theta = theta, probs = prob_grm(theta = theta),
+#'                      title = "Graded Response Model")
+#' p <- prob_4pl(theta = theta, c = 0.2)
+#' plot_category_curves(theta = theta, probs = cbind("1" = p, "0" = 1 - p),
+#'                      title = "3PL Model", ylab = "P(x)")
 plot_category_curves <- function(theta, probs, title = "", subtitle = NULL, ylab = "P(X=m|theta)") {
   labels <- paste0("P(X=", colnames(probs), "|theta)")
   curves <- data.frame(
@@ -68,7 +70,7 @@ plot_category_curves <- function(theta, probs, title = "", subtitle = NULL, ylab
 #'
 #' @examples
 #' eta <- seq(-6, 6, by = 0.1)
-#' plot_tirt(eta, prob_tirt(eta))
+#' plot_tirt(eta = eta, p = prob_tirt(eta = eta))
 plot_tirt <- function(eta, p) {
   plotly::plot_ly(x = eta, y = p, type = "scatter", mode = "lines+markers") |>
     plotly::layout(
@@ -100,8 +102,8 @@ plot_tirt <- function(eta, p) {
 #'
 #' @examples
 #' theta <- seq(-4, 4, length.out = 50)
-#' plot_mirt_surface(theta, theta, prob_mirt(theta, theta))
-#' plot_mirt_surface(theta, theta, info_mirt(theta, theta),
+#' plot_mirt_surface(theta1 = theta, theta2 = theta, z = prob_mirt(theta1 = theta, theta2 = theta))
+#' plot_mirt_surface(theta1 = theta, theta2 = theta, z = info_mirt(theta1 = theta, theta2 = theta),
 #'   zlab = "Information", zrange = NULL, eye = list(x = -1.5, y = 1.5, z = 1.5)
 #' )
 plot_mirt_surface <- function(theta1, theta2, z, xlab = NULL, ylab = NULL, zlab = "P(Y=1)",
@@ -147,7 +149,8 @@ plot_mirt_surface <- function(theta1, theta2, z, xlab = NULL, ylab = NULL, zlab 
 #'
 #' @examples
 #' theta <- seq(-4, 4, length.out = 50)
-#' plot_mirt_contour(theta, theta, prob_mirt(theta, theta), level = 0.5, arrow = item_vector())
+#' plot_mirt_contour(theta1 = theta, theta2 = theta, z = prob_mirt(theta1 = theta, theta2 = theta),
+#'                   level = 0.5, arrow = item_vector())
 plot_mirt_contour <- function(theta1, theta2, z, nlevels = 10, level = NULL, arrow = NULL,
                               xlab = NULL, ylab = NULL) {
   if (is.null(xlab)) xlab <- "\u{03b8}1"
@@ -209,7 +212,8 @@ plot_mirt_contour <- function(theta1, theta2, z, nlevels = 10, level = NULL, arr
 #' @export
 #'
 #' @examples
-#' plot_newton_raphson(newton_raphson_rasch(response_pattern(2), iterations = 2))
+#' nr <- newton_raphson_rasch(responses = response_pattern(score = 2), iterations = 2)
+#' plot_newton_raphson(nr = nr)
 plot_newton_raphson <- function(nr) {
   step <- nr$steps[nrow(nr$steps), ]
   label_start <- "\u03b8\u0302<sup>0</sup>"
@@ -278,7 +282,8 @@ plot_newton_raphson <- function(nr) {
 #' @examples
 #' set.seed(1)
 #' theta <- seq(-3, 3, length.out = 50)
-#' plot_loglik_surface(loglik_surface(simulate_responses(theta, a = 1, b = -0.5), theta))
+#' responses <- simulate_responses(theta = theta, a = 1, b = -0.5)
+#' plot_loglik_surface(loglik = loglik_surface(responses = responses, theta = theta))
 plot_loglik_surface <- function(loglik, a = attr(loglik, "a"), b = attr(loglik, "b")) {
   top <- surface_maximum(loglik, a, b)
   plotly::plot_ly() |>
@@ -327,9 +332,10 @@ plot_loglik_surface <- function(loglik, a = attr(loglik, "a"), b = attr(loglik, 
 #' theta <- seq(-3, 3, length.out = 50)
 #' grid <- seq(-3, 3, by = 0.15)
 #' guesses <- c(0.1, 0.3, 0.5)
-#' responses <- simulate_responses(theta, a = 1, b = -0.5, c = 0.4)
-#' surfaces <- lapply(guesses, function(g) loglik_surface(responses, theta, grid, grid, c = g))
-#' plot_loglik_surfaces(surfaces, guesses)
+#' responses <- simulate_responses(theta = theta, a = 1, b = -0.5, c = 0.4)
+#' surfaces <- lapply(guesses, function(g) loglik_surface(responses = responses, theta = theta,
+#'                                                        a = grid, b = grid, c = g))
+#' plot_loglik_surfaces(surfaces = surfaces, guesses = guesses)
 plot_loglik_surfaces <- function(surfaces, guesses = seq(0.05, 0.6, by = 0.05),
                                  a = attr(surfaces[[1]], "a"), b = attr(surfaces[[1]], "b")) {
   colours <- grDevices::hcl.colors(length(guesses), palette = "Dark 3")
@@ -389,12 +395,12 @@ plot_loglik_surfaces <- function(surfaces, guesses = seq(0.05, 0.6, by = 0.05),
 #' @export
 #'
 #' @examples
-#' estimate <- eap_map(response_pattern(2))
-#' plot_prior(estimate)
-#' plot_tracelines(estimate)
-#' plot_likelihood(estimate)
-#' plot_posterior(estimate)
-#' plot_eap_combined(estimate)
+#' estimate <- eap_map(responses = response_pattern(score = 2))
+#' plot_prior(estimate = estimate)
+#' plot_tracelines(estimate = estimate)
+#' plot_likelihood(estimate = estimate)
+#' plot_posterior(estimate = estimate)
+#' plot_eap_combined(estimate = estimate)
 plot_prior <- function(estimate) {
   x <- estimate$x
   plotly::plot_ly() |>
@@ -525,10 +531,10 @@ plot_eap_combined <- function(estimate) {
 #' @export
 #'
 #' @examples
-#' q <- read_questionnaire(example_questionnaires()[3])
-#' s <- cat_start(q, scales = c("Openness", "Extraversion"), se_threshold = 0.5)
-#' while (s$stage == "testing") s <- cat_answer(s, sample(1:5, 1))
-#' plot_cat_trajectory(s)
+#' q <- read_questionnaire(file = example_questionnaires()[3])
+#' s <- cat_start(bank = q, scales = c("Openness", "Extraversion"), se_threshold = 0.5)
+#' while (s$stage == "testing") s <- cat_answer(s = s, answer = sample(1:5, 1))
+#' plot_cat_trajectory(s = s)
 plot_cat_trajectory <- function(s) {
   log <- s$log
   if (!nrow(log)) stop("no answers yet", call. = FALSE)

@@ -20,7 +20,7 @@ draws its course with \code{\link{plot_cat_trajectory}}.
 \examples{
 \dontrun{
 # inside app_server():
-mod_cat_server("cat")
+mod_cat_server(id = "cat")
 }
 }
 \keyword{internal}

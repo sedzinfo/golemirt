@@ -22,9 +22,9 @@ estimates the ability and its standard error again, and either selects the next 
 of the scale or, when the scale stops, moves to the next scale or ends the test.
 }
 \examples{
-q <- read_questionnaire(example_questionnaires()[3])
-s <- cat_start(q, scales = "Openness")
-s <- cat_answer(s, 5)
+q <- read_questionnaire(file = example_questionnaires()[3])
+s <- cat_start(bank = q, scales = "Openness")
+s <- cat_answer(s = s, answer = 5)
 s$progress
 }
 \seealso{

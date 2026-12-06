@@ -40,7 +40,7 @@ names them); and \code{prior_mean} and \code{prior_sd}, the mean and standard
 deviation of the latent trait of each scale (0 and 1 when absent).
 }
 \examples{
-q <- read_questionnaire(example_questionnaires()[5]) # SAT12, 3PL
+q <- read_questionnaire(file = example_questionnaires()[5]) # SAT12, 3PL
 table(q$scale, q$model)
 q$options[[1]]
 }

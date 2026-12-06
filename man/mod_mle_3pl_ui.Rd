@@ -18,7 +18,7 @@ item, and the log-likelihood surfaces for twelve assumed lower asymptotes.
 }
 \examples{
 \dontrun{
-shiny::fluidPage(mod_mle_3pl_ui("mle_3pl"))
+shiny::fluidPage(mod_mle_3pl_ui(id = "mle_3pl"))
 }
 }
 \keyword{internal}

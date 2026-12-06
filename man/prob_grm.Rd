@@ -30,6 +30,6 @@ boundary curves, with \eqn{P^*_0 = 1}{P*_0 = 1} and
 probabilities would be negative.
 }
 \examples{
-prob_grm(c(-2, 0, 2))
-prob_grm(c(-2, 0, 2), a = 2, b = c(-1, 1))
+prob_grm(theta = c(-2, 0, 2))
+prob_grm(theta = c(-2, 0, 2), a = 2, b = c(-1, 1))
 }

@@ -34,7 +34,8 @@ set.seed(1)
 theta <- seq(-3, 3, length.out = 50)
 grid <- seq(-3, 3, by = 0.15)
 guesses <- c(0.1, 0.3, 0.5)
-responses <- simulate_responses(theta, a = 1, b = -0.5, c = 0.4)
-surfaces <- lapply(guesses, function(g) loglik_surface(responses, theta, grid, grid, c = g))
-plot_loglik_surfaces(surfaces, guesses)
+responses <- simulate_responses(theta = theta, a = 1, b = -0.5, c = 0.4)
+surfaces <- lapply(guesses, function(g) loglik_surface(responses = responses, theta = theta,
+                                                       a = grid, b = grid, c = g))
+plot_loglik_surfaces(surfaces = surfaces, guesses = guesses)
 }

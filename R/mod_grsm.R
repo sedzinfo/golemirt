@@ -15,7 +15,7 @@
 #'
 #' @examples
 #' \dontrun{
-#' shiny::fluidPage(mod_grsm_ui("grsm"))
+#' shiny::fluidPage(mod_grsm_ui(id = "grsm"))
 #' }
 mod_grsm_ui <- function(id) {
   ns <- NS(id)
@@ -55,7 +55,7 @@ mod_grsm_ui <- function(id) {
 #' \dontrun{
 #' # inside app_server():
 #' function(input, output, session) {
-#'   mod_grsm_server("grsm")
+#'   mod_grsm_server(id = "grsm")
 #' }
 #' }
 mod_grsm_server <- function(id) {

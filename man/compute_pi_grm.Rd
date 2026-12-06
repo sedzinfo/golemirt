@@ -74,7 +74,7 @@ bank<-matrix(c(1.227,0.845,1.694,1.012,2.103,
              dimnames=list(c(1,2,3,4,5),
                            c("alphaj","betaj1","betaj2","betaj3","betaj4")))
 pi_cat<-catR::Pi(th=0,bank,model="GRM")
-pi<-compute_pi_grm(theta=0,bank)
+pi<-compute_pi_grm(theta=0,bank=bank)
 pi_cat
 pi
 isTRUE(all.equal(pi_cat[[1]], pi[[1]]))

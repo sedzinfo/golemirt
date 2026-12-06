@@ -198,7 +198,7 @@ item_to_engine <- function(d, i) {
 #' @export
 #'
 #' @examples
-#' q <- read_questionnaire(example_questionnaires()[5]) # SAT12, 3PL
+#' q <- read_questionnaire(file = example_questionnaires()[5]) # SAT12, 3PL
 #' table(q$scale, q$model)
 #' q$options[[1]]
 read_questionnaire <- function(file) {
@@ -315,11 +315,11 @@ read_questionnaire <- function(file) {
 #' @examples
 #' \dontrun{
 #' fit <- mirt::mirt(responses, 1, itemtype = "graded")
-#' q <- questionnaire_from_mirt(fit, "Anxiety",
+#' q <- questionnaire_from_mirt(fit = fit, scale = "Anxiety",
 #'   question = c("I worry a lot", "I feel tense"),
 #'   options = c("Never", "Sometimes", "Often", "Always")
 #' )
-#' write_questionnaire(q, "anxiety.csv")
+#' write_questionnaire(x = q, file = "anxiety.csv")
 #' }
 questionnaire_from_mirt <- function(fit, scale, question = NULL, options = NULL, key = NULL, reverse = FALSE, stem = NA, public = TRUE) {
   if (!requireNamespace("mirt", quietly = TRUE)) stop("mirt is required", call. = FALSE)

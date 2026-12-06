@@ -19,7 +19,7 @@ category response curves.
 }
 \examples{
 \dontrun{
-shiny::fluidPage(mod_grsm_ui("grsm"))
+shiny::fluidPage(mod_grsm_ui(id = "grsm"))
 }
 }
 \keyword{internal}

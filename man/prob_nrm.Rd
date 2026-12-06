@@ -27,7 +27,7 @@ its own discrimination and difficulty (the parameterization of Baker, 1992):
 \deqn{P(X = k \mid \theta) = \frac{\exp(z_k)}{\sum_h \exp(z_h)}, \quad z_1 = 0, \quad z_k = D a_k (\theta - b_k).}{P(X = k | theta) = exp(z_k) / sum(exp(z_h)), with z_1 = 0 and z_k = D * a_k * (theta - b_k).}
 }
 \examples{
-prob_nrm(c(-2, 0, 2))
+prob_nrm(theta = c(-2, 0, 2))
 }
 \references{
 Baker, F. B. (1992). \emph{Item Response Theory: Parameter

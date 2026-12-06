@@ -16,7 +16,7 @@
 #'
 #' @examples
 #' \dontrun{
-#' shiny::fluidPage(mod_about_ui("about"))
+#' shiny::fluidPage(mod_about_ui(id = "about"))
 #' }
 mod_about_ui <- function(id) {
   ns <- NS(id)

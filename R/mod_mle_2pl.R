@@ -14,7 +14,7 @@
 #'
 #' @examples
 #' \dontrun{
-#' shiny::fluidPage(mod_mle_2pl_ui("mle_2pl"))
+#' shiny::fluidPage(mod_mle_2pl_ui(id = "mle_2pl"))
 #' }
 mod_mle_2pl_ui <- function(id) {
   ns <- NS(id)
@@ -54,7 +54,7 @@ mod_mle_2pl_ui <- function(id) {
 #' \dontrun{
 #' # inside app_server():
 #' function(input, output, session) {
-#'   mod_mle_2pl_server("mle_2pl")
+#'   mod_mle_2pl_server(id = "mle_2pl")
 #' }
 #' }
 mod_mle_2pl_server <- function(id) {

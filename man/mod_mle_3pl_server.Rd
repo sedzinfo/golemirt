@@ -24,7 +24,7 @@ asymptote 0.05, 0.10, ..., 0.60.
 \dontrun{
 # inside app_server():
 function(input, output, session) {
-  mod_mle_3pl_server("mle_3pl")
+  mod_mle_3pl_server(id = "mle_3pl")
 }
 }
 }

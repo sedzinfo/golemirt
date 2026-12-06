@@ -19,7 +19,7 @@ assumed, the log-likelihood plot and the numbers of the step.
 }
 \examples{
 \dontrun{
-shiny::fluidPage(mod_mle_rasch_ui("mle_rasch"))
+shiny::fluidPage(mod_mle_rasch_ui(id = "mle_rasch"))
 }
 }
 \keyword{internal}

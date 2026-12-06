@@ -47,6 +47,6 @@ bank<-matrix(c(-1.853,-2.214,-0.936,-1.508,-0.412,
              dimnames=list(c(1,2,3,4,5),
                            c("deltaj1","deltaj2","deltaj3","deltaj4")))
 catR::nextItem(bank,model="PCM",theta=0,criterion="MFI") # with catR installed
-compute_next_item_pcm(theta=0,bank)
+compute_next_item_pcm(theta=0,bank=bank)
 \dontshow{\}) # examplesIf}
 }

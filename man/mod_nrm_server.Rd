@@ -21,7 +21,7 @@ a to e, with a note on Baker's (1992) reparameterization under the title.
 \dontrun{
 # inside app_server():
 function(input, output, session) {
-  mod_nrm_server("nrm")
+  mod_nrm_server(id = "nrm")
 }
 }
 }

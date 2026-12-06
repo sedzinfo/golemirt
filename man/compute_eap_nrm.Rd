@@ -53,6 +53,6 @@ bank<-matrix(c(0.614,0.782,0.297,1.036,0.521,
                            c("alpha1","c1","alpha2","c2","alpha3","c3","alpha4","c4")))
 response<-c(4,3,2,1,0)
 catR::eapEst(bank,response,model="NRM") # this will work with catR package installed
-compute_eap_nrm(bank,response)
+compute_eap_nrm(bank=bank,x=response)
 \dontshow{\}) # examplesIf}
 }

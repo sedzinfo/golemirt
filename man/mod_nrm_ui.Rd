@@ -19,7 +19,7 @@ unordered categories, and its category response curves.
 }
 \examples{
 \dontrun{
-shiny::fluidPage(mod_nrm_ui("nrm"))
+shiny::fluidPage(mod_nrm_ui(id = "nrm"))
 }
 }
 \keyword{internal}

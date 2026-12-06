@@ -25,7 +25,7 @@ discrimination of 0 is rejected with a message in place of the plots.
 \dontrun{
 # inside app_server():
 function(input, output, session) {
-  mod_mirt_server("mirt")
+  mod_mirt_server(id = "mirt")
 }
 }
 }

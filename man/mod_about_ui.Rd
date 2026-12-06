@@ -20,7 +20,7 @@ module server.
 }
 \examples{
 \dontrun{
-shiny::fluidPage(mod_about_ui("about"))
+shiny::fluidPage(mod_about_ui(id = "about"))
 }
 }
 \keyword{internal}

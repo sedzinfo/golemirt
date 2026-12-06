@@ -47,7 +47,7 @@ bank<-matrix(c(-0.560,-0.230,1.559,0.071,0.129,
              dimnames=list(c(1,2,3,4,5),
                            c("lambdaj","delta1","delta2","delta3","delta4")))
 li_catr<-catR::Ii(th=0,bank,model="RSM")
-li<-compute_ii_rsm(theta=0,bank)
+li<-compute_ii_rsm(theta=0,bank=bank)
 data.frame(catr=li_catr[[1]],li=li[[1]],equal=li_catr[[1]]==li[[1]])
 data.frame(catr=li_catr[[2]],li=li[[2]],equal=li_catr[[2]]==li[[2]])
 data.frame(catr=li_catr[[3]],li=li[[3]],equal=li_catr[[3]]==li[[3]])

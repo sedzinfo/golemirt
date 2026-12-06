@@ -19,7 +19,7 @@ the values define, and the item characteristic curve.
 }
 \examples{
 \dontrun{
-shiny::fluidPage(mod_rasch_4pl_ui("rasch_4pl"))
+shiny::fluidPage(mod_rasch_4pl_ui(id = "rasch_4pl"))
 }
 }
 \keyword{internal}

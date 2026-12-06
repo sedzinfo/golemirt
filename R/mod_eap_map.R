@@ -17,7 +17,7 @@
 #'
 #' @examples
 #' \dontrun{
-#' shiny::fluidPage(mod_eap_map_ui("eap_map"))
+#' shiny::fluidPage(mod_eap_map_ui(id = "eap_map"))
 #' }
 mod_eap_map_ui <- function(id) {
   ns <- NS(id)
@@ -70,7 +70,7 @@ mod_eap_map_ui <- function(id) {
 #' \dontrun{
 #' # inside app_server():
 #' function(input, output, session) {
-#'   mod_eap_map_server("eap_map")
+#'   mod_eap_map_server(id = "eap_map")
 #' }
 #' }
 mod_eap_map_server <- function(id) {

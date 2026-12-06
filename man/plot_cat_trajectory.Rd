@@ -19,10 +19,10 @@ whole test, one color per scale. Hovering a point shows the statement and the
 answer; a dashed line marks the standard error at which a scale stops.
 }
 \examples{
-q <- read_questionnaire(example_questionnaires()[3])
-s <- cat_start(q, scales = c("Openness", "Extraversion"), se_threshold = 0.5)
-while (s$stage == "testing") s <- cat_answer(s, sample(1:5, 1))
-plot_cat_trajectory(s)
+q <- read_questionnaire(file = example_questionnaires()[3])
+s <- cat_start(bank = q, scales = c("Openness", "Extraversion"), se_threshold = 0.5)
+while (s$stage == "testing") s <- cat_answer(s = s, answer = sample(1:5, 1))
+plot_cat_trajectory(s = s)
 }
 \seealso{
 Other CAT session:

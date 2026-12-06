@@ -47,6 +47,6 @@ the probability low.
 }
 \examples{
 theta <- seq(-4, 4, length.out = 5)
-prob_mirt(theta, theta)
-prob_mirt(theta, theta, a = c(2, 0.5), compensatory = FALSE)
+prob_mirt(theta1 = theta, theta2 = theta)
+prob_mirt(theta1 = theta, theta2 = theta, a = c(2, 0.5), compensatory = FALSE)
 }

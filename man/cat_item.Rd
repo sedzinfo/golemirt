@@ -19,8 +19,8 @@ A list with the \code{scale}, the \code{stem} (\code{NA} when the bank has
 The item to show now
 }
 \examples{
-q <- read_questionnaire(example_questionnaires()[5]) # SAT12, 3PL
-cat_item(cat_start(q))
+q <- read_questionnaire(file = example_questionnaires()[5]) # SAT12, 3PL
+cat_item(s = cat_start(bank = q))
 }
 \seealso{
 Other CAT session:

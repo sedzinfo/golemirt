@@ -30,10 +30,10 @@
 #' @export
 #'
 #' @examples
-#' q <- read_questionnaire(example_questionnaires()[3]) # IPIP-50, graded response model
-#' s <- cat_start(q, scales = "Extraversion", se_threshold = 0.45)
-#' while (s$stage == "testing") s <- cat_answer(s, 4) # always "Moderately accurate"
-#' cat_results(s)
+#' q <- read_questionnaire(file = example_questionnaires()[3]) # IPIP-50, graded response model
+#' s <- cat_start(bank = q, scales = "Extraversion", se_threshold = 0.45)
+#' while (s$stage == "testing") s <- cat_answer(s = s, answer = 4) # always "Moderately accurate"
+#' cat_results(s = s)
 #' s$log
 cat_start <- function(bank, scales = unique(bank$scale), se_threshold = 0.45) {
   scales <- as.character(scales)
@@ -103,8 +103,8 @@ cat_start_scale <- function(s, idx) {
 #' @export
 #'
 #' @examples
-#' q <- read_questionnaire(example_questionnaires()[5]) # SAT12, 3PL
-#' cat_item(cat_start(q))
+#' q <- read_questionnaire(file = example_questionnaires()[5]) # SAT12, 3PL
+#' cat_item(s = cat_start(bank = q))
 cat_item <- function(s) {
   if (s$stage != "testing") return(NULL)
   row <- s$scale_meta[s$current_item, ]
@@ -135,9 +135,9 @@ cat_item <- function(s) {
 #' @export
 #'
 #' @examples
-#' q <- read_questionnaire(example_questionnaires()[3])
-#' s <- cat_start(q, scales = "Openness")
-#' s <- cat_answer(s, 5)
+#' q <- read_questionnaire(file = example_questionnaires()[3])
+#' s <- cat_start(bank = q, scales = "Openness")
+#' s <- cat_answer(s = s, answer = 5)
 #' s$progress
 cat_answer <- function(s, answer) {
   if (s$stage != "testing") stop("the test is already done", call. = FALSE)
@@ -207,10 +207,10 @@ cat_answer <- function(s, answer) {
 #' @export
 #'
 #' @examples
-#' q <- read_questionnaire(example_questionnaires()[3])
-#' s <- cat_start(q, scales = c("Openness", "Neuroticism"))
-#' while (s$stage == "testing") s <- cat_answer(s, 2)
-#' cat_results(s)
+#' q <- read_questionnaire(file = example_questionnaires()[3])
+#' s <- cat_start(bank = q, scales = c("Openness", "Neuroticism"))
+#' while (s$stage == "testing") s <- cat_answer(s = s, answer = 2)
+#' cat_results(s = s)
 cat_results <- function(s) {
   p <- s$progress
   data.frame(

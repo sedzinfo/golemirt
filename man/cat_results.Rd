@@ -20,10 +20,10 @@ share of the population of the calibration sample expected below that ability,
 assuming a normal distribution (\code{pnorm} of the standardized ability).
 }
 \examples{
-q <- read_questionnaire(example_questionnaires()[3])
-s <- cat_start(q, scales = c("Openness", "Neuroticism"))
-while (s$stage == "testing") s <- cat_answer(s, 2)
-cat_results(s)
+q <- read_questionnaire(file = example_questionnaires()[3])
+s <- cat_start(bank = q, scales = c("Openness", "Neuroticism"))
+while (s$stage == "testing") s <- cat_answer(s = s, answer = 2)
+cat_results(s = s)
 }
 \seealso{
 Other CAT session:

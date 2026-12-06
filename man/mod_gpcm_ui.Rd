@@ -19,7 +19,7 @@ response curves.
 }
 \examples{
 \dontrun{
-shiny::fluidPage(mod_gpcm_ui("gpcm"))
+shiny::fluidPage(mod_gpcm_ui(id = "gpcm"))
 }
 }
 \keyword{internal}

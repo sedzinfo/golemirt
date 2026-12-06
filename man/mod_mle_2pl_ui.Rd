@@ -18,7 +18,7 @@ what the plot shows, and the log-likelihood surface.
 }
 \examples{
 \dontrun{
-shiny::fluidPage(mod_mle_2pl_ui("mle_2pl"))
+shiny::fluidPage(mod_mle_2pl_ui(id = "mle_2pl"))
 }
 }
 \keyword{internal}

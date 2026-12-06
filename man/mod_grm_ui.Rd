@@ -20,7 +20,7 @@ keeps the difficulties in increasing order, as the model requires.
 }
 \examples{
 \dontrun{
-shiny::fluidPage(mod_grm_ui("grm"))
+shiny::fluidPage(mod_grm_ui(id = "grm"))
 }
 }
 \keyword{internal}

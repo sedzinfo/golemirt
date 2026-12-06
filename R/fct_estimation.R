@@ -15,7 +15,7 @@
 #' @export
 #'
 #' @examples
-#' response_pattern(2)
+#' response_pattern(score = 2)
 response_pattern <- function(score, n = 5) {
   rep(c(1, 0), c(score, n - score))
 }
@@ -39,7 +39,7 @@ response_pattern <- function(score, n = 5) {
 #'
 #' @examples
 #' set.seed(1)
-#' simulate_responses(seq(-3, 3, length.out = 10), a = 1, b = -0.5)
+#' simulate_responses(theta = seq(-3, 3, length.out = 10), a = 1, b = -0.5)
 simulate_responses <- function(theta, a = 1, b = 0, c = 0) {
   stats::rbinom(length(theta), 1, prob_4pl(theta, a = a, b = b, c = c))
 }
@@ -68,8 +68,9 @@ simulate_responses <- function(theta, a = 1, b = 0, c = 0) {
 #' @examples
 #' set.seed(1)
 #' theta <- seq(-3, 3, length.out = 50)
-#' surface <- loglik_surface(simulate_responses(theta, a = 1, b = -0.5), theta)
-#' surface_maximum(surface)
+#' surface <- loglik_surface(responses = simulate_responses(theta = theta, a = 1, b = -0.5),
+#'                           theta = theta)
+#' surface_maximum(loglik = surface)
 loglik_surface <- function(responses, theta, a = seq(-3, 3, by = 0.1), b = seq(-3, 3, by = 0.1), c = 0) {
   loglik <- matrix(0, length(a), length(b))
   for (j in seq_along(theta)) {
@@ -105,8 +106,9 @@ loglik_surface <- function(responses, theta, a = seq(-3, 3, by = 0.1), b = seq(-
 #' @examples
 #' set.seed(1)
 #' theta <- seq(-3, 3, length.out = 50)
-#' surface <- loglik_surface(simulate_responses(theta, a = 1, b = -0.5), theta)
-#' surface_maximum(surface)
+#' surface <- loglik_surface(responses = simulate_responses(theta = theta, a = 1, b = -0.5),
+#'                           theta = theta)
+#' surface_maximum(loglik = surface)
 surface_maximum <- function(loglik, a = attr(loglik, "a"), b = attr(loglik, "b")) {
   cell <- which(loglik == max(loglik), arr.ind = TRUE)[1, ]
   list(a = a[cell[1]], b = b[cell[2]], loglik = loglik[cell[1], cell[2]])
@@ -133,7 +135,8 @@ surface_maximum <- function(loglik, a = attr(loglik, "a"), b = attr(loglik, "b")
 #' @export
 #'
 #' @examples
-#' loglik_rasch(c(-1, 0, 1), response_pattern(2), b = c(-1.90, -0.60, -0.25, 0.30, 0.45))
+#' loglik_rasch(theta = c(-1, 0, 1), responses = response_pattern(score = 2),
+#'              b = c(-1.90, -0.60, -0.25, 0.30, 0.45))
 loglik_rasch <- function(theta, responses, b) {
   z <- outer(theta, b, "-")
   # u * z - log(1 + exp(z)) is the log of exp(u * z) / (1 + exp(z)), the probability of response u
@@ -175,7 +178,7 @@ loglik_rasch <- function(theta, responses, b) {
 #' @export
 #'
 #' @examples
-#' nr <- newton_raphson_rasch(response_pattern(2), iterations = 5)
+#' nr <- newton_raphson_rasch(responses = response_pattern(score = 2), iterations = 5)
 #' nr$steps[, c("start", "end")]
 newton_raphson_rasch <- function(responses, b = c(-1.90, -0.60, -0.25, 0.30, 0.45), start = 0, iterations = 1,
                                  theta = seq(-6, 6, by = 0.001)) {
@@ -224,7 +227,7 @@ newton_raphson_rasch <- function(responses, b = c(-1.90, -0.60, -0.25, 0.30, 0.4
 #' @export
 #'
 #' @examples
-#' prior_weights(seq(-4, 4, length.out = 10))
+#' prior_weights(x = seq(-4, 4, length.out = 10))
 prior_weights <- function(x, mean = 0, sd = 1, skew = 1) {
   density <- fGarch::dsnorm(x, mean = mean, sd = sd, xi = skew)
   density / sum(density)
@@ -263,7 +266,7 @@ prior_weights <- function(x, mean = 0, sd = 1, skew = 1) {
 #' @export
 #'
 #' @examples
-#' estimate <- eap_map(response_pattern(2))
+#' estimate <- eap_map(responses = response_pattern(score = 2))
 #' c(EAP = estimate$eap, MAP = estimate$map)
 eap_map <- function(responses, b = c(-2.155, -0.245, 0.206, 0.984, 1.211), a = rep(1, length(b)),
                     quadrature = 10, mean = 0, sd = 1, skew = 1) {

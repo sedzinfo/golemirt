@@ -25,6 +25,7 @@ grid of a surface from \code{\link{loglik_surface}()}.
 \examples{
 set.seed(1)
 theta <- seq(-3, 3, length.out = 50)
-surface <- loglik_surface(simulate_responses(theta, a = 1, b = -0.5), theta)
-surface_maximum(surface)
+surface <- loglik_surface(responses = simulate_responses(theta = theta, a = 1, b = -0.5),
+                          theta = theta)
+surface_maximum(loglik = surface)
 }

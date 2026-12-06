@@ -49,7 +49,7 @@ is 0.
 }
 \examples{
 theta <- seq(-4, 4, length.out = 5)
-info_mirt(theta, theta)
+info_mirt(theta1 = theta, theta2 = theta)
 }
 \references{
 Magis, D. (2013). A note on the item information function of the

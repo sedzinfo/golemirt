@@ -95,7 +95,7 @@
 #'              dimnames=list(c(1,2,3,4,5),
 #'                            c("alpha1","c1","alpha2","c2","alpha3","c3","alpha4","c4")))
 #' pi_cat<-catR::Pi(th=0,bank,model="NRM") # this will work with catR package installed
-#' pi<-compute_pi_nrm(theta=0,bank)
+#' pi<-compute_pi_nrm(theta=0,bank=bank)
 #' pi_cat
 #' pi
 #' isTRUE(all.equal(pi_cat[[1]], pi[[1]]))
@@ -188,7 +188,7 @@ compute_pi_nrm<-function(theta,bank,D=1) {
 #'              dimnames=list(c(1,2,3,4,5),
 #'                            c("alpha1","c1","alpha2","c2","alpha3","c3","alpha4","c4")))
 #' li_catr<-catR::Ii(th=0,bank,model="NRM") # this will work with catR package installed
-#' li<-compute_ii_nrm(theta=0,bank)
+#' li<-compute_ii_nrm(theta=0,bank=bank)
 #' li_catr
 #' li
 #' data.frame(catr=li_catr[[1]],li=li[[1]],equal=li_catr[[1]]==li[[1]])
@@ -247,7 +247,7 @@ compute_ii_nrm<-function(theta,bank,D=1) {
 #'              dimnames=list(c(1,2,3,4,5),
 #'                            c("alpha1","c1","alpha2","c2","alpha3","c3","alpha4","c4")))
 #' catR::nextItem(bank,model="NRM",theta=0,criterion="MFI") # with catR installed
-#' compute_next_item_nrm(theta=0,bank)
+#' compute_next_item_nrm(theta=0,bank=bank)
 compute_next_item_nrm<-function(theta,bank,out=NULL,D=1,randomesque=1) {
   bank<-rbind(bank)
   available<-setdiff(1:nrow(bank),out)
@@ -327,7 +327,7 @@ compute_likelihood_nrm<-function(theta,bank,x,D=1) {
 #'                            c("alpha1","c1","alpha2","c2","alpha3","c3","alpha4","c4")))
 #' response<-c(4,3,2,1,0)
 #' catR::eapEst(bank,response,model="NRM") # this will work with catR package installed
-#' compute_eap_nrm(bank,response)
+#' compute_eap_nrm(bank=bank,x=response)
 compute_eap_nrm<-function (bank,x,D=1,priorPar=c(0,1),lower=-4,upper=4,nqp=33) {
   g<-function(s) {
     res<-NULL

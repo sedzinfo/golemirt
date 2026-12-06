@@ -20,7 +20,7 @@ sliders for its parameters and for the range of the trait axis.
 }
 \examples{
 \dontrun{
-shiny::fluidPage(mod_tirt_ui("tirt"))
+shiny::fluidPage(mod_tirt_ui(id = "tirt"))
 }
 }
 \keyword{internal}

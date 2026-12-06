@@ -48,7 +48,7 @@ estimate is the quadrature point where the posterior
 p. 79).
 }
 \examples{
-estimate <- eap_map(response_pattern(2))
+estimate <- eap_map(responses = response_pattern(score = 2))
 c(EAP = estimate$eap, MAP = estimate$map)
 }
 \references{

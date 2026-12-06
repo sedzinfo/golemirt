@@ -24,5 +24,6 @@ and difficulty.
 \examples{
 set.seed(1)
 theta <- seq(-3, 3, length.out = 50)
-plot_loglik_surface(loglik_surface(simulate_responses(theta, a = 1, b = -0.5), theta))
+responses <- simulate_responses(theta = theta, a = 1, b = -0.5)
+plot_loglik_surface(loglik = loglik_surface(responses = responses, theta = theta))
 }

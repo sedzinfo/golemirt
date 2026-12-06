@@ -51,6 +51,6 @@ bank<-matrix(c(-1.853,-2.214,-0.936,-1.508,-0.412,
                            c("deltaj1","deltaj2","deltaj3","deltaj4")))
 response<-c(4,3,2,1,0)
 catR::eapEst(bank,response,model="PCM")
-compute_eap_pcm(bank,response)
+compute_eap_pcm(bank=bank,x=response)
 \dontshow{\}) # examplesIf}
 }

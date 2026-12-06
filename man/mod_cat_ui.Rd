@@ -22,7 +22,7 @@ the history of every answer given.
 }
 \examples{
 \dontrun{
-shiny::fluidPage(mod_cat_ui("cat"))
+shiny::fluidPage(mod_cat_ui(id = "cat"))
 }
 }
 \keyword{internal}

@@ -21,7 +21,7 @@ combines them.
 }
 \examples{
 \dontrun{
-shiny::fluidPage(mod_eap_map_ui("eap_map"))
+shiny::fluidPage(mod_eap_map_ui(id = "eap_map"))
 }
 }
 \keyword{internal}

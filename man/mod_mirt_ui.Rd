@@ -22,7 +22,7 @@ surface.
 }
 \examples{
 \dontrun{
-shiny::fluidPage(mod_mirt_ui("mirt"))
+shiny::fluidPage(mod_mirt_ui(id = "mirt"))
 }
 }
 \keyword{internal}

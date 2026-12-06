@@ -22,8 +22,8 @@
 #' @export
 #'
 #' @examples
-#' prob_4pl(c(-2, 0, 2))
-#' prob_4pl(c(-2, 0, 2), a = 1.5, b = 0.5, c = 0.2, D = 1.702)
+#' prob_4pl(theta = c(-2, 0, 2))
+#' prob_4pl(theta = c(-2, 0, 2), a = 1.5, b = 0.5, c = 0.2, D = 1.702)
 prob_4pl <- function(theta, a = 1, b = 0, c = 0, d = 1, D = 1) {
   c + (d - c) / (1 + exp(-D * a * (theta - b)))
 }
@@ -44,7 +44,7 @@ prob_4pl <- function(theta, a = 1, b = 0, c = 0, d = 1, D = 1) {
 #' @noRd
 #'
 #' @examples
-#' divide_by_total(cbind(0, c(-1, 0, 1)))
+#' divide_by_total(z = cbind(0, c(-1, 0, 1)))
 divide_by_total <- function(z) {
   e <- exp(z - apply(z, 1, max))
   e / rowSums(e)
@@ -77,8 +77,8 @@ divide_by_total <- function(z) {
 #' @export
 #'
 #' @examples
-#' prob_gpcm(c(-2, 0, 2))
-#' prob_gpcm(c(-2, 0, 2), a = 1.5, steps = c(-1, 0, 1))
+#' prob_gpcm(theta = c(-2, 0, 2))
+#' prob_gpcm(theta = c(-2, 0, 2), a = 1.5, steps = c(-1, 0, 1))
 prob_gpcm <- function(theta, a = 1, steps = c(-2, -0.75, 0.75, 2), D = 1) {
   z <- D * a * outer(theta, steps, "-")
   # the exponent of each category sums the steps up to it
@@ -113,8 +113,8 @@ prob_gpcm <- function(theta, a = 1, steps = c(-2, -0.75, 0.75, 2), D = 1) {
 #' @export
 #'
 #' @examples
-#' prob_grsm(c(-2, 0, 2))
-#' prob_grsm(c(-2, 0, 2), b = 1, thresholds = c(-0.5, 0.5))
+#' prob_grsm(theta = c(-2, 0, 2))
+#' prob_grsm(theta = c(-2, 0, 2), b = 1, thresholds = c(-0.5, 0.5))
 prob_grsm <- function(theta, a = 1, b = 0, thresholds = c(-1, -0.4, 0.4, 1), D = 1) {
   prob_gpcm(theta, a = a, steps = b + thresholds, D = D)
 }
@@ -140,8 +140,8 @@ prob_grsm <- function(theta, a = 1, b = 0, thresholds = c(-1, -0.4, 0.4, 1), D =
 #' @export
 #'
 #' @examples
-#' prob_grm(c(-2, 0, 2))
-#' prob_grm(c(-2, 0, 2), a = 2, b = c(-1, 1))
+#' prob_grm(theta = c(-2, 0, 2))
+#' prob_grm(theta = c(-2, 0, 2), a = 2, b = c(-1, 1))
 prob_grm <- function(theta, a = 1.5, b = c(-2, -0.75, 0.75, 2), D = 1) {
   above <- 1 / (1 + exp(-D * a * outer(theta, b, "-")))
   p <- cbind(1, above) - cbind(above, 0)
@@ -171,7 +171,7 @@ prob_grm <- function(theta, a = 1.5, b = c(-2, -0.75, 0.75, 2), D = 1) {
 #' @export
 #'
 #' @examples
-#' prob_nrm(c(-2, 0, 2))
+#' prob_nrm(theta = c(-2, 0, 2))
 prob_nrm <- function(theta, a = c(-4, -2, 2, 4), b = c(-4, -2, 2, 4), D = 1) {
   z <- D * sweep(outer(theta, b, "-"), 2, a, "*")
   p <- divide_by_total(cbind(0, z))
@@ -208,11 +208,11 @@ prob_nrm <- function(theta, a = c(-4, -2, 2, 4), b = c(-4, -2, 2, 4), D = 1) {
 #'
 #' @examples
 #' eta <- c(-2, 0, 2)
-#' prob_tirt(eta)
+#' prob_tirt(eta = eta)
 #' # the pair and intercept forms agree when alpha = -gamma / sqrt(psi_i + psi_k)
 #' # and each beta = lambda / sqrt(psi_i + psi_k)
-#' prob_tirt_pair(eta, gamma = 0.5, lambda_i = 1, lambda_k = 0.2)
-#' prob_tirt_intercept(eta, alpha = -0.5, beta_i = 1, beta_k = 0.2)
+#' prob_tirt_pair(eta = eta, gamma = 0.5, lambda_i = 1, lambda_k = 0.2)
+#' prob_tirt_intercept(eta = eta, alpha = -0.5, beta_i = 1, beta_k = 0.2)
 prob_tirt <- function(eta, gamma = 0, lambda = 0.5, psi = 0.5) {
   stats::pnorm((-gamma + lambda * eta) / sqrt(psi))
 }
@@ -262,8 +262,8 @@ prob_tirt_intercept <- function(eta, alpha = 0, beta_i = 0.5, beta_k = 0) {
 #'
 #' @examples
 #' theta <- seq(-4, 4, length.out = 5)
-#' prob_mirt(theta, theta)
-#' prob_mirt(theta, theta, a = c(2, 0.5), compensatory = FALSE)
+#' prob_mirt(theta1 = theta, theta2 = theta)
+#' prob_mirt(theta1 = theta, theta2 = theta, a = c(2, 0.5), compensatory = FALSE)
 prob_mirt <- function(theta1, theta2, a = c(1, 1), b = c(0, 0), c = 0, d = 1, D = 1.702, compensatory = TRUE) {
   if (compensatory) {
     z <- D * outer(a[1] * (theta1 - b[1]), a[2] * (theta2 - b[2]), "+")
@@ -301,7 +301,7 @@ prob_mirt <- function(theta1, theta2, a = c(1, 1), b = c(0, 0), c = 0, d = 1, D 
 #'
 #' @examples
 #' theta <- seq(-4, 4, length.out = 5)
-#' info_mirt(theta, theta)
+#' info_mirt(theta1 = theta, theta2 = theta)
 info_mirt <- function(theta1, theta2, a = c(1, 1), b = c(0, 0), c = 0, d = 1, D = 1.702, compensatory = TRUE) {
   p <- prob_mirt(theta1, theta2, a = a, b = b, c = c, d = d, D = D, compensatory = compensatory)
   if (compensatory) {

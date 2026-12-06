@@ -77,7 +77,7 @@
 #'              dimnames=list(c(1,2,3,4,5),
 #'                            c("alphaj","betaj1","betaj2","betaj3","betaj4")))
 #' pi_cat<-catR::Pi(th=0,bank,model="GRM")
-#' pi<-compute_pi_grm(theta=0,bank)
+#' pi<-compute_pi_grm(theta=0,bank=bank)
 #' pi_cat
 #' pi
 #' isTRUE(all.equal(pi_cat[[1]], pi[[1]]))
@@ -148,7 +148,7 @@ compute_pi_grm<-function(theta,bank,D=1) {
 #'              dimnames=list(c(1,2,3,4,5),
 #'                            c("alphaj","betaj1","betaj2","betaj3","betaj4")))
 #' li_catr<-catR::Ii(th=0,bank,model="GRM")
-#' li<-compute_ii_grm(theta=0,bank)
+#' li<-compute_ii_grm(theta=0,bank=bank)
 #' li_catr
 #' li
 #' data.frame(catr=li_catr[[1]],li=li[[1]],equal=li_catr[[1]]==li[[1]])
@@ -204,7 +204,7 @@ compute_ii_grm<-function(theta,bank,D=1) {
 #'              dimnames=list(c(1,2,3,4,5),
 #'                            c("alphaj","betaj1","betaj2","betaj3","betaj4")))
 #' catR::nextItem(bank,model="GRM",theta=0,criterion="MFI") # with catR installed
-#' compute_next_item_grm(theta=0,bank)
+#' compute_next_item_grm(theta=0,bank=bank)
 compute_next_item_grm<-function(theta,bank,out=NULL,D=1,randomesque=1) {
   bank<-rbind(bank)
   available<-setdiff(1:nrow(bank),out)
@@ -273,7 +273,7 @@ compute_likelihood_grm<-function(theta,bank,x,D=1) {
 #'                            c("alphaj","betaj1","betaj2","betaj3","betaj4")))
 #' response<-c(4,3,2,1,0)
 #' catR::eapEst(bank,response,model="GRM")
-#' compute_eap_grm(bank,response)
+#' compute_eap_grm(bank=bank,x=response)
 compute_eap_grm<-function (bank,x,D=1,priorPar=c(0,1),lower=-4,upper=4,nqp=33) {
   g<-function(s) {
     res<-NULL

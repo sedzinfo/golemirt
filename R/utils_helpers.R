@@ -15,7 +15,7 @@
 #' @noRd
 #'
 #' @examples
-#' scaling_constant("2")
+#' scaling_constant(choice = "2")
 #' #> [1] 1.702
 scaling_constant <- function(choice) {
   switch(choice,
@@ -39,9 +39,9 @@ scaling_constant <- function(choice) {
 #' @noRd
 #'
 #' @examples
-#' axis_title("Math", "theta1")
+#' axis_title(name = "Math", symbol = "theta1")
 #' #> [1] "Math (theta1)"
-#' axis_title(" ", "theta1")
+#' axis_title(name = " ", symbol = "theta1")
 #' #> [1] "theta1"
 axis_title <- function(name, symbol) {
   if (is.null(name) || trimws(name) == "") symbol else paste0(name, " (", symbol, ")")
@@ -62,7 +62,7 @@ axis_title <- function(name, symbol) {
 #' @noRd
 #'
 #' @examples
-#' plotly::layout(plotly::plot_ly(), shapes = list(hline_shape(0.5)))
+#' plotly::layout(plotly::plot_ly(), shapes = list(hline_shape(y = 0.5)))
 hline_shape <- function(y, color = "gray") {
   list(type = "line", xref = "paper", x0 = 0, x1 = 1, y0 = y, y1 = y, line = list(color = color, width = 1))
 }
@@ -83,7 +83,8 @@ hline_shape <- function(y, color = "gray") {
 #' @noRd
 #'
 #' @examples
-#' plotly::layout(plotly::plot_ly(), shapes = list(vline_shape(0, "red", "dash")))
+#' plotly::layout(plotly::plot_ly(),
+#'                shapes = list(vline_shape(x = 0, color = "red", dash = "dash")))
 vline_shape <- function(x, color, dash = "solid") {
   list(type = "line", yref = "paper", y0 = 0, y1 = 1, x0 = x, x1 = x, line = list(color = color, dash = dash, width = 1))
 }

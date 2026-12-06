@@ -15,7 +15,7 @@
 #'
 #' @examples
 #' \dontrun{
-#' shiny::fluidPage(mod_gpcm_ui("gpcm"))
+#' shiny::fluidPage(mod_gpcm_ui(id = "gpcm"))
 #' }
 mod_gpcm_ui <- function(id) {
   ns <- NS(id)
@@ -54,7 +54,7 @@ mod_gpcm_ui <- function(id) {
 #' \dontrun{
 #' # inside app_server():
 #' function(input, output, session) {
-#'   mod_gpcm_server("gpcm")
+#'   mod_gpcm_server(id = "gpcm")
 #' }
 #' }
 mod_gpcm_server <- function(id) {

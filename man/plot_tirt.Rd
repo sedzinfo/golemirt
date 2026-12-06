@@ -21,5 +21,5 @@ line at 0.5.
 }
 \examples{
 eta <- seq(-6, 6, by = 0.1)
-plot_tirt(eta, prob_tirt(eta))
+plot_tirt(eta = eta, p = prob_tirt(eta = eta))
 }

@@ -25,5 +25,5 @@ given by \code{\link{prob_4pl}()} (with \eqn{D = 1} and \eqn{d = 1}).
 }
 \examples{
 set.seed(1)
-simulate_responses(seq(-3, 3, length.out = 10), a = 1, b = -0.5)
+simulate_responses(theta = seq(-3, 3, length.out = 10), a = 1, b = -0.5)
 }

@@ -30,8 +30,8 @@ where an empty sum is 0. With \eqn{a = 1} this is the partial credit model
 \eqn{\theta = \delta_k}{theta = delta_k}.
 }
 \examples{
-prob_gpcm(c(-2, 0, 2))
-prob_gpcm(c(-2, 0, 2), a = 1.5, steps = c(-1, 0, 1))
+prob_gpcm(theta = c(-2, 0, 2))
+prob_gpcm(theta = c(-2, 0, 2), a = 1.5, steps = c(-1, 0, 1))
 }
 \references{
 Masters, G. N. (1982). A Rasch model for partial credit scoring.

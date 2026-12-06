@@ -38,8 +38,8 @@ that can be rotated and zoomed with the mouse.
 }
 \examples{
 theta <- seq(-4, 4, length.out = 50)
-plot_mirt_surface(theta, theta, prob_mirt(theta, theta))
-plot_mirt_surface(theta, theta, info_mirt(theta, theta),
+plot_mirt_surface(theta1 = theta, theta2 = theta, z = prob_mirt(theta1 = theta, theta2 = theta))
+plot_mirt_surface(theta1 = theta, theta2 = theta, z = info_mirt(theta1 = theta, theta2 = theta),
   zlab = "Information", zrange = NULL, eye = list(x = -1.5, y = 1.5, z = 1.5)
 )
 }

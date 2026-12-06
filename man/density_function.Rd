@@ -25,7 +25,7 @@ this function should return the same result as the stats::dnorm function \cr
 \dontshow{if (requireNamespace("catR", quietly = TRUE)) withAutoprint(\{ # examplesIf}
 v<-seq(-3,3,by=.001)
 plot(y=density_function(x=v),x=v)
-data.frame(x1=dnorm(v),x2=density_function(v))
+data.frame(x1=dnorm(v),x2=density_function(x=v))
 density_function(x=0)
 dnorm(x=0)
 \dontshow{\}) # examplesIf}

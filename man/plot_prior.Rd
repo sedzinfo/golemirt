@@ -41,10 +41,10 @@ Draw the parts of an estimation from \code{\link{eap_map}()}:
 }
 }
 \examples{
-estimate <- eap_map(response_pattern(2))
-plot_prior(estimate)
-plot_tracelines(estimate)
-plot_likelihood(estimate)
-plot_posterior(estimate)
-plot_eap_combined(estimate)
+estimate <- eap_map(responses = response_pattern(score = 2))
+plot_prior(estimate = estimate)
+plot_tracelines(estimate = estimate)
+plot_likelihood(estimate = estimate)
+plot_posterior(estimate = estimate)
+plot_eap_combined(estimate = estimate)
 }

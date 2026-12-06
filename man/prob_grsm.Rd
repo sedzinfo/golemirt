@@ -30,8 +30,8 @@ With \eqn{a = 1} this is the rating scale model (Andrich, 1978), otherwise
 the generalized rating scale model (Muraki, 1990).
 }
 \examples{
-prob_grsm(c(-2, 0, 2))
-prob_grsm(c(-2, 0, 2), b = 1, thresholds = c(-0.5, 0.5))
+prob_grsm(theta = c(-2, 0, 2))
+prob_grsm(theta = c(-2, 0, 2), b = 1, thresholds = c(-0.5, 0.5))
 }
 \references{
 Andrich, D. (1978). A rating formulation for ordered response

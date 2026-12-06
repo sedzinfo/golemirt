@@ -23,7 +23,7 @@ chosen, from -6 to 6 in steps of 0.1.
 \dontrun{
 # inside app_server():
 function(input, output, session) {
-  mod_rasch_4pl_server("rasch_4pl")
+  mod_rasch_4pl_server(id = "rasch_4pl")
 }
 }
 }

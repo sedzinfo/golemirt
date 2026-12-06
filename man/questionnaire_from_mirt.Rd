@@ -54,11 +54,11 @@ scale, bind the tables of the scales with \code{rbind()} and save them with
 \examples{
 \dontrun{
 fit <- mirt::mirt(responses, 1, itemtype = "graded")
-q <- questionnaire_from_mirt(fit, "Anxiety",
+q <- questionnaire_from_mirt(fit = fit, scale = "Anxiety",
   question = c("I worry a lot", "I feel tense"),
   options = c("Never", "Sometimes", "Often", "Always")
 )
-write_questionnaire(q, "anxiety.csv")
+write_questionnaire(x = q, file = "anxiety.csv")
 }
 }
 \seealso{

@@ -20,5 +20,5 @@ correctly, as the Estimation tabs of the app assume: a raw score of 2 on
 five items is the pattern 11000.
 }
 \examples{
-response_pattern(2)
+response_pattern(score = 2)
 }

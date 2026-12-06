@@ -31,6 +31,6 @@ which is the Rasch model when \eqn{a = 1}, \eqn{c = 0} and \eqn{d = 1}, the
 2PL when \eqn{c = 0} and \eqn{d = 1}, and the 3PL when \eqn{d = 1}.
 }
 \examples{
-prob_4pl(c(-2, 0, 2))
-prob_4pl(c(-2, 0, 2), a = 1.5, b = 0.5, c = 0.2, D = 1.702)
+prob_4pl(theta = c(-2, 0, 2))
+prob_4pl(theta = c(-2, 0, 2), a = 1.5, b = 0.5, c = 0.2, D = 1.702)
 }

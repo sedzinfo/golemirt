@@ -23,5 +23,5 @@ normal density when \code{skew = 1}) at the quadrature points, rescaled to
 sum to 1.
 }
 \examples{
-prior_weights(seq(-4, 4, length.out = 10))
+prior_weights(x = seq(-4, 4, length.out = 10))
 }

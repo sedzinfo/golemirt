@@ -46,6 +46,6 @@ bank<-matrix(c(1.75,1.80,1.85,1.90,1.95,
                            c("a","b","c","d")))
 response<-c(1,0,0,0,0)
 catR::eapEst(bank,response)
-compute_eap_dichotomous(bank,response)
+compute_eap_dichotomous(bank=bank,x=response)
 \dontshow{\}) # examplesIf}
 }

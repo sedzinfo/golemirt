@@ -73,7 +73,7 @@
 #'              dimnames=list(c(1,2,3,4,5),
 #'                            c("deltaj1","deltaj2","deltaj3","deltaj4")))
 #' pi_cat<-catR::Pi(th=0,bank,model="PCM")
-#' pi<-compute_pi_pcm(theta=0,bank)
+#' pi<-compute_pi_pcm(theta=0,bank=bank)
 #' pi_cat
 #' pi
 #' isTRUE(all.equal(pi_cat[[1]], pi[[1]]))
@@ -148,7 +148,7 @@ compute_pi_pcm<-function(theta,bank,D=1) {
 #'              dimnames=list(c(1,2,3,4,5),
 #'                            c("deltaj1","deltaj2","deltaj3","deltaj4")))
 #' li_catr<-catR::Ii(th=0,bank,model="PCM")
-#' li<-compute_ii_pcm(theta=0,bank)
+#' li<-compute_ii_pcm(theta=0,bank=bank)
 #' li_catr
 #' li
 #' data.frame(catr=li_catr[[1]],li=li[[1]],equal=li_catr[[1]]==li[[1]])
@@ -199,7 +199,7 @@ compute_ii_pcm<-function(theta,bank,D=1) {
 #'              dimnames=list(c(1,2,3,4,5),
 #'                            c("deltaj1","deltaj2","deltaj3","deltaj4")))
 #' catR::nextItem(bank,model="PCM",theta=0,criterion="MFI") # with catR installed
-#' compute_next_item_pcm(theta=0,bank)
+#' compute_next_item_pcm(theta=0,bank=bank)
 compute_next_item_pcm<-function(theta,bank,out=NULL,D=1,randomesque=1) {
   bank<-rbind(bank)
   available<-setdiff(1:nrow(bank),out)
@@ -276,7 +276,7 @@ compute_likelihood_pcm<-function(theta,bank,x,D=1) {
 #'                            c("deltaj1","deltaj2","deltaj3","deltaj4")))
 #' response<-c(4,3,2,1,0)
 #' catR::eapEst(bank,response,model="PCM")
-#' compute_eap_pcm(bank,response)
+#' compute_eap_pcm(bank=bank,x=response)
 compute_eap_pcm<-function (bank,x,D=1,priorPar=c(0,1),lower=-4,upper=4,nqp=33) {
   g<-function(s) {
     res<-NULL

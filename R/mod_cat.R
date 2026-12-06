@@ -16,7 +16,7 @@
 #' @keywords internal
 #' @examples
 #' \dontrun{
-#' shiny::fluidPage(mod_cat_ui("cat"))
+#' shiny::fluidPage(mod_cat_ui(id = "cat"))
 #' }
 mod_cat_ui <- function(id) {
   ns <- NS(id)
@@ -104,7 +104,7 @@ mod_cat_ui <- function(id) {
 #' @examples
 #' \dontrun{
 #' # inside app_server():
-#' mod_cat_server("cat")
+#' mod_cat_server(id = "cat")
 #' }
 mod_cat_server <- function(id) {
   moduleServer(id, function(input, output, session) {

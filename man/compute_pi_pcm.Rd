@@ -70,7 +70,7 @@ bank<-matrix(c(-1.853,-2.214,-0.936,-1.508,-0.412,
              dimnames=list(c(1,2,3,4,5),
                            c("deltaj1","deltaj2","deltaj3","deltaj4")))
 pi_cat<-catR::Pi(th=0,bank,model="PCM")
-pi<-compute_pi_pcm(theta=0,bank)
+pi<-compute_pi_pcm(theta=0,bank=bank)
 pi_cat
 pi
 isTRUE(all.equal(pi_cat[[1]], pi[[1]]))

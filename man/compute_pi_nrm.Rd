@@ -90,7 +90,7 @@ bank<-matrix(c(0.614,0.782,0.297,1.036,0.521,
              dimnames=list(c(1,2,3,4,5),
                            c("alpha1","c1","alpha2","c2","alpha3","c3","alpha4","c4")))
 pi_cat<-catR::Pi(th=0,bank,model="NRM") # this will work with catR package installed
-pi<-compute_pi_nrm(theta=0,bank)
+pi<-compute_pi_nrm(theta=0,bank=bank)
 pi_cat
 pi
 isTRUE(all.equal(pi_cat[[1]], pi[[1]]))

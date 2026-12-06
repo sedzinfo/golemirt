@@ -45,7 +45,7 @@ bank<-matrix(c(-1.853,-2.214,-0.936,-1.508,-0.412,
              dimnames=list(c(1,2,3,4,5),
                            c("deltaj1","deltaj2","deltaj3","deltaj4")))
 li_catr<-catR::Ii(th=0,bank,model="PCM")
-li<-compute_ii_pcm(theta=0,bank)
+li<-compute_ii_pcm(theta=0,bank=bank)
 li_catr
 li
 data.frame(catr=li_catr[[1]],li=li[[1]],equal=li_catr[[1]]==li[[1]])

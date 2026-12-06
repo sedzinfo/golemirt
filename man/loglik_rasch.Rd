@@ -26,5 +26,6 @@ maximum is the maximum likelihood estimate of ability, which
 \code{\link{newton_raphson_rasch}()} looks for.
 }
 \examples{
-loglik_rasch(c(-1, 0, 1), response_pattern(2), b = c(-1.90, -0.60, -0.25, 0.30, 0.45))
+loglik_rasch(theta = c(-1, 0, 1), responses = response_pattern(score = 2),
+             b = c(-1.90, -0.60, -0.25, 0.30, 0.45))
 }

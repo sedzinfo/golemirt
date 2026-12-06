@@ -45,6 +45,6 @@ bank<-matrix(c(1.227,0.845,1.694,1.012,2.103,
                            c("alphaj","bj","c1","c2","c3","c4")))
 response<-c(4,3,2,1,0)
 catR::eapEst(bank,response,model="MGRM")
-compute_eap_ggrm(bank,response)
+compute_eap_ggrm(bank=bank,x=response)
 \dontshow{\}) # examplesIf}
 }

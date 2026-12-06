@@ -56,7 +56,7 @@ bank<-matrix(c(0.614,0.782,0.297,1.036,0.521,
              dimnames=list(c(1,2,3,4,5),
                            c("alpha1","c1","alpha2","c2","alpha3","c3","alpha4","c4")))
 li_catr<-catR::Ii(th=0,bank,model="NRM") # this will work with catR package installed
-li<-compute_ii_nrm(theta=0,bank)
+li<-compute_ii_nrm(theta=0,bank=bank)
 li_catr
 li
 data.frame(catr=li_catr[[1]],li=li[[1]],equal=li_catr[[1]]==li[[1]])

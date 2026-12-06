@@ -18,7 +18,7 @@
 #'
 #' @examples
 #' \dontrun{
-#' shiny::fluidPage(mod_mirt_ui("mirt"))
+#' shiny::fluidPage(mod_mirt_ui(id = "mirt"))
 #' }
 mod_mirt_ui <- function(id) {
   ns <- NS(id)
@@ -84,7 +84,7 @@ mod_mirt_ui <- function(id) {
 #' \dontrun{
 #' # inside app_server():
 #' function(input, output, session) {
-#'   mod_mirt_server("mirt")
+#'   mod_mirt_server(id = "mirt")
 #' }
 #' }
 mod_mirt_server <- function(id) {
