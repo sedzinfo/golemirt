@@ -109,9 +109,9 @@
       "Repository": "https://cloud.r-project.org",
       "description": {
         "Package": "Matrix",
-        "Version": "1.7-6",
+        "Version": "1.7-7",
         "VersionNote": "do also bump src/version.h, inst/include/Matrix/version.h",
-        "Date": "2026-07-24",
+        "Date": "2026-12-04",
         "Priority": "recommended",
         "Title": "Sparse and Dense Matrix Classes and Methods",
         "Description": "A rich hierarchy of sparse and dense matrix classes,\n\tincluding general, symmetric, triangular, and diagonal matrices\n\twith numeric, logical, or pattern entries.  Efficient methods for\n\toperating on such matrices, often wrapping the 'BLAS', 'LAPACK',\n\tand 'SuiteSparse' libraries.",
@@ -129,12 +129,12 @@
         "BuildResaveData": "no",
         "Encoding": "UTF-8",
         "NeedsCompilation": "yes",
-        "Packaged": "2026-07-24 11:40:35 UTC; maechler",
+        "Packaged": "2026-12-04 14:53:53 UTC; maechler",
         "Author": "Douglas Bates [aut] (ORCID: <https://orcid.org/0000-0001-8316-9503>),\n  Martin Maechler [aut, cre] (ORCID:\n    <https://orcid.org/0000-0002-8685-9910>),\n  Mikael Jagan [aut] (ORCID: <https://orcid.org/0000-0002-3542-2938>),\n  Timothy A. Davis [ctb] (ORCID: <https://orcid.org/0000-0001-7614-6899>,\n    SuiteSparse libraries, collaborators listed in\n    dir(system.file(\"doc\", \"SuiteSparse\", package=\"Matrix\"),\n    pattern=\"License\", full.names=TRUE, recursive=TRUE)),\n  George Karypis [ctb] (ORCID: <https://orcid.org/0000-0003-2753-1437>,\n    METIS library, Copyright: Regents of the University of Minnesota),\n  Jason Riedy [ctb] (ORCID: <https://orcid.org/0000-0002-4345-4200>, GNU\n    Octave's condest() and onenormest(), Copyright: Regents of the\n    University of California),\n  Jens Oehlschlägel [ctb] (initial nearPD()),\n  R Core Team [ctb] (ROR: <https://ror.org/02zz1nj61>, base R's matrix\n    implementation)",
         "Maintainer": "Martin Maechler <mmaechler+Matrix@gmail.com>",
         "Repository": "CRAN",
-        "Date/Publication": "2026-07-25 02:50:02 UTC",
-        "Built": "R 4.6.2; x86_64-w64-mingw32; 2026-11-23 12:49:26 UTC; windows",
+        "Date/Publication": "2026-12-07 16:30:02 UTC",
+        "Built": "R 4.6.2; x86_64-w64-mingw32; 2026-12-10 00:51:38 UTC; windows",
         "Archs": "x64"
       }
     },
@@ -408,15 +408,15 @@
       "description": {
         "Package": "S7",
         "Title": "An Object Oriented System Meant to Become a Successor to S3 and\nS4",
-        "Version": "0.2.2",
+        "Version": "1.0.1",
         "Authors@R": "c(\n    person(\"Object-Oriented Programming Working Group\", role = \"cph\"),\n    person(\"Davis\", \"Vaughan\", role = \"aut\"),\n    person(\"Jim\", \"Hester\", role = \"aut\",\n           comment = c(ORCID = \"0000-0002-2739-7082\")),\n    person(\"Tomasz\", \"Kalinowski\", role = \"aut\"),\n    person(\"Will\", \"Landau\", role = \"aut\"),\n    person(\"Michael\", \"Lawrence\", role = \"aut\"),\n    person(\"Martin\", \"Maechler\", role = \"aut\",\n           comment = c(ORCID = \"0000-0002-8685-9910\")),\n    person(\"Luke\", \"Tierney\", role = \"aut\"),\n    person(\"Hadley\", \"Wickham\", , \"hadley@posit.co\", role = c(\"aut\", \"cre\"),\n           comment = c(ORCID = \"0000-0003-4757-117X\"))\n  )",
         "Description": "A new object oriented programming system designed to be a\n    successor to S3 and S4. It includes formal class, generic, and method\n    specification, and a limited form of multiple dispatch. It has been\n    designed and implemented collaboratively by the R Consortium\n    Object-Oriented Programming Working Group, which includes\n    representatives from R-Core, 'Bioconductor', 'Posit'/'tidyverse', and\n    the wider R community.",
         "License": "MIT + file LICENSE",
         "URL": "https://rconsortium.github.io/S7/,\nhttps://github.com/RConsortium/S7",
         "BugReports": "https://github.com/RConsortium/S7/issues",
-        "Depends": "R (>= 3.5.0)",
-        "Imports": "utils",
-        "Suggests": "bench, callr, covr, knitr, methods, rmarkdown, testthat (>=\n3.2.0), tibble",
+        "Depends": "R (>= 4.2.0)",
+        "Imports": "methods, utils",
+        "Suggests": "bench, callr, covr, knitr, lifecycle, rmarkdown, testthat (>=\n3.3.0), tibble, withr",
         "VignetteBuilder": "knitr",
         "Config/build/compilation-database": "true",
         "Config/Needs/website": "sloop",
@@ -424,21 +424,15 @@
         "Config/testthat/parallel": "TRUE",
         "Config/testthat/start-first": "external-generic",
         "Encoding": "UTF-8",
-        "RoxygenNote": "7.3.3",
+        "Config/roxygen2/version": "8.1.1",
         "NeedsCompilation": "yes",
-        "Packaged": "2026-04-20 21:37:20 UTC; hadleywickham",
+        "Packaged": "2026-12-04 19:49:01 UTC; hadleywickham",
         "Author": "Object-Oriented Programming Working Group [cph],\n  Davis Vaughan [aut],\n  Jim Hester [aut] (ORCID: <https://orcid.org/0000-0002-2739-7082>),\n  Tomasz Kalinowski [aut],\n  Will Landau [aut],\n  Michael Lawrence [aut],\n  Martin Maechler [aut] (ORCID: <https://orcid.org/0000-0002-8685-9910>),\n  Luke Tierney [aut],\n  Hadley Wickham [aut, cre] (ORCID:\n    <https://orcid.org/0000-0003-4757-117X>)",
         "Maintainer": "Hadley Wickham <hadley@posit.co>",
         "Repository": "CRAN",
-        "Date/Publication": "2026-04-22 11:00:10 UTC",
-        "Built": "R 4.6.1; x86_64-w64-mingw32; 2026-10-21 01:07:13 UTC; windows",
-        "Archs": "x64",
-        "RemoteType": "standard",
-        "RemotePkgRef": "S7",
-        "RemoteRef": "S7",
-        "RemoteRepos": "https://cran.rstudio.com",
-        "RemotePkgPlatform": "x86_64-w64-mingw32",
-        "RemoteSha": "0.2.2"
+        "Date/Publication": "2026-12-04 23:10:13 UTC",
+        "Built": "R 4.6.2; x86_64-w64-mingw32; 2026-12-07 11:09:14 UTC; windows",
+        "Archs": "x64"
       }
     },
     "SimDesign": {
@@ -447,7 +441,7 @@
       "description": {
         "Package": "SimDesign",
         "Title": "Structure for Organizing Monte Carlo Simulation Designs",
-        "Version": "2.28",
+        "Version": "2.29",
         "Authors@R": "c(person(\"Phil\", \"Chalmers\", email = \"rphilip.chalmers@gmail.com\", role = c(\"aut\", \"cre\"),\n                    comment = c(ORCID=\"0000-0001-5332-2810\")),\n             person(\"Matthew\", \"Sigal\", role = c(\"ctb\")),\n             person(\"Ogreden\", family=\"Oguzhan\", role = c(\"ctb\")),\n             person(\"Mikko\", family=\"Rönkkö\", role = c(\"aut\")),\n             person(\"Moritz\", family=\"Ketzer\", role = c(\"ctb\")))",
         "Description": "Provides tools to safely and efficiently organize and execute \n    Monte Carlo simulation experiments in R.\n    The package controls the structure and back-end of Monte Carlo simulation experiments\n    by utilizing a generate-analyse-summarise workflow. The workflow safeguards against \n    common simulation coding issues, such as automatically re-simulating non-convergent results, \n    prevents inadvertently overwriting simulation files, catches error and warning messages\n    during execution, implicitly supports parallel processing with high-quality random number \n    generation, and provides tools for managing high-performance computing (HPC) array jobs\n    submitted to schedulers such as SLURM. For a pedagogical introduction to the package see\n    Sigal and Chalmers (2016) <doi:10.1080/10691898.2016.1246953>. For a more in-depth overview of \n    the package and its design philosophy see Chalmers and Adkins (2020) <doi:10.20982/tqmp.16.4.p248>.",
         "VignetteBuilder": "knitr",
@@ -458,15 +452,21 @@
         "ByteCompile": "yes",
         "LazyData": "true",
         "URL": "http://philchalmers.github.io/SimDesign/,\nhttps://github.com/philchalmers/SimDesign/wiki",
+        "BugReports": "https://github.com/philchalmers/SimDesign/issues?state=open",
         "Encoding": "UTF-8",
-        "Config/roxygen2/version": "8.1.0",
+        "Config/roxygen2/version": "8.1.2",
         "NeedsCompilation": "no",
-        "Packaged": "2026-10-06 00:07:35 UTC; phil",
+        "Packaged": "2026-12-10 17:01:57 UTC; phil",
         "Author": "Phil Chalmers [aut, cre] (ORCID:\n    <https://orcid.org/0000-0001-5332-2810>),\n  Matthew Sigal [ctb],\n  Ogreden Oguzhan [ctb],\n  Mikko Rönkkö [aut],\n  Moritz Ketzer [ctb]",
         "Maintainer": "Phil Chalmers <rphilip.chalmers@gmail.com>",
         "Repository": "CRAN",
-        "Date/Publication": "2026-10-06 02:30:02 UTC",
-        "Built": "R 4.6.2; ; 2026-11-23 14:29:30 UTC; windows"
+        "Date/Publication": "2026-12-10 20:00:02 UTC",
+        "Built": "R 4.6.2; ; 2026-12-12 00:52:54 UTC; windows",
+        "RemoteType": "standard",
+        "RemotePkgRef": "SimDesign",
+        "RemoteRef": "SimDesign",
+        "RemoteRepos": "https://cran.rstudio.com",
+        "RemoteSha.Version": "2.29"
       }
     },
     "askpass": {
@@ -528,7 +528,7 @@
       "Repository": "https://cloud.r-project.org",
       "description": {
         "Package": "audio",
-        "Version": "0.1-12",
+        "Version": "0.1-13",
         "Title": "Audio Interface for R",
         "Author": "Simon Urbanek [aut, cre, cph] (https://urbanek.nz, ORCID:\n    <https://orcid.org/0000-0003-2297-1732>)",
         "Authors@R": "person(\"Simon\", \"Urbanek\", role=c(\"aut\",\"cre\",\"cph\"), email=\"Simon.Urbanek@r-project.org\", comment=c(\"https://urbanek.nz\", ORCID=\"0000-0003-2297-1732\"))",
@@ -539,17 +539,11 @@
         "URL": "http://www.rforge.net/audio/",
         "BugReports": "https://github.com/s-u/audio/issues/",
         "NeedsCompilation": "yes",
-        "Packaged": "2025-12-15 10:01:26 UTC; rforge",
+        "Packaged": "2026-12-08 17:54:41 UTC; rforge",
         "Repository": "CRAN",
-        "Date/Publication": "2025-12-15 10:23:11 UTC",
-        "Built": "R 4.6.1; x86_64-w64-mingw32; 2026-08-19 11:48:59 UTC; windows",
-        "Archs": "x64",
-        "RemoteType": "standard",
-        "RemotePkgRef": "audio",
-        "RemoteRef": "audio",
-        "RemoteRepos": "https://cran.rstudio.com",
-        "RemotePkgPlatform": "x86_64-w64-mingw32",
-        "RemoteSha": "0.1-12"
+        "Date/Publication": "2026-12-09 11:20:13 UTC",
+        "Built": "R 4.6.2; x86_64-w64-mingw32; 2026-12-10 00:51:42 UTC; windows",
+        "Archs": "x64"
       }
     },
     "base64enc": {
@@ -1065,7 +1059,7 @@
         "Package": "curl",
         "Type": "Package",
         "Title": "A Modern and Flexible Web Client for R",
-        "Version": "8.1.0",
+        "Version": "8.3.0",
         "Authors@R": "c(\n    person(\"Jeroen\", \"Ooms\", role = c(\"aut\", \"cre\"), email = \"jeroenooms@gmail.com\",\n      comment = c(ORCID = \"0000-0002-4035-0289\")),\n    person(\"Hadley\", \"Wickham\", role = \"ctb\"),\n    person(\"Posit Software, PBC\", role = \"cph\"))",
         "Description": "Bindings to 'libcurl' <https://curl.se/libcurl/> for performing fully\n    configurable HTTP/FTP requests where responses can be processed in memory, on\n    disk, or streaming via the callback or connection interfaces. Some knowledge\n    of 'libcurl' is recommended; for a more-user-friendly web client see the \n    'httr2' package which builds on this package with http specific tools and logic.",
         "License": "MIT + file LICENSE",
@@ -1079,18 +1073,18 @@
         "Language": "en-US",
         "Config/roxygen2/version": "8.0.0",
         "NeedsCompilation": "yes",
-        "Packaged": "2026-10-14 10:10:35 UTC; jeroen",
+        "Packaged": "2026-12-10 18:09:42 UTC; jeroen",
         "Author": "Jeroen Ooms [aut, cre] (ORCID: <https://orcid.org/0000-0002-4035-0289>),\n  Hadley Wickham [ctb],\n  Posit Software, PBC [cph]",
         "Maintainer": "Jeroen Ooms <jeroenooms@gmail.com>",
         "Repository": "CRAN",
-        "Date/Publication": "2026-10-14 12:12:13 UTC",
-        "Built": "R 4.6.1; x86_64-w64-mingw32; 2026-10-21 01:07:25 UTC; windows",
+        "Date/Publication": "2026-12-11 17:42:06 UTC",
+        "Built": "R 4.6.2; x86_64-w64-mingw32; 2026-12-12 00:51:28 UTC; windows",
         "Archs": "x64",
         "RemoteType": "standard",
         "RemotePkgRef": "curl",
         "RemoteRef": "curl",
         "RemoteRepos": "https://cran.rstudio.com",
-        "RemoteSha.Version": "8.1.0"
+        "RemoteSha.Version": "8.3.0"
       }
     },
     "cvar": {
@@ -2519,8 +2513,8 @@
       "Repository": "https://cloud.r-project.org",
       "description": {
         "Package": "nlme",
-        "Version": "3.1-172",
-        "Date": "2026-10-31",
+        "Version": "3.1-173",
+        "Date": "2026-12-07",
         "Priority": "recommended",
         "Title": "Linear and Nonlinear Mixed Effects Models",
         "Authors@R": "c(person(\"José\", \"Pinheiro\", role = \"aut\", comment = \"S version\"),\n             person(\"Douglas\", \"Bates\", role = \"aut\", comment = \"up to 2007\"),\n             person(\"Saikat\", \"DebRoy\", role = \"ctb\", comment = \"up to 2002\"),\n             person(\"Deepayan\", \"Sarkar\", role = \"ctb\", comment = \"up to 2005\"),\n             person(\"EISPACK authors\", role = \"ctb\", comment = \"src/rs.f\"),\n\t     person(\"Siem\", \"Heisterkamp\", role = \"ctb\", comment = \"Author fixed sigma\"),\n             person(\"Bert\", \"Van Willigen\",role = \"ctb\", comment = \"Programmer fixed sigma\"),\n             person(\"Johannes\", \"Ranke\", role = \"ctb\", comment = \"varConstProp()\"),\n\t     person(\"R Core Team\", email = \"R-core@R-project.org\",\n                    role = c(\"aut\", \"cre\"), comment = c(ROR = \"02zz1nj61\")))",
@@ -2536,12 +2530,12 @@
         "MailingList": "R-help@r-project.org",
         "URL": "https://svn.r-project.org/R-packages/trunk/nlme/",
         "NeedsCompilation": "yes",
-        "Packaged": "2026-10-31 08:58:36 UTC; ripley",
+        "Packaged": "2026-12-08 10:05:33 UTC; hornik",
         "Author": "José Pinheiro [aut] (S version),\n  Douglas Bates [aut] (up to 2007),\n  Saikat DebRoy [ctb] (up to 2002),\n  Deepayan Sarkar [ctb] (up to 2005),\n  EISPACK authors [ctb] (src/rs.f),\n  Siem Heisterkamp [ctb] (Author fixed sigma),\n  Bert Van Willigen [ctb] (Programmer fixed sigma),\n  Johannes Ranke [ctb] (varConstProp()),\n  R Core Team [aut, cre] (ROR: <https://ror.org/02zz1nj61>)",
         "Maintainer": "R Core Team <R-core@R-project.org>",
         "Repository": "CRAN",
-        "Date/Publication": "2026-10-31 09:07:01 UTC",
-        "Built": "R 4.6.2; x86_64-w64-mingw32; 2026-11-23 12:49:20 UTC; windows",
+        "Date/Publication": "2026-12-08 12:08:47 UTC",
+        "Built": "R 4.6.2; x86_64-w64-mingw32; 2026-12-10 00:51:34 UTC; windows",
         "Archs": "x64"
       }
     },
@@ -2552,7 +2546,7 @@
         "Package": "openssl",
         "Type": "Package",
         "Title": "Toolkit for Encryption, Signatures and Certificates Based on\nOpenSSL",
-        "Version": "2.6.0",
+        "Version": "3.0.0",
         "Authors@R": "c(person(\"Jeroen\", \"Ooms\", role = c(\"aut\", \"cre\"), email = \"jeroenooms@gmail.com\",\n    comment = c(ORCID = \"0000-0002-4035-0289\")),\n    person(\"Oliver\", \"Keyes\", role = \"ctb\"))",
         "Description": "Bindings to OpenSSL libssl and libcrypto, plus custom SSH key parsers.\n    Supports RSA, DSA and EC curves P-256, P-384, P-521, and curve25519. Cryptographic\n    signatures can either be created and verified manually or via x509 certificates. \n    AES can be used in cbc, ctr or gcm mode for symmetric encryption; RSA for asymmetric\n    (public key) encryption or EC for Diffie Hellman. High-level envelope functions \n    combine RSA and AES for encrypting arbitrary sized data. Other utilities include key\n    generators, hash functions (md5, sha1, sha256, etc), base64 encoder, a secure random\n    number generator, and 'bignum' math methods for manually performing crypto \n    calculations on large multibyte integers.",
         "License": "MIT + file LICENSE",
@@ -2565,12 +2559,12 @@
         "Encoding": "UTF-8",
         "Config/roxygen2/version": "8.0.0",
         "NeedsCompilation": "yes",
-        "Packaged": "2026-11-16 17:49:35 UTC; jeroen",
+        "Packaged": "2026-12-07 03:02:49 UTC; jeroen",
         "Author": "Jeroen Ooms [aut, cre] (ORCID: <https://orcid.org/0000-0002-4035-0289>),\n  Oliver Keyes [ctb]",
         "Maintainer": "Jeroen Ooms <jeroenooms@gmail.com>",
         "Repository": "CRAN",
-        "Date/Publication": "2026-11-17 07:50:17 UTC",
-        "Built": "R 4.6.2; x86_64-w64-mingw32; 2026-11-23 13:02:09 UTC; windows",
+        "Date/Publication": "2026-12-07 05:00:03 UTC",
+        "Built": "R 4.6.2; x86_64-w64-mingw32; 2026-12-07 11:09:25 UTC; windows",
         "Archs": "x64"
       }
     },
@@ -2859,35 +2853,34 @@
       "Source": "CRAN",
       "Repository": "https://cloud.r-project.org",
       "description": {
+        "Config/rig/note": "This file was created by rig, do not edit it manually",
         "Package": "processx",
         "Title": "Execute and Control System Processes",
-        "Version": "3.9.0",
-        "Authors@R": "c(\n    person(\"Gábor\", \"Csárdi\", , \"csardi.gabor@gmail.com\", role = c(\"aut\", \"cre\", \"cph\"),\n           comment = c(ORCID = \"0000-0001-7098-9676\")),\n    person(\"Winston\", \"Chang\", role = \"aut\"),\n    person(\"Posit Software, PBC\", role = c(\"cph\", \"fnd\"),\n           comment = c(ROR = \"03wc8by49\")),\n    person(\"Ascent Digital Services\", role = c(\"cph\", \"fnd\"))\n  )",
+        "Version": "3.10.0",
+        "Authors@R": "c(\n    person(\"Gábor\", \"Csárdi\", email = \"csardi.gabor@gmail.com\",\n           role = c(\"aut\", \"cre\", \"cph\"),\n           comment = c(ORCID = \"0000-0001-7098-9676\")),\n    person(\"Winston\", \"Chang\", role = \"aut\"),\n    person(\"Posit Software, PBC\", role = c(\"cph\", \"fnd\"),\n           comment = c(ROR = \"03wc8by49\")),\n    person(\"Ascent Digital Services\", role = c(\"cph\", \"fnd\"))\n  )",
         "Description": "Tools to run system processes in the background.  It can\n    check if a background process is running; wait on a background process\n    to finish; get the exit status of finished processes; kill background\n    processes. It can read the standard output and error of the processes,\n    using non-blocking connections. 'processx' can poll a process for\n    standard output or error, with a timeout. It can also poll several\n    processes at once.",
         "License": "MIT + file LICENSE",
         "URL": "https://processx.r-lib.org, https://github.com/r-lib/processx",
         "BugReports": "https://github.com/r-lib/processx/issues",
         "Depends": "R (>= 3.4.0)",
         "Imports": "ps (>= 1.9.3), R6, utils",
-        "Suggests": "callr (>= 3.7.3), cli (>= 3.3.0), codetools, covr, curl,\ndebugme, parallel, rlang (>= 1.0.2), testthat (>= 3.0.0),\nwebfakes, withr",
-        "Config/Needs/website": "tidyverse/tidytemplate",
+        "Suggests": "callr (>= 3.7.3), cli (>= 3.3.0), codetools, covr, curl,\ndebugme, parallel, pkgload, rlang (>= 1.0.2), testthat (>=\n3.0.0), webfakes, withr",
+        "Config/Needs/check": "rcmdcheck",
+        "Config/Needs/coverage": "gaborcsardi/uncovr",
+        "Config/Needs/website": "pkgdown, tidyverse/tidytemplate",
         "Config/testthat/edition": "3",
         "Config/usethis/last-upkeep": "2025-04-25",
+        "Config/testthat/parallel": "true",
         "Encoding": "UTF-8",
-        "RoxygenNote": "7.3.3",
+        "Config/roxygen2/version": "8.1.1",
         "NeedsCompilation": "yes",
-        "Packaged": "2026-04-22 10:56:15 UTC; gaborcsardi",
+        "Packaged": "2026-11-19 05:36:23 UTC; gaborcsardi",
         "Author": "Gábor Csárdi [aut, cre, cph] (ORCID:\n    <https://orcid.org/0000-0001-7098-9676>),\n  Winston Chang [aut],\n  Posit Software, PBC [cph, fnd] (ROR: <https://ror.org/03wc8by49>),\n  Ascent Digital Services [cph, fnd]",
         "Maintainer": "Gábor Csárdi <csardi.gabor@gmail.com>",
         "Repository": "CRAN",
-        "Date/Publication": "2026-04-22 12:00:02 UTC",
-        "Built": "R 4.6.1; x86_64-w64-mingw32; 2026-10-21 02:09:52 UTC; windows",
-        "Archs": "x64",
-        "RemoteType": "standard",
-        "RemotePkgRef": "processx",
-        "RemoteRef": "processx",
-        "RemoteRepos": "https://cran.rstudio.com",
-        "RemoteSha.Version": "3.9.0"
+        "Date/Publication": "2026-11-19 06:30:02 UTC",
+        "Built": "R 4.6.2; x86_64-w64-mingw32; 2026-12-07 13:24:53 UTC; windows",
+        "Archs": "x64"
       }
     },
     "progressr": {
@@ -3244,33 +3237,28 @@
       "description": {
         "Type": "Package",
         "Package": "sass",
-        "Version": "0.4.10",
         "Title": "Syntactically Awesome Style Sheets ('Sass')",
-        "Description": "An 'SCSS' compiler, powered by the 'LibSass' library. With this,\n    R developers can use variables, inheritance, and functions to generate\n    dynamic style sheets. The package uses the 'Sass CSS' extension language,\n    which is stable, powerful, and CSS compatible.",
-        "Authors@R": "c(\n    person(\"Joe\", \"Cheng\", , \"joe@rstudio.com\", \"aut\"),\n    person(\"Timothy\", \"Mastny\", , \"tim.mastny@gmail.com\", \"aut\"),\n    person(\"Richard\", \"Iannone\", , \"rich@rstudio.com\", \"aut\",\n       comment = c(ORCID = \"0000-0003-3925-190X\")),\n    person(\"Barret\", \"Schloerke\", , \"barret@rstudio.com\", \"aut\",\n           comment = c(ORCID = \"0000-0001-9986-114X\")),\n    person(\"Carson\", \"Sievert\", , \"carson@rstudio.com\", c(\"aut\", \"cre\"),\n           comment = c(ORCID = \"0000-0002-4958-2844\")),\n    person(\"Christophe\", \"Dervieux\", , \"cderv@rstudio.com\", c(\"ctb\"),\n           comment = c(ORCID = \"0000-0003-4474-2498\")),\n    person(family = \"RStudio\", role = c(\"cph\", \"fnd\")),\n    person(family = \"Sass Open Source Foundation\", role = c(\"ctb\", \"cph\"),\n           comment = \"LibSass library\"),\n    person(\"Greter\", \"Marcel\", role = c(\"ctb\", \"cph\"),\n           comment = \"LibSass library\"),\n    person(\"Mifsud\", \"Michael\", role = c(\"ctb\", \"cph\"),\n           comment = \"LibSass library\"),\n    person(\"Hampton\", \"Catlin\", role = c(\"ctb\", \"cph\"),\n           comment = \"LibSass library\"),\n    person(\"Natalie\", \"Weizenbaum\", role = c(\"ctb\", \"cph\"),\n           comment = \"LibSass library\"),\n    person(\"Chris\", \"Eppstein\", role = c(\"ctb\", \"cph\"),\n           comment = \"LibSass library\"),\n    person(\"Adams\", \"Joseph\", role = c(\"ctb\", \"cph\"),\n           comment = \"json.cpp\"),\n    person(\"Trifunovic\", \"Nemanja\", role = c(\"ctb\", \"cph\"),\n           comment = \"utf8.h\")\n    )",
+        "Version": "0.5.0",
+        "Authors@R": "c(\n    person(\"Joe\", \"Cheng\", , \"joe@posit.co\", role = \"aut\"),\n    person(\"Timothy\", \"Mastny\", , \"tim.mastny@gmail.com\", role = \"aut\"),\n    person(\"Richard\", \"Iannone\", , \"rich@posit.co\", role = \"aut\",\n           comment = c(ORCID = \"0000-0003-3925-190X\")),\n    person(\"Barret\", \"Schloerke\", , \"barret@posit.co\", role = \"aut\",\n           comment = c(ORCID = \"0000-0001-9986-114X\")),\n    person(\"Carson\", \"Sievert\", , \"carson@posit.co\", role = c(\"aut\", \"cre\"),\n           comment = c(ORCID = \"0000-0002-4958-2844\")),\n    person(\"Christophe\", \"Dervieux\", , \"cderv@posit.co\", role = \"ctb\",\n           comment = c(ORCID = \"0000-0003-4474-2498\")),\n    person(, \"RStudio\", role = c(\"cph\", \"fnd\")),\n    person(, \"Sass Open Source Foundation\", role = c(\"ctb\", \"cph\"),\n           comment = \"LibSass library\"),\n    person(\"Greter\", \"Marcel\", role = c(\"ctb\", \"cph\"),\n           comment = \"LibSass library\"),\n    person(\"Mifsud\", \"Michael\", role = c(\"ctb\", \"cph\"),\n           comment = \"LibSass library\"),\n    person(\"Hampton\", \"Catlin\", role = c(\"ctb\", \"cph\"),\n           comment = \"LibSass library\"),\n    person(\"Natalie\", \"Weizenbaum\", role = c(\"ctb\", \"cph\"),\n           comment = \"LibSass library\"),\n    person(\"Chris\", \"Eppstein\", role = c(\"ctb\", \"cph\"),\n           comment = \"LibSass library\"),\n    person(\"Adams\", \"Joseph\", role = c(\"ctb\", \"cph\"),\n           comment = \"json.cpp\"),\n    person(\"Trifunovic\", \"Nemanja\", role = c(\"ctb\", \"cph\"),\n           comment = \"utf8.h\")\n  )",
+        "Description": "An 'SCSS' compiler, powered by the 'LibSass' library. With\n    this, R developers can use variables, inheritance, and functions to\n    generate dynamic style sheets. The package uses the 'Sass CSS'\n    extension language, which is stable, powerful, and CSS compatible.",
         "License": "MIT + file LICENSE",
         "URL": "https://rstudio.github.io/sass/, https://github.com/rstudio/sass",
         "BugReports": "https://github.com/rstudio/sass/issues",
-        "Encoding": "UTF-8",
-        "RoxygenNote": "7.3.2",
-        "SystemRequirements": "GNU make",
-        "Imports": "fs (>= 1.2.4), rlang (>= 0.4.10), htmltools (>= 0.5.1), R6,\nrappdirs",
-        "Suggests": "testthat, knitr, rmarkdown, withr, shiny, curl",
+        "Imports": "fs (>= 1.2.4), htmltools (>= 0.5.1), R6, rappdirs, rlang (>=\n0.4.10)",
+        "Suggests": "curl, knitr, rmarkdown, shiny, testthat, withr",
         "VignetteBuilder": "knitr",
+        "Config/roxygen2/version": "8.1.1",
         "Config/testthat/edition": "3",
+        "Encoding": "UTF-8",
+        "SystemRequirements": "GNU make",
         "NeedsCompilation": "yes",
-        "Packaged": "2025-04-11 18:34:19 UTC; cpsievert",
-        "Author": "Joe Cheng [aut],\n  Timothy Mastny [aut],\n  Richard Iannone [aut] (<https://orcid.org/0000-0003-3925-190X>),\n  Barret Schloerke [aut] (<https://orcid.org/0000-0001-9986-114X>),\n  Carson Sievert [aut, cre] (<https://orcid.org/0000-0002-4958-2844>),\n  Christophe Dervieux [ctb] (<https://orcid.org/0000-0003-4474-2498>),\n  RStudio [cph, fnd],\n  Sass Open Source Foundation [ctb, cph] (LibSass library),\n  Greter Marcel [ctb, cph] (LibSass library),\n  Mifsud Michael [ctb, cph] (LibSass library),\n  Hampton Catlin [ctb, cph] (LibSass library),\n  Natalie Weizenbaum [ctb, cph] (LibSass library),\n  Chris Eppstein [ctb, cph] (LibSass library),\n  Adams Joseph [ctb, cph] (json.cpp),\n  Trifunovic Nemanja [ctb, cph] (utf8.h)",
-        "Maintainer": "Carson Sievert <carson@rstudio.com>",
+        "Packaged": "2026-11-18 22:44:24 UTC; cpsievert",
+        "Author": "Joe Cheng [aut],\n  Timothy Mastny [aut],\n  Richard Iannone [aut] (ORCID: <https://orcid.org/0000-0003-3925-190X>),\n  Barret Schloerke [aut] (ORCID: <https://orcid.org/0000-0001-9986-114X>),\n  Carson Sievert [aut, cre] (ORCID:\n    <https://orcid.org/0000-0002-4958-2844>),\n  Christophe Dervieux [ctb] (ORCID:\n    <https://orcid.org/0000-0003-4474-2498>),\n  RStudio [cph, fnd],\n  Sass Open Source Foundation [ctb, cph] (LibSass library),\n  Greter Marcel [ctb, cph] (LibSass library),\n  Mifsud Michael [ctb, cph] (LibSass library),\n  Hampton Catlin [ctb, cph] (LibSass library),\n  Natalie Weizenbaum [ctb, cph] (LibSass library),\n  Chris Eppstein [ctb, cph] (LibSass library),\n  Adams Joseph [ctb, cph] (json.cpp),\n  Trifunovic Nemanja [ctb, cph] (utf8.h)",
+        "Maintainer": "Carson Sievert <carson@posit.co>",
         "Repository": "CRAN",
-        "Date/Publication": "2025-04-11 19:50:02 UTC",
-        "Built": "R 4.6.1; x86_64-w64-mingw32; 2026-10-21 02:31:42 UTC; windows",
-        "Archs": "x64",
-        "RemoteType": "standard",
-        "RemotePkgRef": "sass",
-        "RemoteRef": "sass",
-        "RemoteRepos": "https://cran.rstudio.com",
-        "RemoteSha.Version": "0.4.10"
+        "Date/Publication": "2026-11-20 08:50:18 UTC",
+        "Built": "R 4.6.2; x86_64-w64-mingw32; 2026-12-07 13:46:23 UTC; windows",
+        "Archs": "x64"
       }
     },
     "scales": {
@@ -4011,31 +3999,24 @@
         "Package": "xfun",
         "Type": "Package",
         "Title": "Supporting Functions for Packages Maintained by 'Yihui Xie'",
-        "Version": "0.62",
+        "Version": "0.63",
         "Authors@R": "c(\n  person(\"Yihui\", \"Xie\", role = c(\"aut\", \"cre\", \"cph\"), email = \"xie@yihui.name\", comment = c(ORCID = \"0000-0003-0645-5666\", URL = \"https://yihui.org\")),\n  person(\"Wush\", \"Wu\", role = \"ctb\"),\n  person(\"Daijiang\", \"Li\", role = \"ctb\"),\n  person(\"Xianying\", \"Tan\", role = \"ctb\"),\n  person(\"Salim\", \"Brüggemann\", role = \"ctb\", email = \"salim-b@pm.me\", comment = c(ORCID = \"0000-0002-5329-5987\")),\n  person(\"Christophe\", \"Dervieux\", role = \"ctb\"),\n  person()\n  )",
         "Description": "Miscellaneous functions commonly used in other packages maintained by 'Yihui Xie'.",
         "Depends": "R (>= 3.2.0)",
-        "Imports": "grDevices, stats, tools",
-        "Suggests": "testit, parallel, codetools, methods, rstudioapi, tinytex (>=\n0.30), mime, litedown (>= 0.6), knitr (>= 1.50), remotes, pak,\ncurl, xml2, jsonlite, magick, yaml, data.table, qs2",
+        "Suggests": "testit (>= 1.3), parallel, codetools, methods, rstudioapi,\ntinytex (>= 0.30), mime, litedown (>= 0.6), knitr (>= 1.50),\nremotes, pak, curl, xml2, jsonlite, magick, yaml, data.table,\nqs2",
         "License": "MIT + file LICENSE",
         "URL": "https://github.com/yihui/xfun",
         "BugReports": "https://github.com/yihui/xfun/issues",
         "Encoding": "UTF-8",
-        "VignetteBuilder": "litedown",
         "Config/roxygen2/version": "8.1.1",
         "NeedsCompilation": "yes",
-        "Packaged": "2026-10-16 01:24:19 UTC; yihui",
+        "Packaged": "2026-11-30 03:56:56 UTC; yihui",
         "Author": "Yihui Xie [aut, cre, cph] (ORCID:\n    <https://orcid.org/0000-0003-0645-5666>, URL: https://yihui.org),\n  Wush Wu [ctb],\n  Daijiang Li [ctb],\n  Xianying Tan [ctb],\n  Salim Brüggemann [ctb] (ORCID: <https://orcid.org/0000-0002-5329-5987>),\n  Christophe Dervieux [ctb]",
         "Maintainer": "Yihui Xie <xie@yihui.name>",
         "Repository": "CRAN",
-        "Date/Publication": "2026-10-16 03:30:02 UTC",
-        "Built": "R 4.6.1; x86_64-w64-mingw32; 2026-10-21 01:07:21 UTC; windows",
-        "Archs": "x64",
-        "RemoteType": "standard",
-        "RemotePkgRef": "xfun",
-        "RemoteRef": "xfun",
-        "RemoteRepos": "https://cran.rstudio.com",
-        "RemoteSha.Version": "0.62"
+        "Date/Publication": "2026-11-30 04:50:02 UTC",
+        "Built": "R 4.6.2; x86_64-w64-mingw32; 2026-12-07 12:18:30 UTC; windows",
+        "Archs": "x64"
       }
     },
     "xtable": {
@@ -4106,13 +4087,13 @@
       "checksum": "17f847933966777e7397760158d3dc05"
     },
     "app.R": {
-      "checksum": "8ef8fb8471632bc231f6fc0e371dbd28"
+      "checksum": "df8e3cbe607f25fc10fff7116a1079d2"
     },
     "CITATION.cff": {
       "checksum": "8203ff87d12b3ea168e59a77734057cd"
     },
     "DESCRIPTION": {
-      "checksum": "e908dd69028fbe940613dd46ee50d5ae"
+      "checksum": "31f602fdf4d3120b113d54f5f08b9208"
     },
     "inst/app/www/dark_mode.css": {
       "checksum": "55af1e41681e1bbea5e2c3af902732a3"
@@ -4160,49 +4141,49 @@
       "checksum": "b1c9af6838cb0690b60c3a748e085770"
     },
     "R/app_ui.R": {
-      "checksum": "b5c075d61a0b042d3a6f5259c9dc30f7"
+      "checksum": "298c8a34ef653ab372618eb1c45fc15b"
     },
     "R/fct_cat.R": {
-      "checksum": "d9fc0b182bdd007804ef3c1ce86456d5"
+      "checksum": "144dc5e24f7ba1ea68398fefa6bc51ca"
     },
     "R/fct_cat_engine_common.R": {
-      "checksum": "8c2091aa29d642d4411e1fc69a91c700"
+      "checksum": "21e1a0c053a7fdc9db9a7f92a3a22d7e"
     },
     "R/fct_cat_engine_dichotomous.R": {
-      "checksum": "6edd61eee0127a10a91a59aef35e91d4"
+      "checksum": "00f1602bb0b0a9b2d603c95a1352792d"
     },
     "R/fct_cat_engine_ggrm.R": {
-      "checksum": "254a0363d93a2eedb5280882e9afd73a"
+      "checksum": "950780530406a2de8265f741406dabdf"
     },
     "R/fct_cat_engine_grm.R": {
-      "checksum": "3e7003d6fe7d429a3692c69f0070925f"
+      "checksum": "579f3cd50d2d5b6e08cb1f14b8431a5c"
     },
     "R/fct_cat_engine_nrm.R": {
-      "checksum": "1b4e68ebc0d52e529038c5fe30db91e5"
+      "checksum": "fda593bd2f1477f859ea0144059b18cf"
     },
     "R/fct_cat_engine_pcm.R": {
-      "checksum": "9cb1651c2c97ff707569647f66c4a06b"
+      "checksum": "7f07816bd9f66a6a98da35c8c2332995"
     },
     "R/fct_cat_engine_rsm.R": {
-      "checksum": "f9a39139e153b268a4f0575f3028e7d0"
+      "checksum": "78e1b376f2dc3a9580204b04581cf726"
     },
     "R/fct_estimation.R": {
-      "checksum": "0dfcb1b7e31491bd9c84ea13919f2f70"
+      "checksum": "43c68be8b4b61f906e4c432590a76f38"
     },
     "R/fct_models.R": {
       "checksum": "93d62438ad951044aaac61bd1cdd11a3"
     },
     "R/fct_plots.R": {
-      "checksum": "b88d6a197b190ce4df002bce9eed56c7"
+      "checksum": "3a9dc56345ae28827de5495e5d28cec9"
     },
     "R/fct_questionnaire.R": {
-      "checksum": "09fee47404c00c555da4d4abf78759c9"
+      "checksum": "f17c9293f0cff2907ab0ca778c36dd82"
     },
     "R/mod_about.R": {
       "checksum": "0bcf518895d74e51220cfc165fc0fcd7"
     },
     "R/mod_cat.R": {
-      "checksum": "26942dc9959dbbb4c3cbf62e8ba43964"
+      "checksum": "b37274e0035affffae166a5accc4c4ae"
     },
     "R/mod_eap_map.R": {
       "checksum": "17dd609f7936af82b6f4e18050574519"
@@ -4211,7 +4192,7 @@
       "checksum": "656d157b7f96c06147b83691960b029f"
     },
     "R/mod_grm.R": {
-      "checksum": "e157ab677ea9568e5a5203c65465fcba"
+      "checksum": "4823838bcac230e3323942a06e58d695"
     },
     "R/mod_grsm.R": {
       "checksum": "2ce23bb7d2b0cc12dc6c84c0e32ef1c3"
@@ -4238,13 +4219,13 @@
       "checksum": "3842d772c9ad064570a9e571c95bc0e9"
     },
     "R/run_app.R": {
-      "checksum": "9cf34cda071ebb41f47fe8819c34c710"
+      "checksum": "3afe60c5411c61980947d77bbb5d1952"
     },
     "R/utils_analytics.R": {
       "checksum": "6a574da859940a5359fa05b9e18c9edb"
     },
     "R/utils_helpers.R": {
-      "checksum": "11248776e8fd0af47d92489fae7ab007"
+      "checksum": "6da57bfdfd074a09e4782f278342b2b2"
     }
   },
   "users": null
