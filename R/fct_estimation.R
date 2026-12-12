@@ -68,8 +68,10 @@ simulate_responses <- function(theta, a = 1, b = 0, c = 0) {
 #' @examples
 #' set.seed(1)
 #' theta <- seq(-3, 3, length.out = 50)
-#' surface <- loglik_surface(responses = simulate_responses(theta = theta, a = 1, b = -0.5),
-#'                           theta = theta)
+#' surface <- loglik_surface(
+#'   responses = simulate_responses(theta = theta, a = 1, b = -0.5),
+#'   theta = theta
+#' )
 #' surface_maximum(loglik = surface)
 loglik_surface <- function(responses, theta, a = seq(-3, 3, by = 0.1), b = seq(-3, 3, by = 0.1), c = 0) {
   loglik <- matrix(0, length(a), length(b))
@@ -106,8 +108,10 @@ loglik_surface <- function(responses, theta, a = seq(-3, 3, by = 0.1), b = seq(-
 #' @examples
 #' set.seed(1)
 #' theta <- seq(-3, 3, length.out = 50)
-#' surface <- loglik_surface(responses = simulate_responses(theta = theta, a = 1, b = -0.5),
-#'                           theta = theta)
+#' surface <- loglik_surface(
+#'   responses = simulate_responses(theta = theta, a = 1, b = -0.5),
+#'   theta = theta
+#' )
 #' surface_maximum(loglik = surface)
 surface_maximum <- function(loglik, a = attr(loglik, "a"), b = attr(loglik, "b")) {
   cell <- which(loglik == max(loglik), arr.ind = TRUE)[1, ]
@@ -135,8 +139,10 @@ surface_maximum <- function(loglik, a = attr(loglik, "a"), b = attr(loglik, "b")
 #' @export
 #'
 #' @examples
-#' loglik_rasch(theta = c(-1, 0, 1), responses = response_pattern(score = 2),
-#'              b = c(-1.90, -0.60, -0.25, 0.30, 0.45))
+#' loglik_rasch(
+#'   theta = c(-1, 0, 1), responses = response_pattern(score = 2),
+#'   b = c(-1.90, -0.60, -0.25, 0.30, 0.45)
+#' )
 loglik_rasch <- function(theta, responses, b) {
   z <- outer(theta, b, "-")
   # u * z - log(1 + exp(z)) is the log of exp(u * z) / (1 + exp(z)), the probability of response u

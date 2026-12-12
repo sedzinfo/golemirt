@@ -83,14 +83,20 @@ this function should return the same result as catR::Pi(model="MGRM") \cr
 }
 \examples{
 \dontshow{if (requireNamespace("catR", quietly = TRUE)) withAutoprint(\{ # examplesIf}
-bank<-matrix(c(1.227,0.845,1.694,1.012,2.103,
-               -0.482,0.137,0.715,-0.936,0.298,
-               rep(1.812,5),rep(0.603,5),rep(-0.452,5),rep(-1.963,5)),
-             nrow=5,
-             dimnames=list(c(1,2,3,4,5),
-                           c("alphaj","bj","c1","c2","c3","c4")))
-pi_cat<-catR::Pi(th=0,bank,model="MGRM")
-pi<-compute_pi_ggrm(theta=0,bank=bank)
+bank <- matrix(
+  c(
+    1.227, 0.845, 1.694, 1.012, 2.103,
+    -0.482, 0.137, 0.715, -0.936, 0.298,
+    rep(1.812, 5), rep(0.603, 5), rep(-0.452, 5), rep(-1.963, 5)
+  ),
+  nrow = 5,
+  dimnames = list(
+    c(1, 2, 3, 4, 5),
+    c("alphaj", "bj", "c1", "c2", "c3", "c4")
+  )
+)
+pi_cat <- catR::Pi(th = 0, bank, model = "MGRM")
+pi <- compute_pi_ggrm(theta = 0, bank = bank)
 pi_cat
 pi
 isTRUE(all.equal(pi_cat[[1]], pi[[1]]))

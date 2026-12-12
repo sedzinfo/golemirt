@@ -61,7 +61,8 @@ mod_grm_server <- function(id) {
 
     output$plot <- plotly::renderPlotly({
       b <- c(input$b1, input$b2, input$b3, input$b4)
-      plot_category_curves(theta, prob_grm(theta, a = input$a, b = b, D = scaling_constant(input$D)),
+      plot_category_curves(
+        theta, prob_grm(theta, a = input$a, b = b, D = scaling_constant(input$D)),
         "Graded Response Model"
       )
     })

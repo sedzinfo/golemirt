@@ -93,14 +93,18 @@ numbered_cols <- function(d, prefix) {
 #' One row's values of some columns, without the missing ones
 #' @noRd
 row_values <- function(d, i, cols) {
-  if (!length(cols)) return(numeric(0))
+  if (!length(cols)) {
+    return(numeric(0))
+  }
   v <- suppressWarnings(as.numeric(unlist(d[i, cols])))
   v[!is.na(v)]
 }
 #' One numeric value of a row, or a default when the column is missing or empty
 #' @noRd
 row_value <- function(d, i, col, default = NA_real_) {
-  if (is.null(d[[col]])) return(default)
+  if (is.null(d[[col]])) {
+    return(default)
+  }
   v <- suppressWarnings(as.numeric(d[[col]][i]))
   if (is.na(v)) default else v
 }
@@ -149,7 +153,10 @@ item_to_engine <- function(d, i) {
       cc <- dd - dd[1]
       list(model = "nrm", par = as.vector(rbind(alpha[-1], cc[-1])), n_cat = length(ak))
     },
-    rasch2 = , `2pl` = , `3pl` = , `4pl` = {
+    rasch2 = ,
+    `2pl` = ,
+    `3pl` = ,
+    `4pl` = {
       dd <- need(row_value(d, i, "d"), "d")
       a <- if (type == "rasch2") 1 else need(a1, "a1")
       if (a <= 0) stop(sprintf("row %d: a1 must be positive", i + 1), call. = FALSE)
@@ -315,7 +322,8 @@ read_questionnaire <- function(file) {
 #' @examples
 #' \dontrun{
 #' fit <- mirt::mirt(responses, 1, itemtype = "graded")
-#' q <- questionnaire_from_mirt(fit = fit, scale = "Anxiety",
+#' q <- questionnaire_from_mirt(
+#'   fit = fit, scale = "Anxiety",
 #'   question = c("I worry a lot", "I feel tense"),
 #'   options = c("Never", "Sometimes", "Often", "Always")
 #' )
@@ -475,7 +483,9 @@ bank_matrix <- function(d) {
 #'   \code{answer - 1}, reversed on a reversed item.
 #' @noRd
 score_answer <- function(row, answer) {
-  if (row$model == "dichotomous" && !is.na(row$key)) return(as.integer(answer == row$key))
+  if (row$model == "dichotomous" && !is.na(row$key)) {
+    return(as.integer(answer == row$key))
+  }
   x <- answer - 1L
   if (isTRUE(row$reverse)) x <- row$n_cat - 1L - x
   as.integer(x)

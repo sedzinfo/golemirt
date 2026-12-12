@@ -33,33 +33,39 @@
 #'         d3Pi	third derivatives of the response probabilities for each item \cr
 #' @export
 #' @examplesIf requireNamespace("catR", quietly = TRUE)
-#' bank<-matrix(c(1.75,1.80,1.85,1.90,1.95,
-#'               -3,-2,0,2,3,
-#'                0.1,0.1,0.1,0.1,0.1,
-#'                0.9,0.9,0.9,0.9,0.9),
-#'              nrow=5,
-#'              dimnames=list(c(1,2,3,4,5),
-#'                            c("a","b","c","d")))
-#' pi_cat<-catR::Pi(th=0,bank)
-#' pi<-compute_pi_dichotomous(theta=0,bank=bank)
-#' data.frame(catr=pi_cat[[1]],pi=pi[[1]],equal=pi_cat[[1]]==pi[[1]])
-#' data.frame(catr=pi_cat[[2]],pi=pi[[2]],equal=pi_cat[[2]]==pi[[2]])
-#' data.frame(catr=pi_cat[[3]],pi=pi[[3]],equal=pi_cat[[3]]==pi[[3]])
-#' data.frame(catr=pi_cat[[4]],pi=pi[[4]],equal=pi_cat[[4]]==pi[[4]])
-compute_pi_dichotomous<-function(theta,bank,D=1) {
-  bank<-rbind(bank)
-  a<-bank[,1]
-  b<-bank[,2]
-  c<-bank[,3]
-  d<-bank[,4]
-  e<-exp(D*a*(theta-b))
-  Pi<-c+(d-c)*e/(1+e)
-  Pi[Pi==0]<-1e-10
-  Pi[Pi==1]<-1-1e-10
-  dPi<-D*a*e*(d-c)/(1+e)^2
-  d2Pi<-D^2*a^2*e*(1-e)*(d-c)/(1+e)^3
-  d3Pi<-D^3*a^3*e*(d-c)*(e^2-4*e+1)/(1+e)^4
-  result<-list(Pi=Pi,dPi=dPi,d2Pi=d2Pi,d3Pi=d3Pi)
+#' bank <- matrix(
+#'   c(
+#'     1.75, 1.80, 1.85, 1.90, 1.95,
+#'     -3, -2, 0, 2, 3,
+#'     0.1, 0.1, 0.1, 0.1, 0.1,
+#'     0.9, 0.9, 0.9, 0.9, 0.9
+#'   ),
+#'   nrow = 5,
+#'   dimnames = list(
+#'     c(1, 2, 3, 4, 5),
+#'     c("a", "b", "c", "d")
+#'   )
+#' )
+#' pi_cat <- catR::Pi(th = 0, bank)
+#' pi <- compute_pi_dichotomous(theta = 0, bank = bank)
+#' data.frame(catr = pi_cat[[1]], pi = pi[[1]], equal = pi_cat[[1]] == pi[[1]])
+#' data.frame(catr = pi_cat[[2]], pi = pi[[2]], equal = pi_cat[[2]] == pi[[2]])
+#' data.frame(catr = pi_cat[[3]], pi = pi[[3]], equal = pi_cat[[3]] == pi[[3]])
+#' data.frame(catr = pi_cat[[4]], pi = pi[[4]], equal = pi_cat[[4]] == pi[[4]])
+compute_pi_dichotomous <- function(theta, bank, D = 1) {
+  bank <- rbind(bank)
+  a <- bank[, 1]
+  b <- bank[, 2]
+  c <- bank[, 3]
+  d <- bank[, 4]
+  e <- exp(D * a * (theta - b))
+  Pi <- c + (d - c) * e / (1 + e)
+  Pi[Pi == 0] <- 1e-10
+  Pi[Pi == 1] <- 1 - 1e-10
+  dPi <- D * a * e * (d - c) / (1 + e)^2
+  d2Pi <- D^2 * a^2 * e * (1 - e) * (d - c) / (1 + e)^3
+  d3Pi <- D^3 * a^3 * e * (d - c) * (e^2 - 4 * e + 1) / (1 + e)^4
+  result <- list(Pi = Pi, dPi = dPi, d2Pi = d2Pi, d3Pi = d3Pi)
   return(result)
 }
 ##########################################################################################
@@ -90,32 +96,38 @@ compute_pi_dichotomous<-function(theta,bank,D=1) {
 #'         d2Ii second derivative of the item information for each item
 #' @export
 #' @examplesIf requireNamespace("catR", quietly = TRUE)
-#' bank<-matrix(c(1.75,1.80,1.85,1.90,1.95,
-#'               -3,-2,0,2,3,
-#'                0.1,0.1,0.1,0.1,0.1,
-#'                0.9,0.9,0.9,0.9,0.9),
-#'              nrow=5,
-#'              dimnames=list(c(1,2,3,4,5),
-#'                            c("a","b","c","d")))
-#' li_catr<-catR::Ii(th=0,bank)
-#' li<-compute_ii_dichotomous(theta=0,bank=bank)
-#' data.frame(catr=li_catr[[1]],li=li[[1]],equal=li_catr[[1]]==li[[1]])
-#' data.frame(catr=li_catr[[2]],li=li[[2]],equal=li_catr[[2]]==li[[2]])
-#' data.frame(catr=li_catr[[3]],li=li[[3]],equal=li_catr[[3]]==li[[3]])
-compute_ii_dichotomous<-function(theta,bank,D=1) {
-  bank<-rbind(bank)
-  prob<-compute_pi_dichotomous(theta,bank,D=D)
-  P<-prob$Pi
-  Q<-1-P
-  dP<-prob$dPi
-  d2P<-prob$d2Pi
-  d3P<-prob$d3Pi
-  Ii<-dP^2/(P*Q)
-  dIi<-dP*(2*P*Q*d2P-dP^2*(Q-P))/(P^2*Q^2)
-  d2Ii<-(2*P*Q*(d2P^2+dP*d3P)-2*dP^2*d2P*(Q-P))/(P^2*Q^2)-
-    (3*P^2*Q*dP^2*d2P-P*dP^4*(2*Q-P))/(P^4*Q^2)+
-    (3*P*Q^2*dP^2*d2P-Q*dP^4*(Q-2*P))/(P^2*Q^4)
-  result<-list(Ii=Ii,dIi=dIi,d2Ii=d2Ii)
+#' bank <- matrix(
+#'   c(
+#'     1.75, 1.80, 1.85, 1.90, 1.95,
+#'     -3, -2, 0, 2, 3,
+#'     0.1, 0.1, 0.1, 0.1, 0.1,
+#'     0.9, 0.9, 0.9, 0.9, 0.9
+#'   ),
+#'   nrow = 5,
+#'   dimnames = list(
+#'     c(1, 2, 3, 4, 5),
+#'     c("a", "b", "c", "d")
+#'   )
+#' )
+#' li_catr <- catR::Ii(th = 0, bank)
+#' li <- compute_ii_dichotomous(theta = 0, bank = bank)
+#' data.frame(catr = li_catr[[1]], li = li[[1]], equal = li_catr[[1]] == li[[1]])
+#' data.frame(catr = li_catr[[2]], li = li[[2]], equal = li_catr[[2]] == li[[2]])
+#' data.frame(catr = li_catr[[3]], li = li[[3]], equal = li_catr[[3]] == li[[3]])
+compute_ii_dichotomous <- function(theta, bank, D = 1) {
+  bank <- rbind(bank)
+  prob <- compute_pi_dichotomous(theta, bank, D = D)
+  P <- prob$Pi
+  Q <- 1 - P
+  dP <- prob$dPi
+  d2P <- prob$d2Pi
+  d3P <- prob$d3Pi
+  Ii <- dP^2 / (P * Q)
+  dIi <- dP * (2 * P * Q * d2P - dP^2 * (Q - P)) / (P^2 * Q^2)
+  d2Ii <- (2 * P * Q * (d2P^2 + dP * d3P) - 2 * dP^2 * d2P * (Q - P)) / (P^2 * Q^2) -
+    (3 * P^2 * Q * dP^2 * d2P - P * dP^4 * (2 * Q - P)) / (P^4 * Q^2) +
+    (3 * P * Q^2 * dP^2 * d2P - Q * dP^4 * (Q - 2 * P)) / (P^2 * Q^4)
+  result <- list(Ii = Ii, dIi = dIi, d2Ii = d2Ii)
   return(result)
 }
 ##########################################################################################
@@ -145,24 +157,30 @@ compute_ii_dichotomous<-function(theta,bank,D=1) {
 #'         available indices of the items still available
 #' @export
 #' @examplesIf requireNamespace("catR", quietly = TRUE)
-#' bank<-matrix(c(1.75,1.80,1.85,1.90,1.95,
-#'               -3,-2,0,2,3,
-#'                0.1,0.1,0.1,0.1,0.1,
-#'                0.9,0.9,0.9,0.9,0.9),
-#'              nrow=5,
-#'              dimnames=list(c(1,2,3,4,5),
-#'                            c("a","b","c","d")))
-#' catR::nextItem(bank,theta=0,criterion="MFI")
-#' compute_next_item_dichotomous(theta=0,bank=bank)
-compute_next_item_dichotomous<-function(theta,bank,out=NULL,D=1,randomesque=1) {
-  bank<-rbind(bank)
-  available<-setdiff(1:nrow(bank),out)
-  if (length(available)==0) stop("no item left in the bank",call.=FALSE)
-  info<-compute_ii_dichotomous(theta,bank[available,,drop=FALSE],D=D)$Ii
-  k<-max(1,min(floor(randomesque),length(available)))
-  top<-order(info,decreasing=TRUE)[1:k]
-  pick<-if (k==1) top else top[sample.int(k,1)]
-  result<-list(item=available[pick],info=info[pick],available=available)
+#' bank <- matrix(
+#'   c(
+#'     1.75, 1.80, 1.85, 1.90, 1.95,
+#'     -3, -2, 0, 2, 3,
+#'     0.1, 0.1, 0.1, 0.1, 0.1,
+#'     0.9, 0.9, 0.9, 0.9, 0.9
+#'   ),
+#'   nrow = 5,
+#'   dimnames = list(
+#'     c(1, 2, 3, 4, 5),
+#'     c("a", "b", "c", "d")
+#'   )
+#' )
+#' catR::nextItem(bank, theta = 0, criterion = "MFI")
+#' compute_next_item_dichotomous(theta = 0, bank = bank)
+compute_next_item_dichotomous <- function(theta, bank, out = NULL, D = 1, randomesque = 1) {
+  bank <- rbind(bank)
+  available <- setdiff(1:nrow(bank), out)
+  if (length(available) == 0) stop("no item left in the bank", call. = FALSE)
+  info <- compute_ii_dichotomous(theta, bank[available, , drop = FALSE], D = D)$Ii
+  k <- max(1, min(floor(randomesque), length(available)))
+  top <- order(info, decreasing = TRUE)[1:k]
+  pick <- if (k == 1) top else top[sample.int(k, 1)]
+  result <- list(item = available[pick], info = info[pick], available = available)
   return(result)
 }
 ##########################################################################################
@@ -182,20 +200,26 @@ compute_next_item_dichotomous<-function(theta,bank,out=NULL,D=1,randomesque=1) {
 #'       function defined inside catR::eapEst so it is reproduced here with catR::Pi
 #' @export
 #' @examplesIf requireNamespace("catR", quietly = TRUE)
-#' bank<-matrix(c(1.75,1.80,1.85,1.90,1.95,
-#'               -3,-2,0,2,3,
-#'                0.1,0.1,0.1,0.1,0.1,
-#'                0.9,0.9,0.9,0.9,0.9),
-#'              nrow=5,
-#'              dimnames=list(c(1,2,3,4,5),
-#'                            c("a","b","c","d")))
-#' response<-c(1,1,1,0,0)
-#' P<-catR::Pi(th=0,bank)$Pi
-#' prod(P^response*(1-P)^(1-response))
-#' compute_likelihood_dichotomous(theta=0,bank=bank,x=response)
-compute_likelihood_dichotomous<-function(theta,bank,x,D=1) {
-  P<-compute_pi_dichotomous(theta,bank,D=D)$Pi
-  result<-prod(P^x*(1-P)^(1-x))
+#' bank <- matrix(
+#'   c(
+#'     1.75, 1.80, 1.85, 1.90, 1.95,
+#'     -3, -2, 0, 2, 3,
+#'     0.1, 0.1, 0.1, 0.1, 0.1,
+#'     0.9, 0.9, 0.9, 0.9, 0.9
+#'   ),
+#'   nrow = 5,
+#'   dimnames = list(
+#'     c(1, 2, 3, 4, 5),
+#'     c("a", "b", "c", "d")
+#'   )
+#' )
+#' response <- c(1, 1, 1, 0, 0)
+#' P <- catR::Pi(th = 0, bank)$Pi
+#' prod(P^response * (1 - P)^(1 - response))
+#' compute_likelihood_dichotomous(theta = 0, bank = bank, x = response)
+compute_likelihood_dichotomous <- function(theta, bank, x, D = 1) {
+  P <- compute_pi_dichotomous(theta, bank, D = D)$Pi
+  result <- prod(P^x * (1 - P)^(1 - x))
   return(result)
 }
 ##########################################################################################
@@ -212,35 +236,44 @@ compute_likelihood_dichotomous<-function(theta,bank,x,D=1) {
 #' @note this function should return the same result as the catR::eapEst function
 #' @export
 #' @examplesIf requireNamespace("catR", quietly = TRUE)
-#' bank<-matrix(c(1.75,1.80,1.85,1.90,1.95,
-#'               -3,-2,0,2,3,
-#'                0.1,0.1,0.1,0.1,0.1,
-#'                0.9,0.9,0.9,0.9,0.9),
-#'              nrow=5,
-#'              dimnames=list(c(1,2,3,4,5),
-#'                            c("a","b","c","d")))
-#' response<-c(1,0,0,0,0)
-#' catR::eapEst(bank,response)
-#' compute_eap_dichotomous(bank=bank,x=response)
-compute_eap_dichotomous<-function (bank,x,D=1,priorPar=c(0,1),lower=-4,upper=4,nqp=33) {
-  L<-function(th,bank,x)
-    prod(compute_pi_dichotomous(th,bank,D=D)$Pi^x*(1-compute_pi_dichotomous(th,bank,D=D)$Pi)^(1-x))
-  g<-function(s) {
-    res<-NULL
-    for (i in 1:length(s))
-      res[i]<-s[i]*density_function(s[i],priorPar[1],priorPar[2])*L(s[i],bank,x)
+#' bank <- matrix(
+#'   c(
+#'     1.75, 1.80, 1.85, 1.90, 1.95,
+#'     -3, -2, 0, 2, 3,
+#'     0.1, 0.1, 0.1, 0.1, 0.1,
+#'     0.9, 0.9, 0.9, 0.9, 0.9
+#'   ),
+#'   nrow = 5,
+#'   dimnames = list(
+#'     c(1, 2, 3, 4, 5),
+#'     c("a", "b", "c", "d")
+#'   )
+#' )
+#' response <- c(1, 0, 0, 0, 0)
+#' catR::eapEst(bank, response)
+#' compute_eap_dichotomous(bank = bank, x = response)
+compute_eap_dichotomous <- function(bank, x, D = 1, priorPar = c(0, 1), lower = -4, upper = 4, nqp = 33) {
+  L <- function(th, bank, x) {
+    prod(compute_pi_dichotomous(th, bank, D = D)$Pi^x * (1 - compute_pi_dichotomous(th, bank, D = D)$Pi)^(1 - x))
+  }
+  g <- function(s) {
+    res <- NULL
+    for (i in 1:length(s)) {
+      res[i] <- s[i] * density_function(s[i], priorPar[1], priorPar[2]) * L(s[i], bank, x)
+    }
     return(res)
   }
-  h<-function(s) {
-    res<-NULL
-    for (i in 1:length(s)) 
-      res[i]<-density_function(s[i],priorPar[1],priorPar[2])*L(s[i],bank,x)
+  h <- function(s) {
+    res <- NULL
+    for (i in 1:length(s)) {
+      res[i] <- density_function(s[i], priorPar[1], priorPar[2]) * L(s[i], bank, x)
+    }
     return(res)
   }
-  X<-seq(from=lower,to=upper,length=nqp)
-  Y1<-g(X)
-  Y2<-h(X)
-  result<-integrate_cat(X,Y1)/integrate_cat(X,Y2)
+  X <- seq(from = lower, to = upper, length = nqp)
+  Y1 <- g(X)
+  Y2 <- h(X)
+  result <- integrate_cat(X, Y1) / integrate_cat(X, Y2)
   return(result)
 }
 ##########################################################################################
@@ -258,38 +291,46 @@ compute_eap_dichotomous<-function (bank,x,D=1,priorPar=c(0,1),lower=-4,upper=4,n
 #' @note this function should return the same result as the catR::eapSem function
 #' @export
 #' @examplesIf requireNamespace("catR", quietly = TRUE)
-#' bank<-matrix(c(1.75,1.80,1.85,1.90,1.95,
-#'               -3,-2,0,2,3,
-#'                0.1,0.1,0.1,0.1,0.1,
-#'                0.9,0.9,0.9,0.9,0.9),
-#'              nrow=5,
-#'              dimnames=list(c(1,2,3,4,5),
-#'                            c("a","b","c","d")))
-#' response<-c(0,0,0,0,0)
-#' catR::eapSem(0,bank,response)
-#' compute_eap_se_dichotomous(theta=0,bank=bank,x=response)
-compute_eap_se_dichotomous<-function(theta,bank,x,D=1,priorPar=c(0,1),lower=-4,upper=4,nqp=33) {
-  L<-function(theta,bank,x) {
-    res<-NULL
-    res<-compute_pi_dichotomous(theta,bank,D=D)$Pi
-    prod(res^x*(1-res)^(1-x))
+#' bank <- matrix(
+#'   c(
+#'     1.75, 1.80, 1.85, 1.90, 1.95,
+#'     -3, -2, 0, 2, 3,
+#'     0.1, 0.1, 0.1, 0.1, 0.1,
+#'     0.9, 0.9, 0.9, 0.9, 0.9
+#'   ),
+#'   nrow = 5,
+#'   dimnames = list(
+#'     c(1, 2, 3, 4, 5),
+#'     c("a", "b", "c", "d")
+#'   )
+#' )
+#' response <- c(0, 0, 0, 0, 0)
+#' catR::eapSem(0, bank, response)
+#' compute_eap_se_dichotomous(theta = 0, bank = bank, x = response)
+compute_eap_se_dichotomous <- function(theta, bank, x, D = 1, priorPar = c(0, 1), lower = -4, upper = 4, nqp = 33) {
+  L <- function(theta, bank, x) {
+    res <- NULL
+    res <- compute_pi_dichotomous(theta, bank, D = D)$Pi
+    prod(res^x * (1 - res)^(1 - x))
   }
-  g<-function(X) {
-    res<-NULL
-    for (i in 1:length(X))
-      res[i]<-(X[i]-theta)^2*density_function(X[i],priorPar[1],priorPar[2])*L(X[i],bank,x)
+  g <- function(X) {
+    res <- NULL
+    for (i in 1:length(X)) {
+      res[i] <- (X[i] - theta)^2 * density_function(X[i], priorPar[1], priorPar[2]) * L(X[i], bank, x)
+    }
     return(res)
   }
-  h<-function(X) {
-    res<-NULL
-    for (i in 1:length(X))
-      res[i]<-density_function(X[i],priorPar[1],priorPar[2])*L(X[i],bank,x) # here we use  parameters 0, 1
+  h <- function(X) {
+    res <- NULL
+    for (i in 1:length(X)) {
+      res[i] <- density_function(X[i], priorPar[1], priorPar[2]) * L(X[i], bank, x)
+    } # here we use  parameters 0, 1
     return(res)
   }
-  X<-seq(from=lower,to=upper,length=nqp)
-  Y1<-g(X)
-  Y2<-h(X)
-  result<-sqrt(integrate_cat(X,Y1)/integrate_cat(X,Y2))
+  X <- seq(from = lower, to = upper, length = nqp)
+  Y1 <- g(X)
+  Y2 <- h(X)
+  result <- sqrt(integrate_cat(X, Y1) / integrate_cat(X, Y2))
   return(result)
 }
 ##########################################################################################

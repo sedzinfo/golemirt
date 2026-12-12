@@ -40,17 +40,23 @@ this function should return the same result as catR::Ii(model="MGRM") \cr
 }
 \examples{
 \dontshow{if (requireNamespace("catR", quietly = TRUE)) withAutoprint(\{ # examplesIf}
-bank<-matrix(c(1.227,0.845,1.694,1.012,2.103,
-               -0.482,0.137,0.715,-0.936,0.298,
-               rep(1.812,5),rep(0.603,5),rep(-0.452,5),rep(-1.963,5)),
-             nrow=5,dimnames=list(c(1,2,3,4,5),
-                                  c("alphaj","bj","c1","c2","c3","c4")))
-li_catr<-catR::Ii(th=0,bank,model="MGRM")
-li<-compute_ii_ggrm(theta=0,bank=bank)
+bank <- matrix(
+  c(
+    1.227, 0.845, 1.694, 1.012, 2.103,
+    -0.482, 0.137, 0.715, -0.936, 0.298,
+    rep(1.812, 5), rep(0.603, 5), rep(-0.452, 5), rep(-1.963, 5)
+  ),
+  nrow = 5, dimnames = list(
+    c(1, 2, 3, 4, 5),
+    c("alphaj", "bj", "c1", "c2", "c3", "c4")
+  )
+)
+li_catr <- catR::Ii(th = 0, bank, model = "MGRM")
+li <- compute_ii_ggrm(theta = 0, bank = bank)
 li_catr
 li
-data.frame(catr=li_catr[[1]],li=li[[1]],equal=li_catr[[1]]==li[[1]])
-data.frame(catr=li_catr[[2]],li=li[[2]],equal=li_catr[[2]]==li[[2]])
-data.frame(catr=li_catr[[3]],li=li[[3]],equal=li_catr[[3]]==li[[3]])
+data.frame(catr = li_catr[[1]], li = li[[1]], equal = li_catr[[1]] == li[[1]])
+data.frame(catr = li_catr[[2]], li = li[[2]], equal = li_catr[[2]] == li[[2]])
+data.frame(catr = li_catr[[3]], li = li[[3]], equal = li_catr[[3]] == li[[3]])
 \dontshow{\}) # examplesIf}
 }

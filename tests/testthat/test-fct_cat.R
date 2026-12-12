@@ -78,19 +78,26 @@ test_that("answers are scored by key, by reversal and as given", {
 test_that("broken files stop with the row and the problem", {
   d <- utils::read.csv(ex[[3]], check.names = FALSE, stringsAsFactors = FALSE)
   expect_error(read_questionnaire(d[, setdiff(names(d), "itemtype")]), "missing columns: itemtype")
-  bad <- d; bad$itemtype[2] <- "gpcm"
+  bad <- d
+  bad$itemtype[2] <- "gpcm"
   expect_error(read_questionnaire(bad), "row 3: itemtype 'gpcm'")
-  bad <- d; bad$option5 <- NA
+  bad <- d
+  bad$option5 <- NA
   expect_error(read_questionnaire(bad), "4 answer options but the model has 5 categories")
-  bad <- d; bad$d1[4] <- NA
+  bad <- d
+  bad$d1[4] <- NA
   expect_error(read_questionnaire(bad), "row 5")
-  bad <- d; bad$prior_sd[2] <- 2
+  bad <- d
+  bad$prior_sd[2] <- 2
   expect_error(read_questionnaire(bad), "prior_mean and prior_sd")
-  bad <- d; bad$prior_sd <- 1e300
+  bad <- d
+  bad$prior_sd <- 1e300
   expect_error(read_questionnaire(bad), "at most 100")
-  bad <- d; bad$a1[1] <- Inf
+  bad <- d
+  bad$a1[1] <- Inf
   expect_error(read_questionnaire(bad), "row 2: a1 must be a positive number")
-  bad <- d; bad$d2[3] <- -Inf
+  bad <- d
+  bad$d2[3] <- -Inf
   expect_error(read_questionnaire(bad), "not finite numbers in rows 4")
   mixed <- d[1:6, ]
   mixed$d0 <- NA
@@ -114,7 +121,7 @@ test_that("questionnaire_from_mirt writes a csv that reads back and matches mirt
 
 test_that("texts from a csv cannot put html into the chart", {
   d <- utils::read.csv(ex[[3]], check.names = FALSE, stringsAsFactors = FALSE)
-  d$question <- '<img src=x onerror=alert(1)> <b>bold</b>'
+  d$question <- "<img src=x onerror=alert(1)> <b>bold</b>"
   d$scale <- paste0(d$scale, "<script>x</script>")
   b <- read_questionnaire(d)
   s <- cat_start(b, unique(b$scale)[1])

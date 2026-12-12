@@ -38,9 +38,13 @@ in which a click hides or shows a curve.
 }
 \examples{
 theta <- seq(-6, 6, by = 0.1)
-plot_category_curves(theta = theta, probs = prob_grm(theta = theta),
-                     title = "Graded Response Model")
+plot_category_curves(
+  theta = theta, probs = prob_grm(theta = theta),
+  title = "Graded Response Model"
+)
 p <- prob_4pl(theta = theta, c = 0.2)
-plot_category_curves(theta = theta, probs = cbind("1" = p, "0" = 1 - p),
-                     title = "3PL Model", ylab = "P(x)")
+plot_category_curves(
+  theta = theta, probs = cbind("1" = p, "0" = 1 - p),
+  title = "3PL Model", ylab = "P(x)"
+)
 }

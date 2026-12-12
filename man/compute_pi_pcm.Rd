@@ -62,15 +62,21 @@ this function should return the same result as catR::Pi(model="PCM") \cr
 }
 \examples{
 \dontshow{if (requireNamespace("catR", quietly = TRUE)) withAutoprint(\{ # examplesIf}
-bank<-matrix(c(-1.853,-2.214,-0.936,-1.508,-0.412,
-               -0.627,-0.504,-1.215,-0.183,0.338,
-               0.418,0.692,0.284,0.735,1.102,
-               1.636,1.927,1.405,2.118,2.285),
-             nrow=5,
-             dimnames=list(c(1,2,3,4,5),
-                           c("deltaj1","deltaj2","deltaj3","deltaj4")))
-pi_cat<-catR::Pi(th=0,bank,model="PCM")
-pi<-compute_pi_pcm(theta=0,bank=bank)
+bank <- matrix(
+  c(
+    -1.853, -2.214, -0.936, -1.508, -0.412,
+    -0.627, -0.504, -1.215, -0.183, 0.338,
+    0.418, 0.692, 0.284, 0.735, 1.102,
+    1.636, 1.927, 1.405, 2.118, 2.285
+  ),
+  nrow = 5,
+  dimnames = list(
+    c(1, 2, 3, 4, 5),
+    c("deltaj1", "deltaj2", "deltaj3", "deltaj4")
+  )
+)
+pi_cat <- catR::Pi(th = 0, bank, model = "PCM")
+pi <- compute_pi_pcm(theta = 0, bank = bank)
 pi_cat
 pi
 isTRUE(all.equal(pi_cat[[1]], pi[[1]]))

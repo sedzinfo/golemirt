@@ -26,15 +26,15 @@
 #'       EAP estimate in the 7th decimal so exp(1) is used instead
 #' @export
 #' @examplesIf requireNamespace("catR", quietly = TRUE)
-#' v<-seq(-3,3,by=.001)
-#' plot(y=density_function(x=v),x=v)
-#' data.frame(x1=dnorm(v),x2=density_function(x=v))
-#' density_function(x=0)
-#' dnorm(x=0)
-density_function<-function(x,mean=0,sd=1) {
+#' v <- seq(-3, 3, by = .001)
+#' plot(y = density_function(x = v), x = v)
+#' data.frame(x1 = dnorm(v), x2 = density_function(x = v))
+#' density_function(x = 0)
+#' dnorm(x = 0)
+density_function <- function(x, mean = 0, sd = 1) {
   # e<-2.718282
-  e<-exp(1)
-  result<-1/(sqrt(2*pi)*sd)*e^-((x-mean)^2/(2*sd^2))
+  e <- exp(1)
+  result <- 1 / (sqrt(2 * pi) * sd) * e^-((x - mean)^2 / (2 * sd^2))
   return(result)
 }
 ##########################################################################################
@@ -46,14 +46,14 @@ density_function<-function(x,mean=0,sd=1) {
 #' @note this function should return the same result as the catR::integrate.catR function
 #' @export
 #' @examplesIf requireNamespace("catR", quietly = TRUE)
-#' x<-seq(from=-3,to=3,length=33)
-#' y<-round(exp(x),2)
-#' plot(x=x,y=y)
-#' catR::integrate.catR(x,y) # this will work with catR package installed
-#' integrate_cat(x=x,y=y)
-integrate_cat<-function(x,y) {
-  height<-x[2:length(x)]-x[1:(length(x)-1)]
-  base<-apply(cbind(y[1:(length(y)-1)],y[2:length(y)]),1,mean)
-  result<-sum(base*height)
+#' x <- seq(from = -3, to = 3, length = 33)
+#' y <- round(exp(x), 2)
+#' plot(x = x, y = y)
+#' catR::integrate.catR(x, y) # this will work with catR package installed
+#' integrate_cat(x = x, y = y)
+integrate_cat <- function(x, y) {
+  height <- x[2:length(x)] - x[1:(length(x) - 1)]
+  base <- apply(cbind(y[1:(length(y) - 1)], y[2:length(y)]), 1, mean)
+  result <- sum(base * height)
   return(result)
 }

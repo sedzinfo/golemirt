@@ -106,7 +106,9 @@ cat_start_scale <- function(s, idx) {
 #' q <- read_questionnaire(file = example_questionnaires()[5]) # SAT12, 3PL
 #' cat_item(s = cat_start(bank = q))
 cat_item <- function(s) {
-  if (s$stage != "testing") return(NULL)
+  if (s$stage != "testing") {
+    return(NULL)
+  }
   row <- s$scale_meta[s$current_item, ]
   list(
     scale = row$scale, stem = row$stem, question = row$question,

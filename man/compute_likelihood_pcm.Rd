@@ -34,14 +34,20 @@ this is the polytomous counterpart of prod(Pi^x*(1-Pi)^(1-x)) used for the 4PL \
 }
 \examples{
 \dontshow{if (requireNamespace("catR", quietly = TRUE)) withAutoprint(\{ # examplesIf}
-bank<-matrix(c(-1.853,-2.214,-0.936,-1.508,-0.412,
-               -0.627,-0.504,-1.215,-0.183,0.338,
-               0.418,0.692,0.284,0.735,1.102,
-               1.636,1.927,1.405,2.118,2.285),
-             nrow=5,
-             dimnames=list(c(1,2,3,4,5),
-                           c("deltaj1","deltaj2","deltaj3","deltaj4")))
-response<-c(4,3,2,1,0)
-compute_likelihood_pcm(theta=0,bank=bank,x=response)
+bank <- matrix(
+  c(
+    -1.853, -2.214, -0.936, -1.508, -0.412,
+    -0.627, -0.504, -1.215, -0.183, 0.338,
+    0.418, 0.692, 0.284, 0.735, 1.102,
+    1.636, 1.927, 1.405, 2.118, 2.285
+  ),
+  nrow = 5,
+  dimnames = list(
+    c(1, 2, 3, 4, 5),
+    c("deltaj1", "deltaj2", "deltaj3", "deltaj4")
+  )
+)
+response <- c(4, 3, 2, 1, 0)
+compute_likelihood_pcm(theta = 0, bank = bank, x = response)
 \dontshow{\}) # examplesIf}
 }

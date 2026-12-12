@@ -44,52 +44,58 @@
 #'         d3Pi third derivatives of the category response probabilities
 #' @export
 #' @examplesIf requireNamespace("catR", quietly = TRUE)
-#' bank<-matrix(c(-0.560,-0.230,1.559,0.071,0.129,
-#'                rep(1.715,5),rep(0.461,5),rep(-1.265,5),rep(-0.687,5)),
-#'              nrow=5,
-#'              dimnames=list(c(1,2,3,4,5),
-#'                            c("lambdaj","delta1","delta2","delta3","delta4")))
-#' pi_cat<-catR::Pi(th=0,bank,model="RSM")
-#' pi<-compute_pi_rsm(theta=0,bank=bank)
+#' bank <- matrix(
+#'   c(
+#'     -0.560, -0.230, 1.559, 0.071, 0.129,
+#'     rep(1.715, 5), rep(0.461, 5), rep(-1.265, 5), rep(-0.687, 5)
+#'   ),
+#'   nrow = 5,
+#'   dimnames = list(
+#'     c(1, 2, 3, 4, 5),
+#'     c("lambdaj", "delta1", "delta2", "delta3", "delta4")
+#'   )
+#' )
+#' pi_cat <- catR::Pi(th = 0, bank, model = "RSM")
+#' pi <- compute_pi_rsm(theta = 0, bank = bank)
 #' pi_cat
 #' pi
 #' isTRUE(all.equal(pi_cat[[1]], pi[[1]]))
 #' isTRUE(all.equal(pi_cat[[2]], pi[[2]]))
 #' isTRUE(all.equal(pi_cat[[3]], pi[[3]]))
 #' isTRUE(all.equal(pi_cat[[4]], pi[[4]]))
-compute_pi_rsm<-function(theta,bank,D=1) {
-  bank<-rbind(bank)
-  ncat<-ncol(bank)
-  Pi<-dPi<-d2Pi<-d3Pi<-matrix(NA,nrow(bank),ncat)
+compute_pi_rsm <- function(theta, bank, D = 1) {
+  bank <- rbind(bank)
+  ncat <- ncol(bank)
+  Pi <- dPi <- d2Pi <- d3Pi <- matrix(NA, nrow(bank), ncat)
   for (i in 1:nrow(bank)) {
-    dj<-v<-0
-    for (t in 1:(ncat-1)) {
-      dj<-c(dj,dj[t]+D*(theta-(bank[i,1]+bank[i,t+1])))
-      v<-c(v,t)
+    dj <- v <- 0
+    for (t in 1:(ncat - 1)) {
+      dj <- c(dj, dj[t] + D * (theta - (bank[i, 1] + bank[i, t + 1])))
+      v <- c(v, t)
     }
-    v<-v[!is.na(dj)]
-    dj<-dj[!is.na(dj)]
-    gamma<-exp(dj)
-    dgamma<-gamma*v
-    d2gamma<-gamma*v^2
-    d3gamma<-gamma*v^3
-    sum_gamma<-sum(gamma)
-    sum_dgamma<-sum(dgamma)
-    sum_d2gamma<-sum(d2gamma)
-    sum_d3gamma<-sum(d3gamma)
-    n<-length(gamma)
-    Pi[i,1:n]<-gamma/sum_gamma
-    dPi[i,1:n]<-dgamma/sum_gamma-gamma*sum_dgamma/sum_gamma^2
-    d2Pi[i,1:n]<-d2gamma/sum_gamma-2*dgamma*sum_dgamma/sum_gamma^2-
-      gamma*sum_d2gamma/sum_gamma^2+2*gamma*sum_dgamma^2/sum_gamma^3
-    d3Pi[i,1:n]<-d3gamma/sum_gamma-
-      (gamma*sum_d3gamma+3*dgamma*sum_d2gamma+3*d2gamma*sum_dgamma)/sum_gamma^2+
-      (6*gamma*sum_dgamma*sum_d2gamma+6*dgamma*sum_dgamma^2)/sum_gamma^3-
-      6*gamma*sum_dgamma^3/sum_gamma^4
+    v <- v[!is.na(dj)]
+    dj <- dj[!is.na(dj)]
+    gamma <- exp(dj)
+    dgamma <- gamma * v
+    d2gamma <- gamma * v^2
+    d3gamma <- gamma * v^3
+    sum_gamma <- sum(gamma)
+    sum_dgamma <- sum(dgamma)
+    sum_d2gamma <- sum(d2gamma)
+    sum_d3gamma <- sum(d3gamma)
+    n <- length(gamma)
+    Pi[i, 1:n] <- gamma / sum_gamma
+    dPi[i, 1:n] <- dgamma / sum_gamma - gamma * sum_dgamma / sum_gamma^2
+    d2Pi[i, 1:n] <- d2gamma / sum_gamma - 2 * dgamma * sum_dgamma / sum_gamma^2 -
+      gamma * sum_d2gamma / sum_gamma^2 + 2 * gamma * sum_dgamma^2 / sum_gamma^3
+    d3Pi[i, 1:n] <- d3gamma / sum_gamma -
+      (gamma * sum_d3gamma + 3 * dgamma * sum_d2gamma + 3 * d2gamma * sum_dgamma) / sum_gamma^2 +
+      (6 * gamma * sum_dgamma * sum_d2gamma + 6 * dgamma * sum_dgamma^2) / sum_gamma^3 -
+      6 * gamma * sum_dgamma^3 / sum_gamma^4
   }
-  colnames(Pi)<-colnames(dPi)<-colnames(d2Pi)<-colnames(d3Pi)<-paste("cat",0:(ncat-1),sep="")
-  rownames(Pi)<-rownames(dPi)<-rownames(d2Pi)<-rownames(d3Pi)<-paste("Item",1:nrow(bank),sep="")
-  result<-list(Pi=Pi,dPi=dPi,d2Pi=d2Pi,d3Pi=d3Pi)
+  colnames(Pi) <- colnames(dPi) <- colnames(d2Pi) <- colnames(d3Pi) <- paste("cat", 0:(ncat - 1), sep = "")
+  rownames(Pi) <- rownames(dPi) <- rownames(d2Pi) <- rownames(d3Pi) <- paste("Item", 1:nrow(bank), sep = "")
+  result <- list(Pi = Pi, dPi = dPi, d2Pi = d2Pi, d3Pi = d3Pi)
   return(result)
 }
 ##########################################################################################
@@ -120,27 +126,33 @@ compute_pi_rsm<-function(theta,bank,D=1) {
 #'         d2Ii second derivative of the item information for each item
 #' @export
 #' @examplesIf requireNamespace("catR", quietly = TRUE)
-#' bank<-matrix(c(-0.560,-0.230,1.559,0.071,0.129,
-#'                rep(1.715,5),rep(0.461,5),rep(-1.265,5),rep(-0.687,5)),
-#'              nrow=5,
-#'              dimnames=list(c(1,2,3,4,5),
-#'                            c("lambdaj","delta1","delta2","delta3","delta4")))
-#' li_catr<-catR::Ii(th=0,bank,model="RSM")
-#' li<-compute_ii_rsm(theta=0,bank=bank)
-#' data.frame(catr=li_catr[[1]],li=li[[1]],equal=li_catr[[1]]==li[[1]])
-#' data.frame(catr=li_catr[[2]],li=li[[2]],equal=li_catr[[2]]==li[[2]])
-#' data.frame(catr=li_catr[[3]],li=li[[3]],equal=li_catr[[3]]==li[[3]])
-compute_ii_rsm<-function(theta,bank,D=1) {
-  bank<-rbind(bank)
-  prob<-compute_pi_rsm(theta,bank,D=D)
-  P<-prob$Pi
-  dP<-prob$dPi
-  d2P<-prob$d2Pi
-  d3P<-prob$d3Pi
-  Ii<-as.numeric(rowSums(dP^2/P,na.rm=TRUE))
-  dIi<-as.numeric(rowSums(2*dP*d2P/P-dP^3/P^2,na.rm=TRUE))
-  d2Ii<-as.numeric(rowSums((2*d2P^2+2*dP*d3P)/P-5*dP^2*d2P/P^2+2*dP^4/P^3,na.rm=TRUE))
-  result<-list(Ii=Ii,dIi=dIi,d2Ii=d2Ii)
+#' bank <- matrix(
+#'   c(
+#'     -0.560, -0.230, 1.559, 0.071, 0.129,
+#'     rep(1.715, 5), rep(0.461, 5), rep(-1.265, 5), rep(-0.687, 5)
+#'   ),
+#'   nrow = 5,
+#'   dimnames = list(
+#'     c(1, 2, 3, 4, 5),
+#'     c("lambdaj", "delta1", "delta2", "delta3", "delta4")
+#'   )
+#' )
+#' li_catr <- catR::Ii(th = 0, bank, model = "RSM")
+#' li <- compute_ii_rsm(theta = 0, bank = bank)
+#' data.frame(catr = li_catr[[1]], li = li[[1]], equal = li_catr[[1]] == li[[1]])
+#' data.frame(catr = li_catr[[2]], li = li[[2]], equal = li_catr[[2]] == li[[2]])
+#' data.frame(catr = li_catr[[3]], li = li[[3]], equal = li_catr[[3]] == li[[3]])
+compute_ii_rsm <- function(theta, bank, D = 1) {
+  bank <- rbind(bank)
+  prob <- compute_pi_rsm(theta, bank, D = D)
+  P <- prob$Pi
+  dP <- prob$dPi
+  d2P <- prob$d2Pi
+  d3P <- prob$d3Pi
+  Ii <- as.numeric(rowSums(dP^2 / P, na.rm = TRUE))
+  dIi <- as.numeric(rowSums(2 * dP * d2P / P - dP^3 / P^2, na.rm = TRUE))
+  d2Ii <- as.numeric(rowSums((2 * d2P^2 + 2 * dP * d3P) / P - 5 * dP^2 * d2P / P^2 + 2 * dP^4 / P^3, na.rm = TRUE))
+  result <- list(Ii = Ii, dIi = dIi, d2Ii = d2Ii)
   return(result)
 }
 ##########################################################################################
@@ -164,22 +176,28 @@ compute_ii_rsm<-function(theta,bank,D=1) {
 #'         available indices of the items still available
 #' @export
 #' @examplesIf requireNamespace("catR", quietly = TRUE)
-#' bank<-matrix(c(-0.560,-0.230,1.559,0.071,0.129,
-#'                rep(1.715,5),rep(0.461,5),rep(-1.265,5),rep(-0.687,5)),
-#'              nrow=5,
-#'              dimnames=list(c(1,2,3,4,5),
-#'                            c("lambdaj","delta1","delta2","delta3","delta4")))
-#' catR::nextItem(bank,model="RSM",theta=0,criterion="MFI") # with catR installed
-#' compute_next_item_rsm(theta=0,bank=bank)
-compute_next_item_rsm<-function(theta,bank,out=NULL,D=1,randomesque=1) {
-  bank<-rbind(bank)
-  available<-setdiff(1:nrow(bank),out)
-  if (length(available)==0) stop("no item left in the bank",call.=FALSE)
-  info<-compute_ii_rsm(theta,bank[available,,drop=FALSE],D=D)$Ii
-  k<-min(randomesque,length(available))
-  top<-order(info,decreasing=TRUE)[1:k]
-  pick<-if (k==1) top else sample(top,1)
-  result<-list(item=available[pick],info=info[pick],available=available)
+#' bank <- matrix(
+#'   c(
+#'     -0.560, -0.230, 1.559, 0.071, 0.129,
+#'     rep(1.715, 5), rep(0.461, 5), rep(-1.265, 5), rep(-0.687, 5)
+#'   ),
+#'   nrow = 5,
+#'   dimnames = list(
+#'     c(1, 2, 3, 4, 5),
+#'     c("lambdaj", "delta1", "delta2", "delta3", "delta4")
+#'   )
+#' )
+#' catR::nextItem(bank, model = "RSM", theta = 0, criterion = "MFI") # with catR installed
+#' compute_next_item_rsm(theta = 0, bank = bank)
+compute_next_item_rsm <- function(theta, bank, out = NULL, D = 1, randomesque = 1) {
+  bank <- rbind(bank)
+  available <- setdiff(1:nrow(bank), out)
+  if (length(available) == 0) stop("no item left in the bank", call. = FALSE)
+  info <- compute_ii_rsm(theta, bank[available, , drop = FALSE], D = D)$Ii
+  k <- min(randomesque, length(available))
+  top <- order(info, decreasing = TRUE)[1:k]
+  pick <- if (k == 1) top else sample(top, 1)
+  result <- list(item = available[pick], info = info[pick], available = available)
   return(result)
 }
 ##########################################################################################
@@ -198,17 +216,23 @@ compute_next_item_rsm<-function(theta,bank,out=NULL,D=1,randomesque=1) {
 #'       the responses are multiplied across items under the local independence assumption
 #' @export
 #' @examplesIf requireNamespace("catR", quietly = TRUE)
-#' bank<-matrix(c(-0.560,-0.230,1.559,0.071,0.129,
-#'                rep(1.715,5),rep(0.461,5),rep(-1.265,5),rep(-0.687,5)),
-#'              nrow=5,
-#'              dimnames=list(c(1,2,3,4,5),
-#'                            c("lambdaj","delta1","delta2","delta3","delta4")))
-#' response<-c(4,3,2,1,0)
-#' compute_likelihood_rsm(theta=0,bank=bank,x=response)
-compute_likelihood_rsm<-function(theta,bank,x,D=1) {
-  prob<-compute_pi_rsm(theta,bank,D=D)$Pi
-  result<-1
-  for (i in 1:length(x)) result<-result*prob[i,x[i]+1]
+#' bank <- matrix(
+#'   c(
+#'     -0.560, -0.230, 1.559, 0.071, 0.129,
+#'     rep(1.715, 5), rep(0.461, 5), rep(-1.265, 5), rep(-0.687, 5)
+#'   ),
+#'   nrow = 5,
+#'   dimnames = list(
+#'     c(1, 2, 3, 4, 5),
+#'     c("lambdaj", "delta1", "delta2", "delta3", "delta4")
+#'   )
+#' )
+#' response <- c(4, 3, 2, 1, 0)
+#' compute_likelihood_rsm(theta = 0, bank = bank, x = response)
+compute_likelihood_rsm <- function(theta, bank, x, D = 1) {
+  prob <- compute_pi_rsm(theta, bank, D = D)$Pi
+  result <- 1
+  for (i in 1:length(x)) result <- result * prob[i, x[i] + 1]
   return(result)
 }
 ##########################################################################################
@@ -225,31 +249,39 @@ compute_likelihood_rsm<-function(theta,bank,x,D=1) {
 #' @note this function should return the same result as catR::eapEst(model="RSM")
 #' @export
 #' @examplesIf requireNamespace("catR", quietly = TRUE)
-#' bank<-matrix(c(-0.560,-0.230,1.559,0.071,0.129,
-#'                rep(1.715,5),rep(0.461,5),rep(-1.265,5),rep(-0.687,5)),
-#'              nrow=5,
-#'              dimnames=list(c(1,2,3,4,5),
-#'                            c("lambdaj","delta1","delta2","delta3","delta4")))
-#' response<-c(4,3,2,1,0)
-#' catR::eapEst(bank,response,model="RSM")
-#' compute_eap_rsm(bank=bank,x=response)
-compute_eap_rsm<-function (bank,x,D=1,priorPar=c(0,1),lower=-4,upper=4,nqp=33) {
-  g<-function(s) {
-    res<-NULL
-    for (i in 1:length(s))
-      res[i]<-s[i]*density_function(s[i],priorPar[1],priorPar[2])*compute_likelihood_rsm(s[i],bank,x,D=D)
+#' bank <- matrix(
+#'   c(
+#'     -0.560, -0.230, 1.559, 0.071, 0.129,
+#'     rep(1.715, 5), rep(0.461, 5), rep(-1.265, 5), rep(-0.687, 5)
+#'   ),
+#'   nrow = 5,
+#'   dimnames = list(
+#'     c(1, 2, 3, 4, 5),
+#'     c("lambdaj", "delta1", "delta2", "delta3", "delta4")
+#'   )
+#' )
+#' response <- c(4, 3, 2, 1, 0)
+#' catR::eapEst(bank, response, model = "RSM")
+#' compute_eap_rsm(bank = bank, x = response)
+compute_eap_rsm <- function(bank, x, D = 1, priorPar = c(0, 1), lower = -4, upper = 4, nqp = 33) {
+  g <- function(s) {
+    res <- NULL
+    for (i in 1:length(s)) {
+      res[i] <- s[i] * density_function(s[i], priorPar[1], priorPar[2]) * compute_likelihood_rsm(s[i], bank, x, D = D)
+    }
     return(res)
   }
-  h<-function(s) {
-    res<-NULL
-    for (i in 1:length(s))
-      res[i]<-density_function(s[i],priorPar[1],priorPar[2])*compute_likelihood_rsm(s[i],bank,x,D=D)
+  h <- function(s) {
+    res <- NULL
+    for (i in 1:length(s)) {
+      res[i] <- density_function(s[i], priorPar[1], priorPar[2]) * compute_likelihood_rsm(s[i], bank, x, D = D)
+    }
     return(res)
   }
-  X<-seq(from=lower,to=upper,length=nqp)
-  Y1<-g(s=X)
-  Y2<-h(s=X)
-  result<-integrate_cat(X,Y1)/integrate_cat(X,Y2)
+  X <- seq(from = lower, to = upper, length = nqp)
+  Y1 <- g(s = X)
+  Y2 <- h(s = X)
+  result <- integrate_cat(X, Y1) / integrate_cat(X, Y2)
   return(result)
 }
 ##########################################################################################
@@ -270,31 +302,39 @@ compute_eap_rsm<-function (bank,x,D=1,priorPar=c(0,1),lower=-4,upper=4,nqp=33) {
 #'       so the curve is minimized at the EAP estimate
 #' @export
 #' @examplesIf requireNamespace("catR", quietly = TRUE)
-#' bank<-matrix(c(-0.560,-0.230,1.559,0.071,0.129,
-#'                rep(1.715,5),rep(0.461,5),rep(-1.265,5),rep(-0.687,5)),
-#'              nrow=5,
-#'              dimnames=list(c(1,2,3,4,5),
-#'                            c("lambdaj","delta1","delta2","delta3","delta4")))
-#' response<-c(4,3,2,1,0)
-#' catR::eapSem(0,bank,response,model="RSM")
-#' compute_eap_se_rsm(theta=0,bank=bank,x=response)
-compute_eap_se_rsm<-function(theta,bank,x,D=1,priorPar=c(0,1),lower=-4,upper=4,nqp=33) {
-  g<-function(X) {
-    res<-NULL
-    for (i in 1:length(X))
-      res[i]<-(X[i]-theta)^2*density_function(X[i],priorPar[1],priorPar[2])*compute_likelihood_rsm(X[i],bank,x,D=D)
+#' bank <- matrix(
+#'   c(
+#'     -0.560, -0.230, 1.559, 0.071, 0.129,
+#'     rep(1.715, 5), rep(0.461, 5), rep(-1.265, 5), rep(-0.687, 5)
+#'   ),
+#'   nrow = 5,
+#'   dimnames = list(
+#'     c(1, 2, 3, 4, 5),
+#'     c("lambdaj", "delta1", "delta2", "delta3", "delta4")
+#'   )
+#' )
+#' response <- c(4, 3, 2, 1, 0)
+#' catR::eapSem(0, bank, response, model = "RSM")
+#' compute_eap_se_rsm(theta = 0, bank = bank, x = response)
+compute_eap_se_rsm <- function(theta, bank, x, D = 1, priorPar = c(0, 1), lower = -4, upper = 4, nqp = 33) {
+  g <- function(X) {
+    res <- NULL
+    for (i in 1:length(X)) {
+      res[i] <- (X[i] - theta)^2 * density_function(X[i], priorPar[1], priorPar[2]) * compute_likelihood_rsm(X[i], bank, x, D = D)
+    }
     return(res)
   }
-  h<-function(X) {
-    res<-NULL
-    for (i in 1:length(X))
-      res[i]<-density_function(X[i],priorPar[1],priorPar[2])*compute_likelihood_rsm(X[i],bank,x,D=D)
+  h <- function(X) {
+    res <- NULL
+    for (i in 1:length(X)) {
+      res[i] <- density_function(X[i], priorPar[1], priorPar[2]) * compute_likelihood_rsm(X[i], bank, x, D = D)
+    }
     return(res)
   }
-  X<-seq(from=lower,to=upper,length=nqp)
-  Y1<-g(X)
-  Y2<-h(X)
-  result<-sqrt(integrate_cat(X,Y1)/integrate_cat(X,Y2))
+  X <- seq(from = lower, to = upper, length = nqp)
+  Y1 <- g(X)
+  Y2 <- h(X)
+  result <- sqrt(integrate_cat(X, Y1) / integrate_cat(X, Y2))
   return(result)
 }
 ##########################################################################################

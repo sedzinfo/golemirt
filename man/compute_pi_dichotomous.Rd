@@ -30,18 +30,24 @@ this function should return the same result as the catR::Pi function \cr
 }
 \examples{
 \dontshow{if (requireNamespace("catR", quietly = TRUE)) withAutoprint(\{ # examplesIf}
-bank<-matrix(c(1.75,1.80,1.85,1.90,1.95,
-              -3,-2,0,2,3,
-               0.1,0.1,0.1,0.1,0.1,
-               0.9,0.9,0.9,0.9,0.9),
-             nrow=5,
-             dimnames=list(c(1,2,3,4,5),
-                           c("a","b","c","d")))
-pi_cat<-catR::Pi(th=0,bank)
-pi<-compute_pi_dichotomous(theta=0,bank=bank)
-data.frame(catr=pi_cat[[1]],pi=pi[[1]],equal=pi_cat[[1]]==pi[[1]])
-data.frame(catr=pi_cat[[2]],pi=pi[[2]],equal=pi_cat[[2]]==pi[[2]])
-data.frame(catr=pi_cat[[3]],pi=pi[[3]],equal=pi_cat[[3]]==pi[[3]])
-data.frame(catr=pi_cat[[4]],pi=pi[[4]],equal=pi_cat[[4]]==pi[[4]])
+bank <- matrix(
+  c(
+    1.75, 1.80, 1.85, 1.90, 1.95,
+    -3, -2, 0, 2, 3,
+    0.1, 0.1, 0.1, 0.1, 0.1,
+    0.9, 0.9, 0.9, 0.9, 0.9
+  ),
+  nrow = 5,
+  dimnames = list(
+    c(1, 2, 3, 4, 5),
+    c("a", "b", "c", "d")
+  )
+)
+pi_cat <- catR::Pi(th = 0, bank)
+pi <- compute_pi_dichotomous(theta = 0, bank = bank)
+data.frame(catr = pi_cat[[1]], pi = pi[[1]], equal = pi_cat[[1]] == pi[[1]])
+data.frame(catr = pi_cat[[2]], pi = pi[[2]], equal = pi_cat[[2]] == pi[[2]])
+data.frame(catr = pi_cat[[3]], pi = pi[[3]], equal = pi_cat[[3]] == pi[[3]])
+data.frame(catr = pi_cat[[4]], pi = pi[[4]], equal = pi_cat[[4]] == pi[[4]])
 \dontshow{\}) # examplesIf}
 }

@@ -84,7 +84,8 @@ hline_shape <- function(y, color = "gray") {
 #'
 #' @examples
 #' plotly::layout(plotly::plot_ly(),
-#'                shapes = list(vline_shape(x = 0, color = "red", dash = "dash")))
+#'   shapes = list(vline_shape(x = 0, color = "red", dash = "dash"))
+#' )
 vline_shape <- function(x, color, dash = "solid") {
   list(type = "line", yref = "paper", y0 = 0, y1 = 1, x0 = x, x1 = x, line = list(color = color, dash = dash, width = 1))
 }

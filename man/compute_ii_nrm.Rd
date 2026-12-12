@@ -44,23 +44,29 @@ this function should return the same result as catR::Ii(model="NRM") \cr
 }
 \examples{
 \dontshow{if (requireNamespace("catR", quietly = TRUE)) withAutoprint(\{ # examplesIf}
-bank<-matrix(c(0.614,0.782,0.297,1.036,0.521,
-               1.187,0.906,1.523,0.418,0.694,
-               1.395,1.487,1.103,0.688,1.214,
-               1.812,1.093,2.176,1.407,1.032,
-               2.106,2.391,1.724,2.012,1.873,
-               1.264,0.517,1.936,0.793,0.186,
-               2.918,3.087,2.215,2.604,3.382,
-               0.097,-0.814,1.012,-0.296,-1.618),
-             nrow=5,
-             dimnames=list(c(1,2,3,4,5),
-                           c("alpha1","c1","alpha2","c2","alpha3","c3","alpha4","c4")))
-li_catr<-catR::Ii(th=0,bank,model="NRM") # this will work with catR package installed
-li<-compute_ii_nrm(theta=0,bank=bank)
+bank <- matrix(
+  c(
+    0.614, 0.782, 0.297, 1.036, 0.521,
+    1.187, 0.906, 1.523, 0.418, 0.694,
+    1.395, 1.487, 1.103, 0.688, 1.214,
+    1.812, 1.093, 2.176, 1.407, 1.032,
+    2.106, 2.391, 1.724, 2.012, 1.873,
+    1.264, 0.517, 1.936, 0.793, 0.186,
+    2.918, 3.087, 2.215, 2.604, 3.382,
+    0.097, -0.814, 1.012, -0.296, -1.618
+  ),
+  nrow = 5,
+  dimnames = list(
+    c(1, 2, 3, 4, 5),
+    c("alpha1", "c1", "alpha2", "c2", "alpha3", "c3", "alpha4", "c4")
+  )
+)
+li_catr <- catR::Ii(th = 0, bank, model = "NRM") # this will work with catR package installed
+li <- compute_ii_nrm(theta = 0, bank = bank)
 li_catr
 li
-data.frame(catr=li_catr[[1]],li=li[[1]],equal=li_catr[[1]]==li[[1]])
-data.frame(catr=li_catr[[2]],li=li[[2]],equal=li_catr[[2]]==li[[2]])
-data.frame(catr=li_catr[[3]],li=li[[3]],equal=li_catr[[3]]==li[[3]])
+data.frame(catr = li_catr[[1]], li = li[[1]], equal = li_catr[[1]] == li[[1]])
+data.frame(catr = li_catr[[2]], li = li[[2]], equal = li_catr[[2]] == li[[2]])
+data.frame(catr = li_catr[[3]], li = li[[3]], equal = li_catr[[3]] == li[[3]])
 \dontshow{\}) # examplesIf}
 }

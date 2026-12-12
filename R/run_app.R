@@ -474,13 +474,17 @@
 #'
 #' # on a fixed port
 #' if (interactive()) run_app(options = list(port = 8080))
-run_app <- function(analytics = FALSE, keep_alive = TRUE, onStart = NULL, options = list(),
-  enableBookmarking = NULL, uiPattern = "/", ...) {
+run_app <- function(
+  analytics = FALSE, keep_alive = TRUE, onStart = NULL, options = list(),
+  enableBookmarking = NULL, uiPattern = "/", ...
+) {
   with_golem_options(
     # shiny calls the ui function with the request only, so the two settings are passed in here
-    app = shinyApp(ui = function(request) app_ui(request, analytics, keep_alive), server = app_server, onStart = onStart,
-      options = options, enableBookmarking = enableBookmarking, 
-      uiPattern = uiPattern),
+    app = shinyApp(
+      ui = function(request) app_ui(request, analytics, keep_alive), server = app_server, onStart = onStart,
+      options = options, enableBookmarking = enableBookmarking,
+      uiPattern = uiPattern
+    ),
     golem_opts = list(...)
   )
 }

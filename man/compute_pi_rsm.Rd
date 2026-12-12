@@ -41,13 +41,19 @@ this function should return the same result as catR::Pi(model="RSM") \cr
 }
 \examples{
 \dontshow{if (requireNamespace("catR", quietly = TRUE)) withAutoprint(\{ # examplesIf}
-bank<-matrix(c(-0.560,-0.230,1.559,0.071,0.129,
-               rep(1.715,5),rep(0.461,5),rep(-1.265,5),rep(-0.687,5)),
-             nrow=5,
-             dimnames=list(c(1,2,3,4,5),
-                           c("lambdaj","delta1","delta2","delta3","delta4")))
-pi_cat<-catR::Pi(th=0,bank,model="RSM")
-pi<-compute_pi_rsm(theta=0,bank=bank)
+bank <- matrix(
+  c(
+    -0.560, -0.230, 1.559, 0.071, 0.129,
+    rep(1.715, 5), rep(0.461, 5), rep(-1.265, 5), rep(-0.687, 5)
+  ),
+  nrow = 5,
+  dimnames = list(
+    c(1, 2, 3, 4, 5),
+    c("lambdaj", "delta1", "delta2", "delta3", "delta4")
+  )
+)
+pi_cat <- catR::Pi(th = 0, bank, model = "RSM")
+pi <- compute_pi_rsm(theta = 0, bank = bank)
 pi_cat
 pi
 isTRUE(all.equal(pi_cat[[1]], pi[[1]]))

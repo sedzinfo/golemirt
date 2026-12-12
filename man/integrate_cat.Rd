@@ -19,10 +19,10 @@ this function should return the same result as the catR::integrate.catR function
 }
 \examples{
 \dontshow{if (requireNamespace("catR", quietly = TRUE)) withAutoprint(\{ # examplesIf}
-x<-seq(from=-3,to=3,length=33)
-y<-round(exp(x),2)
-plot(x=x,y=y)
-catR::integrate.catR(x,y) # this will work with catR package installed
-integrate_cat(x=x,y=y)
+x <- seq(from = -3, to = 3, length = 33)
+y <- round(exp(x), 2)
+plot(x = x, y = y)
+catR::integrate.catR(x, y) # this will work with catR package installed
+integrate_cat(x = x, y = y)
 \dontshow{\}) # examplesIf}
 }

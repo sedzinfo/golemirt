@@ -125,7 +125,9 @@ mod_cat_server <- function(id) {
     loaded <- reactive({
       req(input$source)
       if (identical(input$source, "upload")) {
-        if (is.null(input$upload)) return(list(bank = NULL, error = NULL, path = NULL, name = NULL))
+        if (is.null(input$upload)) {
+          return(list(bank = NULL, error = NULL, path = NULL, name = NULL))
+        }
         path <- input$upload$datapath
         name <- input$upload$name
       } else {
@@ -300,7 +302,9 @@ mod_cat_server <- function(id) {
         colnames(out) <- c("Scale", "Answered", "\u03b8", "SE", "Status")
         out
       },
-      width = "100%", spacing = "s", hover = TRUE
+      width = "100%",
+      spacing = "s",
+      hover = TRUE
     )
 
     output$overall_ui <- renderUI({
@@ -329,7 +333,9 @@ mod_cat_server <- function(id) {
         colnames(tbl) <- c("Step", "Scale", "Item", "Answer", "Score", "\u03b8", "SE")
         tbl
       },
-      width = "100%", spacing = "s", hover = TRUE
+      width = "100%",
+      spacing = "s",
+      hover = TRUE
     )
   })
 }

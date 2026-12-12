@@ -29,16 +29,22 @@ L(theta)=prod(P^x*(1-P)^(1-x)) \cr
 }
 \examples{
 \dontshow{if (requireNamespace("catR", quietly = TRUE)) withAutoprint(\{ # examplesIf}
-bank<-matrix(c(1.75,1.80,1.85,1.90,1.95,
-              -3,-2,0,2,3,
-               0.1,0.1,0.1,0.1,0.1,
-               0.9,0.9,0.9,0.9,0.9),
-             nrow=5,
-             dimnames=list(c(1,2,3,4,5),
-                           c("a","b","c","d")))
-response<-c(1,1,1,0,0)
-P<-catR::Pi(th=0,bank)$Pi
-prod(P^response*(1-P)^(1-response))
-compute_likelihood_dichotomous(theta=0,bank=bank,x=response)
+bank <- matrix(
+  c(
+    1.75, 1.80, 1.85, 1.90, 1.95,
+    -3, -2, 0, 2, 3,
+    0.1, 0.1, 0.1, 0.1, 0.1,
+    0.9, 0.9, 0.9, 0.9, 0.9
+  ),
+  nrow = 5,
+  dimnames = list(
+    c(1, 2, 3, 4, 5),
+    c("a", "b", "c", "d")
+  )
+)
+response <- c(1, 1, 1, 0, 0)
+P <- catR::Pi(th = 0, bank)$Pi
+prod(P^response * (1 - P)^(1 - response))
+compute_likelihood_dichotomous(theta = 0, bank = bank, x = response)
 \dontshow{\}) # examplesIf}
 }

@@ -24,11 +24,15 @@
 #'
 #' @examples
 #' theta <- seq(-6, 6, by = 0.1)
-#' plot_category_curves(theta = theta, probs = prob_grm(theta = theta),
-#'                      title = "Graded Response Model")
+#' plot_category_curves(
+#'   theta = theta, probs = prob_grm(theta = theta),
+#'   title = "Graded Response Model"
+#' )
 #' p <- prob_4pl(theta = theta, c = 0.2)
-#' plot_category_curves(theta = theta, probs = cbind("1" = p, "0" = 1 - p),
-#'                      title = "3PL Model", ylab = "P(x)")
+#' plot_category_curves(
+#'   theta = theta, probs = cbind("1" = p, "0" = 1 - p),
+#'   title = "3PL Model", ylab = "P(x)"
+#' )
 plot_category_curves <- function(theta, probs, title = "", subtitle = NULL, ylab = "P(X=m|theta)") {
   labels <- paste0("P(X=", colnames(probs), "|theta)")
   curves <- data.frame(
@@ -103,7 +107,8 @@ plot_tirt <- function(eta, p) {
 #' @examples
 #' theta <- seq(-4, 4, length.out = 50)
 #' plot_mirt_surface(theta1 = theta, theta2 = theta, z = prob_mirt(theta1 = theta, theta2 = theta))
-#' plot_mirt_surface(theta1 = theta, theta2 = theta, z = info_mirt(theta1 = theta, theta2 = theta),
+#' plot_mirt_surface(
+#'   theta1 = theta, theta2 = theta, z = info_mirt(theta1 = theta, theta2 = theta),
 #'   zlab = "Information", zrange = NULL, eye = list(x = -1.5, y = 1.5, z = 1.5)
 #' )
 plot_mirt_surface <- function(theta1, theta2, z, xlab = NULL, ylab = NULL, zlab = "P(Y=1)",
@@ -149,8 +154,10 @@ plot_mirt_surface <- function(theta1, theta2, z, xlab = NULL, ylab = NULL, zlab 
 #'
 #' @examples
 #' theta <- seq(-4, 4, length.out = 50)
-#' plot_mirt_contour(theta1 = theta, theta2 = theta, z = prob_mirt(theta1 = theta, theta2 = theta),
-#'                   level = 0.5, arrow = item_vector())
+#' plot_mirt_contour(
+#'   theta1 = theta, theta2 = theta, z = prob_mirt(theta1 = theta, theta2 = theta),
+#'   level = 0.5, arrow = item_vector()
+#' )
 plot_mirt_contour <- function(theta1, theta2, z, nlevels = 10, level = NULL, arrow = NULL,
                               xlab = NULL, ylab = NULL) {
   if (is.null(xlab)) xlab <- "\u{03b8}1"
@@ -333,8 +340,12 @@ plot_loglik_surface <- function(loglik, a = attr(loglik, "a"), b = attr(loglik, 
 #' grid <- seq(-3, 3, by = 0.15)
 #' guesses <- c(0.1, 0.3, 0.5)
 #' responses <- simulate_responses(theta = theta, a = 1, b = -0.5, c = 0.4)
-#' surfaces <- lapply(guesses, function(g) loglik_surface(responses = responses, theta = theta,
-#'                                                        a = grid, b = grid, c = g))
+#' surfaces <- lapply(guesses, function(g) {
+#'   loglik_surface(
+#'     responses = responses, theta = theta,
+#'     a = grid, b = grid, c = g
+#'   )
+#' })
 #' plot_loglik_surfaces(surfaces = surfaces, guesses = guesses)
 plot_loglik_surfaces <- function(surfaces, guesses = seq(0.05, 0.6, by = 0.05),
                                  a = attr(surfaces[[1]], "a"), b = attr(surfaces[[1]], "b")) {

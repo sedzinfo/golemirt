@@ -65,55 +65,61 @@
 #'              and divided by D as in catR otherwise
 #' @export
 #' @examplesIf requireNamespace("catR", quietly = TRUE)
-#' bank<-matrix(c(-1.853,-2.214,-0.936,-1.508,-0.412,
-#'                -0.627,-0.504,-1.215,-0.183,0.338,
-#'                0.418,0.692,0.284,0.735,1.102,
-#'                1.636,1.927,1.405,2.118,2.285),
-#'              nrow=5,
-#'              dimnames=list(c(1,2,3,4,5),
-#'                            c("deltaj1","deltaj2","deltaj3","deltaj4")))
-#' pi_cat<-catR::Pi(th=0,bank,model="PCM")
-#' pi<-compute_pi_pcm(theta=0,bank=bank)
+#' bank <- matrix(
+#'   c(
+#'     -1.853, -2.214, -0.936, -1.508, -0.412,
+#'     -0.627, -0.504, -1.215, -0.183, 0.338,
+#'     0.418, 0.692, 0.284, 0.735, 1.102,
+#'     1.636, 1.927, 1.405, 2.118, 2.285
+#'   ),
+#'   nrow = 5,
+#'   dimnames = list(
+#'     c(1, 2, 3, 4, 5),
+#'     c("deltaj1", "deltaj2", "deltaj3", "deltaj4")
+#'   )
+#' )
+#' pi_cat <- catR::Pi(th = 0, bank, model = "PCM")
+#' pi <- compute_pi_pcm(theta = 0, bank = bank)
 #' pi_cat
 #' pi
 #' isTRUE(all.equal(pi_cat[[1]], pi[[1]]))
 #' isTRUE(all.equal(pi_cat[[2]], pi[[2]]))
 #' isTRUE(all.equal(pi_cat[[3]], pi[[3]]))
 #' isTRUE(all.equal(pi_cat[[4]], pi[[4]]))
-compute_pi_pcm<-function(theta,bank,D=1) {
-  bank<-rbind(bank)
-  ncat<-ncol(bank)+1
-  Pi<-dPi<-d2Pi<-d3Pi<-matrix(NA,nrow(bank),ncat)
+compute_pi_pcm <- function(theta, bank, D = 1) {
+  bank <- rbind(bank)
+  ncat <- ncol(bank) + 1
+  Pi <- dPi <- d2Pi <- d3Pi <- matrix(NA, nrow(bank), ncat)
   for (i in 1:nrow(bank)) {
-    dj<-v<-0
-    for (t in 1:(ncat-1)) {
-      dj<-c(dj,dj[t]+D*(theta-bank[i,t]))
-      v<-c(v,t)
+    dj <- v <- 0
+    for (t in 1:(ncat - 1)) {
+      dj <- c(dj, dj[t] + D * (theta - bank[i, t]))
+      v <- c(v, t)
     }
-    v<-v[!is.na(dj)]
-    dj<-dj[!is.na(dj)]
-    gamma<-exp(dj)
-    dgamma<-gamma*v
+    v <- v[!is.na(dj)]
+    dj <- dj[!is.na(dj)]
+    gamma <- exp(dj)
+    dgamma <- gamma * v
     # dgamma<-gamma*D*v
-    d2gamma<-gamma*v^2
-    d3gamma<-gamma*v^3
-    sum_gamma<-sum(gamma)
-    sum_dgamma<-sum(dgamma)
-    sum_d2gamma<-sum(d2gamma)
-    sum_d3gamma<-sum(d3gamma)
-    n<-length(gamma)
-    Pi[i,1:n]<-gamma/sum_gamma
-    dPi[i,1:n]<-dgamma/sum_gamma-gamma*sum_dgamma/sum_gamma^2
-    d2Pi[i,1:n]<-d2gamma/sum_gamma-2*dgamma*sum_dgamma/sum_gamma^2-
-      gamma*sum_d2gamma/sum_gamma^2+2*gamma*sum_dgamma^2/sum_gamma^3
-    d3Pi[i,1:n]<-d3gamma/sum_gamma-
-      (gamma*sum_d3gamma+3*dgamma*sum_d2gamma+3*d2gamma*sum_dgamma)/sum_gamma^2+
-      (6*gamma*sum_dgamma*sum_d2gamma+6*dgamma*sum_dgamma^2)/sum_gamma^3-
-      6*gamma*sum_dgamma^3/sum_gamma^4
+    d2gamma <- gamma * v^2
+    d3gamma <- gamma * v^3
+    sum_gamma <- sum(gamma)
+    sum_dgamma <- sum(dgamma)
+    sum_d2gamma <- sum(d2gamma)
+    sum_d3gamma <- sum(d3gamma)
+    n <- length(gamma)
+    Pi[i, 1:n] <- gamma / sum_gamma
+    dPi[i, 1:n] <- dgamma / sum_gamma - gamma * sum_dgamma / sum_gamma^2
+    d2Pi[i, 1:n] <- d2gamma / sum_gamma - 2 * dgamma * sum_dgamma / sum_gamma^2 -
+      gamma * sum_d2gamma / sum_gamma^2 + 2 * gamma * sum_dgamma^2 / sum_gamma^3
+    d3Pi[i, 1:n] <- d3gamma / sum_gamma -
+      (gamma * sum_d3gamma + 3 * dgamma * sum_d2gamma + 3 * d2gamma * sum_dgamma) / sum_gamma^2 +
+      (6 * gamma * sum_dgamma * sum_d2gamma + 6 * dgamma * sum_dgamma^2) / sum_gamma^3 -
+      6 * gamma * sum_dgamma^3 / sum_gamma^4
   }
-  colnames(Pi)<-colnames(dPi)<-colnames(d2Pi)<-colnames(d3Pi)<-paste("cat",0:(ncat-1),sep="")
-  rownames(Pi)<-rownames(dPi)<-rownames(d2Pi)<-rownames(d3Pi)<-paste("Item",1:nrow(bank),sep="")
-  result<-list(Pi=Pi,dPi=dPi,d2Pi=d2Pi,d3Pi=d3Pi)
+  colnames(Pi) <- colnames(dPi) <- colnames(d2Pi) <- colnames(d3Pi) <- paste("cat", 0:(ncat - 1), sep = "")
+  rownames(Pi) <- rownames(dPi) <- rownames(d2Pi) <- rownames(d3Pi) <- paste("Item", 1:nrow(bank), sep = "")
+  result <- list(Pi = Pi, dPi = dPi, d2Pi = d2Pi, d3Pi = d3Pi)
   return(result)
 }
 ##########################################################################################
@@ -140,31 +146,37 @@ compute_pi_pcm<-function(theta,bank,D=1) {
 #' @return Ii item information for each item
 #' @export
 #' @examplesIf requireNamespace("catR", quietly = TRUE)
-#' bank<-matrix(c(-1.853,-2.214,-0.936,-1.508,-0.412,
-#'                -0.627,-0.504,-1.215,-0.183,0.338,
-#'                0.418,0.692,0.284,0.735,1.102,
-#'                1.636,1.927,1.405,2.118,2.285),
-#'              nrow=5,
-#'              dimnames=list(c(1,2,3,4,5),
-#'                            c("deltaj1","deltaj2","deltaj3","deltaj4")))
-#' li_catr<-catR::Ii(th=0,bank,model="PCM")
-#' li<-compute_ii_pcm(theta=0,bank=bank)
+#' bank <- matrix(
+#'   c(
+#'     -1.853, -2.214, -0.936, -1.508, -0.412,
+#'     -0.627, -0.504, -1.215, -0.183, 0.338,
+#'     0.418, 0.692, 0.284, 0.735, 1.102,
+#'     1.636, 1.927, 1.405, 2.118, 2.285
+#'   ),
+#'   nrow = 5,
+#'   dimnames = list(
+#'     c(1, 2, 3, 4, 5),
+#'     c("deltaj1", "deltaj2", "deltaj3", "deltaj4")
+#'   )
+#' )
+#' li_catr <- catR::Ii(th = 0, bank, model = "PCM")
+#' li <- compute_ii_pcm(theta = 0, bank = bank)
 #' li_catr
 #' li
-#' data.frame(catr=li_catr[[1]],li=li[[1]],equal=li_catr[[1]]==li[[1]])
-#' data.frame(catr=li_catr[[2]],li=li[[2]],equal=li_catr[[2]]==li[[2]])
-#' data.frame(catr=li_catr[[3]],li=li[[3]],equal=li_catr[[3]]==li[[3]])
-compute_ii_pcm<-function(theta,bank,D=1) {
-  bank<-rbind(bank)
-  prob<-compute_pi_pcm(theta,bank,D=D)
-  P<-prob$Pi
-  dP<-prob$dPi
-  d2P<-prob$d2Pi
-  d3P<-prob$d3Pi
-  Ii<-as.numeric(rowSums(dP^2/P,na.rm=TRUE))
-  dIi<-as.numeric(rowSums(2*dP*d2P/P-dP^3/P^2,na.rm=TRUE))
-  d2Ii<-as.numeric(rowSums((2*d2P^2+2*dP*d3P)/P-5*dP^2*d2P/P^2+2*dP^4/P^3,na.rm=TRUE))
-  result<-list(Ii=Ii,dIi=dIi,d2Ii=d2Ii)
+#' data.frame(catr = li_catr[[1]], li = li[[1]], equal = li_catr[[1]] == li[[1]])
+#' data.frame(catr = li_catr[[2]], li = li[[2]], equal = li_catr[[2]] == li[[2]])
+#' data.frame(catr = li_catr[[3]], li = li[[3]], equal = li_catr[[3]] == li[[3]])
+compute_ii_pcm <- function(theta, bank, D = 1) {
+  bank <- rbind(bank)
+  prob <- compute_pi_pcm(theta, bank, D = D)
+  P <- prob$Pi
+  dP <- prob$dPi
+  d2P <- prob$d2Pi
+  d3P <- prob$d3Pi
+  Ii <- as.numeric(rowSums(dP^2 / P, na.rm = TRUE))
+  dIi <- as.numeric(rowSums(2 * dP * d2P / P - dP^3 / P^2, na.rm = TRUE))
+  d2Ii <- as.numeric(rowSums((2 * d2P^2 + 2 * dP * d3P) / P - 5 * dP^2 * d2P / P^2 + 2 * dP^4 / P^3, na.rm = TRUE))
+  result <- list(Ii = Ii, dIi = dIi, d2Ii = d2Ii)
   return(result)
 }
 ##########################################################################################
@@ -191,24 +203,30 @@ compute_ii_pcm<-function(theta,bank,D=1) {
 #'         available indices of the items still available
 #' @export
 #' @examplesIf requireNamespace("catR", quietly = TRUE)
-#' bank<-matrix(c(-1.853,-2.214,-0.936,-1.508,-0.412,
-#'                -0.627,-0.504,-1.215,-0.183,0.338,
-#'                0.418,0.692,0.284,0.735,1.102,
-#'                1.636,1.927,1.405,2.118,2.285),
-#'              nrow=5,
-#'              dimnames=list(c(1,2,3,4,5),
-#'                            c("deltaj1","deltaj2","deltaj3","deltaj4")))
-#' catR::nextItem(bank,model="PCM",theta=0,criterion="MFI") # with catR installed
-#' compute_next_item_pcm(theta=0,bank=bank)
-compute_next_item_pcm<-function(theta,bank,out=NULL,D=1,randomesque=1) {
-  bank<-rbind(bank)
-  available<-setdiff(1:nrow(bank),out)
-  if (length(available)==0) stop("no item left in the bank",call.=FALSE)
-  info<-compute_ii_pcm(theta,bank[available,,drop=FALSE],D=D)$Ii
-  k<-max(1,min(floor(randomesque),length(available)))
-  top<-order(info,decreasing=TRUE)[1:k]
-  pick<-if (k==1) top else top[sample.int(k,1)]
-  result<-list(item=available[pick],info=info[pick],available=available)
+#' bank <- matrix(
+#'   c(
+#'     -1.853, -2.214, -0.936, -1.508, -0.412,
+#'     -0.627, -0.504, -1.215, -0.183, 0.338,
+#'     0.418, 0.692, 0.284, 0.735, 1.102,
+#'     1.636, 1.927, 1.405, 2.118, 2.285
+#'   ),
+#'   nrow = 5,
+#'   dimnames = list(
+#'     c(1, 2, 3, 4, 5),
+#'     c("deltaj1", "deltaj2", "deltaj3", "deltaj4")
+#'   )
+#' )
+#' catR::nextItem(bank, model = "PCM", theta = 0, criterion = "MFI") # with catR installed
+#' compute_next_item_pcm(theta = 0, bank = bank)
+compute_next_item_pcm <- function(theta, bank, out = NULL, D = 1, randomesque = 1) {
+  bank <- rbind(bank)
+  available <- setdiff(1:nrow(bank), out)
+  if (length(available) == 0) stop("no item left in the bank", call. = FALSE)
+  info <- compute_ii_pcm(theta, bank[available, , drop = FALSE], D = D)$Ii
+  k <- max(1, min(floor(randomesque), length(available)))
+  top <- order(info, decreasing = TRUE)[1:k]
+  pick <- if (k == 1) top else top[sample.int(k, 1)]
+  result <- list(item = available[pick], info = info[pick], available = available)
   return(result)
 }
 ##########################################################################################
@@ -233,19 +251,25 @@ compute_next_item_pcm<-function(theta,bank,out=NULL,D=1,randomesque=1) {
 #'       constant factor
 #' @export
 #' @examplesIf requireNamespace("catR", quietly = TRUE)
-#' bank<-matrix(c(-1.853,-2.214,-0.936,-1.508,-0.412,
-#'                -0.627,-0.504,-1.215,-0.183,0.338,
-#'                0.418,0.692,0.284,0.735,1.102,
-#'                1.636,1.927,1.405,2.118,2.285),
-#'              nrow=5,
-#'              dimnames=list(c(1,2,3,4,5),
-#'                            c("deltaj1","deltaj2","deltaj3","deltaj4")))
-#' response<-c(4,3,2,1,0)
-#' compute_likelihood_pcm(theta=0,bank=bank,x=response)
-compute_likelihood_pcm<-function(theta,bank,x,D=1) {
-  prob<-compute_pi_pcm(theta,bank,D=D)$Pi
-  result<-1
-  for (i in 1:length(x)) result<-result*prob[i,x[i]+1]
+#' bank <- matrix(
+#'   c(
+#'     -1.853, -2.214, -0.936, -1.508, -0.412,
+#'     -0.627, -0.504, -1.215, -0.183, 0.338,
+#'     0.418, 0.692, 0.284, 0.735, 1.102,
+#'     1.636, 1.927, 1.405, 2.118, 2.285
+#'   ),
+#'   nrow = 5,
+#'   dimnames = list(
+#'     c(1, 2, 3, 4, 5),
+#'     c("deltaj1", "deltaj2", "deltaj3", "deltaj4")
+#'   )
+#' )
+#' response <- c(4, 3, 2, 1, 0)
+#' compute_likelihood_pcm(theta = 0, bank = bank, x = response)
+compute_likelihood_pcm <- function(theta, bank, x, D = 1) {
+  prob <- compute_pi_pcm(theta, bank, D = D)$Pi
+  result <- 1
+  for (i in 1:length(x)) result <- result * prob[i, x[i] + 1]
   return(result)
 }
 ##########################################################################################
@@ -267,33 +291,41 @@ compute_likelihood_pcm<-function(theta,bank,x,D=1) {
 #'       pars<-mirt::coef(model,IRTpars=TRUE,simplify=TRUE)
 #' @export
 #' @examplesIf requireNamespace("catR", quietly = TRUE)
-#' bank<-matrix(c(-1.853,-2.214,-0.936,-1.508,-0.412,
-#'                -0.627,-0.504,-1.215,-0.183,0.338,
-#'                0.418,0.692,0.284,0.735,1.102,
-#'                1.636,1.927,1.405,2.118,2.285),
-#'              nrow=5,
-#'              dimnames=list(c(1,2,3,4,5),
-#'                            c("deltaj1","deltaj2","deltaj3","deltaj4")))
-#' response<-c(4,3,2,1,0)
-#' catR::eapEst(bank,response,model="PCM")
-#' compute_eap_pcm(bank=bank,x=response)
-compute_eap_pcm<-function (bank,x,D=1,priorPar=c(0,1),lower=-4,upper=4,nqp=33) {
-  g<-function(s) {
-    res<-NULL
-    for (i in 1:length(s))
-      res[i]<-s[i]*density_function(s[i],priorPar[1],priorPar[2])*compute_likelihood_pcm(s[i],bank,x,D=D)
+#' bank <- matrix(
+#'   c(
+#'     -1.853, -2.214, -0.936, -1.508, -0.412,
+#'     -0.627, -0.504, -1.215, -0.183, 0.338,
+#'     0.418, 0.692, 0.284, 0.735, 1.102,
+#'     1.636, 1.927, 1.405, 2.118, 2.285
+#'   ),
+#'   nrow = 5,
+#'   dimnames = list(
+#'     c(1, 2, 3, 4, 5),
+#'     c("deltaj1", "deltaj2", "deltaj3", "deltaj4")
+#'   )
+#' )
+#' response <- c(4, 3, 2, 1, 0)
+#' catR::eapEst(bank, response, model = "PCM")
+#' compute_eap_pcm(bank = bank, x = response)
+compute_eap_pcm <- function(bank, x, D = 1, priorPar = c(0, 1), lower = -4, upper = 4, nqp = 33) {
+  g <- function(s) {
+    res <- NULL
+    for (i in 1:length(s)) {
+      res[i] <- s[i] * density_function(s[i], priorPar[1], priorPar[2]) * compute_likelihood_pcm(s[i], bank, x, D = D)
+    }
     return(res)
   }
-  h<-function(s) {
-    res<-NULL
-    for (i in 1:length(s))
-      res[i]<-density_function(s[i],priorPar[1],priorPar[2])*compute_likelihood_pcm(s[i],bank,x,D=D)
+  h <- function(s) {
+    res <- NULL
+    for (i in 1:length(s)) {
+      res[i] <- density_function(s[i], priorPar[1], priorPar[2]) * compute_likelihood_pcm(s[i], bank, x, D = D)
+    }
     return(res)
   }
-  X<-seq(from=lower,to=upper,length=nqp)
-  Y1<-g(X)
-  Y2<-h(X)
-  result<-integrate_cat(X,Y1)/integrate_cat(X,Y2)
+  X <- seq(from = lower, to = upper, length = nqp)
+  Y1 <- g(X)
+  Y2 <- h(X)
+  result <- integrate_cat(X, Y1) / integrate_cat(X, Y2)
   return(result)
 }
 ##########################################################################################
@@ -314,33 +346,41 @@ compute_eap_pcm<-function (bank,x,D=1,priorPar=c(0,1),lower=-4,upper=4,nqp=33) {
 #'       so the curve is minimized at the EAP estimate
 #' @export
 #' @examplesIf requireNamespace("catR", quietly = TRUE)
-#' bank<-matrix(c(-1.853,-2.214,-0.936,-1.508,-0.412,
-#'                -0.627,-0.504,-1.215,-0.183,0.338,
-#'                0.418,0.692,0.284,0.735,1.102,
-#'                1.636,1.927,1.405,2.118,2.285),
-#'              nrow=5,
-#'              dimnames=list(c(1,2,3,4,5),
-#'                            c("deltaj1","deltaj2","deltaj3","deltaj4")))
-#' response<-c(4,3,2,1,0)
-#' catR::eapSem(0,bank,response,model="PCM")
-#' compute_eap_se_pcm(theta=0,bank=bank,x=response)
-compute_eap_se_pcm<-function(theta,bank,x,D=1,priorPar=c(0,1),lower=-4,upper=4,nqp=33) {
-  g<-function(X) {
-    res<-NULL
-    for (i in 1:length(X))
-      res[i]<-(X[i]-theta)^2*density_function(X[i],priorPar[1],priorPar[2])*compute_likelihood_pcm(X[i],bank,x,D=D)
+#' bank <- matrix(
+#'   c(
+#'     -1.853, -2.214, -0.936, -1.508, -0.412,
+#'     -0.627, -0.504, -1.215, -0.183, 0.338,
+#'     0.418, 0.692, 0.284, 0.735, 1.102,
+#'     1.636, 1.927, 1.405, 2.118, 2.285
+#'   ),
+#'   nrow = 5,
+#'   dimnames = list(
+#'     c(1, 2, 3, 4, 5),
+#'     c("deltaj1", "deltaj2", "deltaj3", "deltaj4")
+#'   )
+#' )
+#' response <- c(4, 3, 2, 1, 0)
+#' catR::eapSem(0, bank, response, model = "PCM")
+#' compute_eap_se_pcm(theta = 0, bank = bank, x = response)
+compute_eap_se_pcm <- function(theta, bank, x, D = 1, priorPar = c(0, 1), lower = -4, upper = 4, nqp = 33) {
+  g <- function(X) {
+    res <- NULL
+    for (i in 1:length(X)) {
+      res[i] <- (X[i] - theta)^2 * density_function(X[i], priorPar[1], priorPar[2]) * compute_likelihood_pcm(X[i], bank, x, D = D)
+    }
     return(res)
   }
-  h<-function(X) {
-    res<-NULL
-    for (i in 1:length(X))
-      res[i]<-density_function(X[i],priorPar[1],priorPar[2])*compute_likelihood_pcm(X[i],bank,x,D=D)
+  h <- function(X) {
+    res <- NULL
+    for (i in 1:length(X)) {
+      res[i] <- density_function(X[i], priorPar[1], priorPar[2]) * compute_likelihood_pcm(X[i], bank, x, D = D)
+    }
     return(res)
   }
-  X<-seq(from=lower,to=upper,length=nqp)
-  Y1<-g(X)
-  Y2<-h(X)
-  result<-sqrt(integrate_cat(X,Y1)/integrate_cat(X,Y2))
+  X <- seq(from = lower, to = upper, length = nqp)
+  Y1 <- g(X)
+  Y2 <- h(X)
+  result <- sqrt(integrate_cat(X, Y1) / integrate_cat(X, Y2))
   return(result)
 }
 ##########################################################################################

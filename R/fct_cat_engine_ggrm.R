@@ -86,42 +86,48 @@
 #'         d3Pi third derivatives of the category response probabilities
 #' @export
 #' @examplesIf requireNamespace("catR", quietly = TRUE)
-#' bank<-matrix(c(1.227,0.845,1.694,1.012,2.103,
-#'                -0.482,0.137,0.715,-0.936,0.298,
-#'                rep(1.812,5),rep(0.603,5),rep(-0.452,5),rep(-1.963,5)),
-#'              nrow=5,
-#'              dimnames=list(c(1,2,3,4,5),
-#'                            c("alphaj","bj","c1","c2","c3","c4")))
-#' pi_cat<-catR::Pi(th=0,bank,model="MGRM")
-#' pi<-compute_pi_ggrm(theta=0,bank=bank)
+#' bank <- matrix(
+#'   c(
+#'     1.227, 0.845, 1.694, 1.012, 2.103,
+#'     -0.482, 0.137, 0.715, -0.936, 0.298,
+#'     rep(1.812, 5), rep(0.603, 5), rep(-0.452, 5), rep(-1.963, 5)
+#'   ),
+#'   nrow = 5,
+#'   dimnames = list(
+#'     c(1, 2, 3, 4, 5),
+#'     c("alphaj", "bj", "c1", "c2", "c3", "c4")
+#'   )
+#' )
+#' pi_cat <- catR::Pi(th = 0, bank, model = "MGRM")
+#' pi <- compute_pi_ggrm(theta = 0, bank = bank)
 #' pi_cat
 #' pi
 #' isTRUE(all.equal(pi_cat[[1]], pi[[1]]))
 #' isTRUE(all.equal(pi_cat[[2]], pi[[2]]))
 #' isTRUE(all.equal(pi_cat[[3]], pi[[3]]))
 #' isTRUE(all.equal(pi_cat[[4]], pi[[4]]))
-compute_pi_ggrm<-function(theta,bank,D=1) {
-  bank<-rbind(bank)
-  ncat<-ncol(bank)-1
-  Pi<-dPi<-d2Pi<-d3Pi<-matrix(NA,nrow(bank),ncat)
+compute_pi_ggrm <- function(theta, bank, D = 1) {
+  bank <- rbind(bank)
+  ncat <- ncol(bank) - 1
+  Pi <- dPi <- d2Pi <- d3Pi <- matrix(NA, nrow(bank), ncat)
   for (i in 1:nrow(bank)) {
-    aj<-bank[i,1]
-    betaj<-bank[i,2]-bank[i,3:ncol(bank)]
-    betaj<-betaj[!is.na(betaj)]
-    ej<-exp(D*aj*(theta-betaj))
-    Pjs<-c(1,ej/(1+ej),0)
-    dPjs<-D*aj*Pjs*(1-Pjs)
-    d2Pjs<-D*aj*(dPjs-2*Pjs*dPjs)
-    d3Pjs<-D*aj*(d2Pjs-2*dPjs^2-2*Pjs*d2Pjs)
-    n<-length(Pjs)
-    Pi[i,1:(n-1)]<-Pjs[1:(n-1)]-Pjs[2:n]
-    dPi[i,1:(n-1)]<-dPjs[1:(n-1)]-dPjs[2:n]
-    d2Pi[i,1:(n-1)]<-d2Pjs[1:(n-1)]-d2Pjs[2:n]
-    d3Pi[i,1:(n-1)]<-d3Pjs[1:(n-1)]-d3Pjs[2:n]
+    aj <- bank[i, 1]
+    betaj <- bank[i, 2] - bank[i, 3:ncol(bank)]
+    betaj <- betaj[!is.na(betaj)]
+    ej <- exp(D * aj * (theta - betaj))
+    Pjs <- c(1, ej / (1 + ej), 0)
+    dPjs <- D * aj * Pjs * (1 - Pjs)
+    d2Pjs <- D * aj * (dPjs - 2 * Pjs * dPjs)
+    d3Pjs <- D * aj * (d2Pjs - 2 * dPjs^2 - 2 * Pjs * d2Pjs)
+    n <- length(Pjs)
+    Pi[i, 1:(n - 1)] <- Pjs[1:(n - 1)] - Pjs[2:n]
+    dPi[i, 1:(n - 1)] <- dPjs[1:(n - 1)] - dPjs[2:n]
+    d2Pi[i, 1:(n - 1)] <- d2Pjs[1:(n - 1)] - d2Pjs[2:n]
+    d3Pi[i, 1:(n - 1)] <- d3Pjs[1:(n - 1)] - d3Pjs[2:n]
   }
-  colnames(Pi)<-colnames(dPi)<-colnames(d2Pi)<-colnames(d3Pi)<-paste("cat",0:(ncat-1),sep="")
-  rownames(Pi)<-rownames(dPi)<-rownames(d2Pi)<-rownames(d3Pi)<-paste("Item",1:nrow(bank),sep="")
-  result<-list(Pi=Pi,dPi=dPi,d2Pi=d2Pi,d3Pi=d3Pi)
+  colnames(Pi) <- colnames(dPi) <- colnames(d2Pi) <- colnames(d3Pi) <- paste("cat", 0:(ncat - 1), sep = "")
+  rownames(Pi) <- rownames(dPi) <- rownames(d2Pi) <- rownames(d3Pi) <- paste("Item", 1:nrow(bank), sep = "")
+  result <- list(Pi = Pi, dPi = dPi, d2Pi = d2Pi, d3Pi = d3Pi)
   return(result)
 }
 ##########################################################################################
@@ -151,29 +157,35 @@ compute_pi_ggrm<-function(theta,bank,D=1) {
 #'         d2Ii second derivative of the item information for each item
 #' @export
 #' @examplesIf requireNamespace("catR", quietly = TRUE)
-#' bank<-matrix(c(1.227,0.845,1.694,1.012,2.103,
-#'                -0.482,0.137,0.715,-0.936,0.298,
-#'                rep(1.812,5),rep(0.603,5),rep(-0.452,5),rep(-1.963,5)),
-#'              nrow=5,dimnames=list(c(1,2,3,4,5),
-#'                                   c("alphaj","bj","c1","c2","c3","c4")))
-#' li_catr<-catR::Ii(th=0,bank,model="MGRM")
-#' li<-compute_ii_ggrm(theta=0,bank=bank)
+#' bank <- matrix(
+#'   c(
+#'     1.227, 0.845, 1.694, 1.012, 2.103,
+#'     -0.482, 0.137, 0.715, -0.936, 0.298,
+#'     rep(1.812, 5), rep(0.603, 5), rep(-0.452, 5), rep(-1.963, 5)
+#'   ),
+#'   nrow = 5, dimnames = list(
+#'     c(1, 2, 3, 4, 5),
+#'     c("alphaj", "bj", "c1", "c2", "c3", "c4")
+#'   )
+#' )
+#' li_catr <- catR::Ii(th = 0, bank, model = "MGRM")
+#' li <- compute_ii_ggrm(theta = 0, bank = bank)
 #' li_catr
 #' li
-#' data.frame(catr=li_catr[[1]],li=li[[1]],equal=li_catr[[1]]==li[[1]])
-#' data.frame(catr=li_catr[[2]],li=li[[2]],equal=li_catr[[2]]==li[[2]])
-#' data.frame(catr=li_catr[[3]],li=li[[3]],equal=li_catr[[3]]==li[[3]])
-compute_ii_ggrm<-function(theta,bank,D=1) {
-  bank<-rbind(bank)
-  prob<-compute_pi_ggrm(theta,bank,D=D)
-  P<-prob$Pi
-  dP<-prob$dPi
-  d2P<-prob$d2Pi
-  d3P<-prob$d3Pi
-  Ii<-as.numeric(rowSums(dP^2/P,na.rm=TRUE))
-  dIi<-as.numeric(rowSums(2*dP*d2P/P-dP^3/P^2,na.rm=TRUE))
-  d2Ii<-as.numeric(rowSums((2*d2P^2+2*dP*d3P)/P-5*dP^2*d2P/P^2+2*dP^4/P^3,na.rm=TRUE))
-  result<-list(Ii=Ii,dIi=dIi,d2Ii=d2Ii)
+#' data.frame(catr = li_catr[[1]], li = li[[1]], equal = li_catr[[1]] == li[[1]])
+#' data.frame(catr = li_catr[[2]], li = li[[2]], equal = li_catr[[2]] == li[[2]])
+#' data.frame(catr = li_catr[[3]], li = li[[3]], equal = li_catr[[3]] == li[[3]])
+compute_ii_ggrm <- function(theta, bank, D = 1) {
+  bank <- rbind(bank)
+  prob <- compute_pi_ggrm(theta, bank, D = D)
+  P <- prob$Pi
+  dP <- prob$dPi
+  d2P <- prob$d2Pi
+  d3P <- prob$d3Pi
+  Ii <- as.numeric(rowSums(dP^2 / P, na.rm = TRUE))
+  dIi <- as.numeric(rowSums(2 * dP * d2P / P - dP^3 / P^2, na.rm = TRUE))
+  d2Ii <- as.numeric(rowSums((2 * d2P^2 + 2 * dP * d3P) / P - 5 * dP^2 * d2P / P^2 + 2 * dP^4 / P^3, na.rm = TRUE))
+  result <- list(Ii = Ii, dIi = dIi, d2Ii = d2Ii)
   return(result)
 }
 ##########################################################################################
@@ -203,23 +215,29 @@ compute_ii_ggrm<-function(theta,bank,D=1) {
 #'         available indices of the items still available
 #' @export
 #' @examplesIf requireNamespace("catR", quietly = TRUE)
-#' bank<-matrix(c(1.227,0.845,1.694,1.012,2.103,
-#'                -0.482,0.137,0.715,-0.936,0.298,
-#'                rep(1.812,5),rep(0.603,5),rep(-0.452,5),rep(-1.963,5)),
-#'              nrow=5,
-#'              dimnames=list(c(1,2,3,4,5),
-#'                            c("alphaj","bj","c1","c2","c3","c4")))
-#' catR::nextItem(bank,model="MGRM",theta=0,criterion="MFI") # with catR installed
-#' compute_next_item_ggrm(theta=0,bank=bank)
-compute_next_item_ggrm<-function(theta,bank,out=NULL,D=1,randomesque=1) {
-  bank<-rbind(bank)
-  available<-setdiff(1:nrow(bank),out)
-  if (length(available)==0) stop("no item left in the bank",call.=FALSE)
-  info<-compute_ii_ggrm(theta,bank[available,,drop=FALSE],D=D)$Ii
-  k<-max(1,min(floor(randomesque),length(available)))
-  top<-order(info,decreasing=TRUE)[1:k]
-  pick<-if (k==1) top else top[sample.int(k,1)]
-  result<-list(item=available[pick],info=info[pick],available=available)
+#' bank <- matrix(
+#'   c(
+#'     1.227, 0.845, 1.694, 1.012, 2.103,
+#'     -0.482, 0.137, 0.715, -0.936, 0.298,
+#'     rep(1.812, 5), rep(0.603, 5), rep(-0.452, 5), rep(-1.963, 5)
+#'   ),
+#'   nrow = 5,
+#'   dimnames = list(
+#'     c(1, 2, 3, 4, 5),
+#'     c("alphaj", "bj", "c1", "c2", "c3", "c4")
+#'   )
+#' )
+#' catR::nextItem(bank, model = "MGRM", theta = 0, criterion = "MFI") # with catR installed
+#' compute_next_item_ggrm(theta = 0, bank = bank)
+compute_next_item_ggrm <- function(theta, bank, out = NULL, D = 1, randomesque = 1) {
+  bank <- rbind(bank)
+  available <- setdiff(1:nrow(bank), out)
+  if (length(available) == 0) stop("no item left in the bank", call. = FALSE)
+  info <- compute_ii_ggrm(theta, bank[available, , drop = FALSE], D = D)$Ii
+  k <- max(1, min(floor(randomesque), length(available)))
+  top <- order(info, decreasing = TRUE)[1:k]
+  pick <- if (k == 1) top else top[sample.int(k, 1)]
+  result <- list(item = available[pick], info = info[pick], available = available)
   return(result)
 }
 ##########################################################################################
@@ -239,18 +257,24 @@ compute_next_item_ggrm<-function(theta,bank,out=NULL,D=1,randomesque=1) {
 #'       the local independence assumption
 #' @export
 #' @examplesIf requireNamespace("catR", quietly = TRUE)
-#' bank<-matrix(c(1.227,0.845,1.694,1.012,2.103,
-#'                -0.482,0.137,0.715,-0.936,0.298,
-#'                rep(1.812,5),rep(0.603,5),rep(-0.452,5),rep(-1.963,5)),
-#'              nrow=5,
-#'              dimnames=list(c(1,2,3,4,5),
-#'                            c("alphaj","bj","c1","c2","c3","c4")))
-#' response<-c(4,3,2,1,0)
-#' compute_likelihood_ggrm(theta=0,bank=bank,x=response)
-compute_likelihood_ggrm<-function(theta,bank,x,D=1) {
-  prob<-compute_pi_ggrm(theta,bank,D=D)$Pi
-  result<-1
-  for (i in 1:length(x)) result<-result*prob[i,x[i]+1]
+#' bank <- matrix(
+#'   c(
+#'     1.227, 0.845, 1.694, 1.012, 2.103,
+#'     -0.482, 0.137, 0.715, -0.936, 0.298,
+#'     rep(1.812, 5), rep(0.603, 5), rep(-0.452, 5), rep(-1.963, 5)
+#'   ),
+#'   nrow = 5,
+#'   dimnames = list(
+#'     c(1, 2, 3, 4, 5),
+#'     c("alphaj", "bj", "c1", "c2", "c3", "c4")
+#'   )
+#' )
+#' response <- c(4, 3, 2, 1, 0)
+#' compute_likelihood_ggrm(theta = 0, bank = bank, x = response)
+compute_likelihood_ggrm <- function(theta, bank, x, D = 1) {
+  prob <- compute_pi_ggrm(theta, bank, D = D)$Pi
+  result <- 1
+  for (i in 1:length(x)) result <- result * prob[i, x[i] + 1]
   return(result)
 }
 ##########################################################################################
@@ -267,32 +291,40 @@ compute_likelihood_ggrm<-function(theta,bank,x,D=1) {
 #' @note this function should return the same result as catR::eapEst(model="MGRM")
 #' @export
 #' @examplesIf requireNamespace("catR", quietly = TRUE)
-#' bank<-matrix(c(1.227,0.845,1.694,1.012,2.103,
-#'                -0.482,0.137,0.715,-0.936,0.298,
-#'                rep(1.812,5),rep(0.603,5),rep(-0.452,5),rep(-1.963,5)),
-#'              nrow=5,
-#'              dimnames=list(c(1,2,3,4,5),
-#'                            c("alphaj","bj","c1","c2","c3","c4")))
-#' response<-c(4,3,2,1,0)
-#' catR::eapEst(bank,response,model="MGRM")
-#' compute_eap_ggrm(bank=bank,x=response)
-compute_eap_ggrm<-function (bank,x,D=1,priorPar=c(0,1),lower=-4,upper=4,nqp=33) {
-  g<-function(s) {
-    res<-NULL
-    for (i in 1:length(s))
-      res[i]<-s[i]*density_function(s[i],priorPar[1],priorPar[2])*compute_likelihood_ggrm(s[i],bank,x,D=D)
+#' bank <- matrix(
+#'   c(
+#'     1.227, 0.845, 1.694, 1.012, 2.103,
+#'     -0.482, 0.137, 0.715, -0.936, 0.298,
+#'     rep(1.812, 5), rep(0.603, 5), rep(-0.452, 5), rep(-1.963, 5)
+#'   ),
+#'   nrow = 5,
+#'   dimnames = list(
+#'     c(1, 2, 3, 4, 5),
+#'     c("alphaj", "bj", "c1", "c2", "c3", "c4")
+#'   )
+#' )
+#' response <- c(4, 3, 2, 1, 0)
+#' catR::eapEst(bank, response, model = "MGRM")
+#' compute_eap_ggrm(bank = bank, x = response)
+compute_eap_ggrm <- function(bank, x, D = 1, priorPar = c(0, 1), lower = -4, upper = 4, nqp = 33) {
+  g <- function(s) {
+    res <- NULL
+    for (i in 1:length(s)) {
+      res[i] <- s[i] * density_function(s[i], priorPar[1], priorPar[2]) * compute_likelihood_ggrm(s[i], bank, x, D = D)
+    }
     return(res)
   }
-  h<-function(s) {
-    res<-NULL
-    for (i in 1:length(s))
-      res[i]<-density_function(s[i],priorPar[1],priorPar[2])*compute_likelihood_ggrm(s[i],bank,x,D=D)
+  h <- function(s) {
+    res <- NULL
+    for (i in 1:length(s)) {
+      res[i] <- density_function(s[i], priorPar[1], priorPar[2]) * compute_likelihood_ggrm(s[i], bank, x, D = D)
+    }
     return(res)
   }
-  X<-seq(from=lower,to=upper,length=nqp)
-  Y1<-g(X)
-  Y2<-h(X)
-  result<-integrate_cat(X,Y1)/integrate_cat(X,Y2)
+  X <- seq(from = lower, to = upper, length = nqp)
+  Y1 <- g(X)
+  Y2 <- h(X)
+  result <- integrate_cat(X, Y1) / integrate_cat(X, Y2)
   return(result)
 }
 ##########################################################################################
@@ -313,32 +345,40 @@ compute_eap_ggrm<-function (bank,x,D=1,priorPar=c(0,1),lower=-4,upper=4,nqp=33) 
 #'       so the curve is minimized at the EAP estimate
 #' @export
 #' @examplesIf requireNamespace("catR", quietly = TRUE)
-#' bank<-matrix(c(1.227,0.845,1.694,1.012,2.103,
-#'                -0.482,0.137,0.715,-0.936,0.298,
-#'                rep(1.812,5),rep(0.603,5),rep(-0.452,5),rep(-1.963,5)),
-#'              nrow=5,
-#'              dimnames=list(c(1,2,3,4,5),
-#'                            c("alphaj","bj","c1","c2","c3","c4")))
-#' response<-c(4,3,2,1,0)
-#' catR::eapSem(0,bank,response,model="MGRM")
-#' compute_eap_se_ggrm(theta=0,bank=bank,x=response)
-compute_eap_se_ggrm<-function(theta,bank,x,D=1,priorPar=c(0,1),lower=-4,upper=4,nqp=33) {
-  g<-function(X) {
-    res<-NULL
-    for (i in 1:length(X))
-      res[i]<-(X[i]-theta)^2*density_function(X[i],priorPar[1],priorPar[2])*compute_likelihood_ggrm(X[i],bank,x,D=D)
+#' bank <- matrix(
+#'   c(
+#'     1.227, 0.845, 1.694, 1.012, 2.103,
+#'     -0.482, 0.137, 0.715, -0.936, 0.298,
+#'     rep(1.812, 5), rep(0.603, 5), rep(-0.452, 5), rep(-1.963, 5)
+#'   ),
+#'   nrow = 5,
+#'   dimnames = list(
+#'     c(1, 2, 3, 4, 5),
+#'     c("alphaj", "bj", "c1", "c2", "c3", "c4")
+#'   )
+#' )
+#' response <- c(4, 3, 2, 1, 0)
+#' catR::eapSem(0, bank, response, model = "MGRM")
+#' compute_eap_se_ggrm(theta = 0, bank = bank, x = response)
+compute_eap_se_ggrm <- function(theta, bank, x, D = 1, priorPar = c(0, 1), lower = -4, upper = 4, nqp = 33) {
+  g <- function(X) {
+    res <- NULL
+    for (i in 1:length(X)) {
+      res[i] <- (X[i] - theta)^2 * density_function(X[i], priorPar[1], priorPar[2]) * compute_likelihood_ggrm(X[i], bank, x, D = D)
+    }
     return(res)
   }
-  h<-function(X) {
-    res<-NULL
-    for (i in 1:length(X))
-      res[i]<-density_function(X[i],priorPar[1],priorPar[2])*compute_likelihood_ggrm(X[i],bank,x,D=D)
+  h <- function(X) {
+    res <- NULL
+    for (i in 1:length(X)) {
+      res[i] <- density_function(X[i], priorPar[1], priorPar[2]) * compute_likelihood_ggrm(X[i], bank, x, D = D)
+    }
     return(res)
   }
-  X<-seq(from=lower,to=upper,length=nqp)
-  Y1<-g(X)
-  Y2<-h(X)
-  result<-sqrt(integrate_cat(X,Y1)/integrate_cat(X,Y2))
+  X <- seq(from = lower, to = upper, length = nqp)
+  Y1 <- g(X)
+  Y2 <- h(X)
+  result <- sqrt(integrate_cat(X, Y1) / integrate_cat(X, Y2))
   return(result)
 }
 ##########################################################################################
@@ -388,4 +428,3 @@ compute_eap_se_ggrm<-function(theta,bank,x,D=1,priorPar=c(0,1),lower=-4,upper=4,
 # catR::eapSem(compute_eap_ggrm(bank,response_4),bank,response_4,model="MGRM")
 # eap_se_ggrm(compute_eap_ggrm(bank,response_5),bank,response_5)
 # catR::eapSem(compute_eap_ggrm(bank,response_5),bank,response_5,model="MGRM")
-
