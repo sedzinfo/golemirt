@@ -5,13 +5,14 @@
 /* the black curves, outlines and reference lines, and the see-through black areas, would vanish
    into the dark background: light instead (plotly writes black as rgb(0, 0, 0), with its opacity apart) */
 html.dark-mode .js-plotly-plot .main-svg path[style*="stroke: rgb(0, 0, 0)"]:not(.hoverlayer *) {
-  stroke: #ddd !important;
+  stroke: var(--sedz-text-dark) !important;
 }
 html.dark-mode .js-plotly-plot .main-svg path[style*="fill: rgb(0, 0, 0)"]:not(.hoverlayer *) {
   fill: #fff !important;
 }
 /* pure blue (the tangent of MLE Rasch, the item vector of the MIRT contour plot, the likelihood of
-   EAP-MAP) is too dark on dark: the lighter blue of Bootstrap's dark links */
+   EAP-MAP) is too dark on dark: a lighter blue, the one Bootstrap uses for blue on dark (the links
+   are yellow in dark mode, see apps.css, but these lines stay blue, as in light mode) */
 html.dark-mode .js-plotly-plot .main-svg path[style*="stroke: rgb(0, 0, 255)"]:not(.hoverlayer *) {
   stroke: #6ea8fe !important;
 }
