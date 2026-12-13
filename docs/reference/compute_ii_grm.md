@@ -59,16 +59,22 @@ d2Ii=sum_k (2\*d2P^2+2\*dP\*d3P)/P-5\*dP^2\*d2P/P^2+2\*dP^4/P^3
 ## Examples
 
 ``` r
-bank<-matrix(c(1.227,0.845,1.694,1.012,2.103,
-               -2.183,-1.542,-1.021,-2.460,-0.812,
-               -0.874,-0.415,-0.231,-1.105,0.094,
-               0.316,0.783,0.652,0.047,0.881,
-               1.592,2.064,1.438,1.271,1.736),
-             nrow=5,
-             dimnames=list(c(1,2,3,4,5),
-                           c("alphaj","betaj1","betaj2","betaj3","betaj4")))
-li_catr<-catR::Ii(th=0,bank,model="GRM")
-li<-compute_ii_grm(theta=0,bank)
+bank <- matrix(
+  c(
+    1.227, 0.845, 1.694, 1.012, 2.103,
+    -2.183, -1.542, -1.021, -2.460, -0.812,
+    -0.874, -0.415, -0.231, -1.105, 0.094,
+    0.316, 0.783, 0.652, 0.047, 0.881,
+    1.592, 2.064, 1.438, 1.271, 1.736
+  ),
+  nrow = 5,
+  dimnames = list(
+    c(1, 2, 3, 4, 5),
+    c("alphaj", "betaj1", "betaj2", "betaj3", "betaj4")
+  )
+)
+li_catr <- catR::Ii(th = 0, bank, model = "GRM")
+li <- compute_ii_grm(theta = 0, bank = bank)
 li_catr
 #> $Ii
 #> [1] 0.4663808 0.2277769 0.8925518 0.3228605 1.3293141
@@ -89,21 +95,21 @@ li
 #> $d2Ii
 #> [1] -0.012150630 -0.009963063 -0.017799980 -0.016281093 -0.150138295
 #> 
-data.frame(catr=li_catr[[1]],li=li[[1]],equal=li_catr[[1]]==li[[1]])
+data.frame(catr = li_catr[[1]], li = li[[1]], equal = li_catr[[1]] == li[[1]])
 #>        catr        li equal
 #> 1 0.4663808 0.4663808  TRUE
 #> 2 0.2277769 0.2277769  TRUE
 #> 3 0.8925518 0.8925518  TRUE
 #> 4 0.3228605 0.3228605  TRUE
 #> 5 1.3293141 1.3293141  TRUE
-data.frame(catr=li_catr[[2]],li=li[[2]],equal=li_catr[[2]]==li[[2]])
+data.frame(catr = li_catr[[2]], li = li[[2]], equal = li_catr[[2]] == li[[2]])
 #>            catr            li equal
 #> 1 -0.0021401801 -0.0021401801  TRUE
 #> 2  0.0019001250  0.0019001250  TRUE
 #> 3 -0.0003551039 -0.0003551039  TRUE
 #> 4 -0.0058203652 -0.0058203652  TRUE
 #> 5  0.0687945104  0.0687945104  TRUE
-data.frame(catr=li_catr[[3]],li=li[[3]],equal=li_catr[[3]]==li[[3]])
+data.frame(catr = li_catr[[3]], li = li[[3]], equal = li_catr[[3]] == li[[3]])
 #>           catr           li equal
 #> 1 -0.012150630 -0.012150630  TRUE
 #> 2 -0.009963063 -0.009963063  TRUE

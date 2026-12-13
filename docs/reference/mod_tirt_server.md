@@ -31,7 +31,7 @@ None. Called for its side effect of registering the module server.
 if (FALSE) { # \dontrun{
 # inside app_server():
 function(input, output, session) {
-  mod_tirt_server("tirt")
+  mod_tirt_server(id = "tirt")
 }
 } # }
 ```

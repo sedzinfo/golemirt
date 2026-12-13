@@ -136,13 +136,13 @@ function \(\Phi\) of the latent trait \(\eta\), in three forms:</p><dl><dt><code
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">eta</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">2</span>, <span class="fl">0</span>, <span class="fl">2</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu">prob_tirt</span><span class="op">(</span><span class="va">eta</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">prob_tirt</span><span class="op">(</span>eta <span class="op">=</span> <span class="va">eta</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.0786496 0.5000000 0.9213504</span>
 <span class="r-in"><span><span class="co"># the pair and intercept forms agree when alpha = -gamma / sqrt(psi_i + psi_k)</span></span></span>
 <span class="r-in"><span><span class="co"># and each beta = lambda / sqrt(psi_i + psi_k)</span></span></span>
-<span class="r-in"><span><span class="fu">prob_tirt_pair</span><span class="op">(</span><span class="va">eta</span>, gamma <span class="op">=</span> <span class="fl">0.5</span>, lambda_i <span class="op">=</span> <span class="fl">1</span>, lambda_k <span class="op">=</span> <span class="fl">0.2</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">prob_tirt_pair</span><span class="op">(</span>eta <span class="op">=</span> <span class="va">eta</span>, gamma <span class="op">=</span> <span class="fl">0.5</span>, lambda_i <span class="op">=</span> <span class="fl">1</span>, lambda_k <span class="op">=</span> <span class="fl">0.2</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.01786442 0.30853754 0.86433394</span>
-<span class="r-in"><span><span class="fu">prob_tirt_intercept</span><span class="op">(</span><span class="va">eta</span>, alpha <span class="op">=</span> <span class="op">-</span><span class="fl">0.5</span>, beta_i <span class="op">=</span> <span class="fl">1</span>, beta_k <span class="op">=</span> <span class="fl">0.2</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">prob_tirt_intercept</span><span class="op">(</span>eta <span class="op">=</span> <span class="va">eta</span>, alpha <span class="op">=</span> <span class="op">-</span><span class="fl">0.5</span>, beta_i <span class="op">=</span> <span class="fl">1</span>, beta_k <span class="op">=</span> <span class="fl">0.2</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.01786442 0.30853754 0.86433394</span>
 </code></pre></div>
     </div>

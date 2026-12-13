@@ -38,9 +38,9 @@ Other CAT session:
 ## Examples
 
 ``` r
-q <- read_questionnaire(example_questionnaires()[3])
-s <- cat_start(q, scales = "Openness")
-s <- cat_answer(s, 5)
+q <- read_questionnaire(file = example_questionnaires()[3])
+s <- cat_start(bank = q, scales = "Openness")
+s <- cat_answer(s = s, answer = 5)
 s$progress
 #>      scale total answered     theta        se      status
 #> 1 Openness    10        1 0.7971051 0.7477359 in progress

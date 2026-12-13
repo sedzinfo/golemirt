@@ -117,7 +117,7 @@ Ayala (2009, Table 4.4).</p></dd>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">estimate</span> <span class="op">&lt;-</span> <span class="fu">eap_map</span><span class="op">(</span><span class="fu"><a href="response_pattern.html">response_pattern</a></span><span class="op">(</span><span class="fl">2</span><span class="op">)</span><span class="op">)</span></span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">estimate</span> <span class="op">&lt;-</span> <span class="fu">eap_map</span><span class="op">(</span>responses <span class="op">=</span> <span class="fu"><a href="response_pattern.html">response_pattern</a></span><span class="op">(</span>score <span class="op">=</span> <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>EAP <span class="op">=</span> <span class="va">estimate</span><span class="op">$</span><span class="va">eap</span>, MAP <span class="op">=</span> <span class="va">estimate</span><span class="op">$</span><span class="va">map</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>        EAP        MAP </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> -0.2271434 -0.4444444 </span>

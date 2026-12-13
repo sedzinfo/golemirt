@@ -18,3 +18,4 @@
 ^data-raw$
 ^CITATION\.cff$
 ^man/figures$
+^TODO\.md$

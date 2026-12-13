@@ -59,14 +59,20 @@ information of every available item has to be computed at theta
 ## Examples
 
 ``` r
-bank<-matrix(c(1.75,1.80,1.85,1.90,1.95,
-              -3,-2,0,2,3,
-               0.1,0.1,0.1,0.1,0.1,
-               0.9,0.9,0.9,0.9,0.9),
-             nrow=5,
-             dimnames=list(c(1,2,3,4,5),
-                           c("a","b","c","d")))
-catR::nextItem(bank,theta=0,criterion="MFI")
+bank <- matrix(
+  c(
+    1.75, 1.80, 1.85, 1.90, 1.95,
+    -3, -2, 0, 2, 3,
+    0.1, 0.1, 0.1, 0.1, 0.1,
+    0.9, 0.9, 0.9, 0.9, 0.9
+  ),
+  nrow = 5,
+  dimnames = list(
+    c(1, 2, 3, 4, 5),
+    c("a", "b", "c", "d")
+  )
+)
+catR::nextItem(bank, theta = 0, criterion = "MFI")
 #> $item
 #> [1] 3
 #> 
@@ -96,7 +102,7 @@ catR::nextItem(bank,theta=0,criterion="MFI")
 #> $cb.prop
 #> [1] NA
 #> 
-compute_next_item_dichotomous(theta=0,bank)
+compute_next_item_dichotomous(theta = 0, bank = bank)
 #> $item
 #> [1] 3
 #> 

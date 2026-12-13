@@ -33,6 +33,6 @@ A numeric vector of weights, one for each value of `x`.
 ## Examples
 
 ``` r
-prior_weights(seq(-4, 4, length.out = 10))
+prior_weights(x = seq(-4, 4, length.out = 10))
 #>  [1] 0.0001189608 0.0028053608 0.0300211618 0.1457874064 0.3212671103 0.3212671103 0.1457874064 0.0300211618 0.0028053608 0.0001189608
 ```

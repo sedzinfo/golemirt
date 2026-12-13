@@ -56,14 +56,20 @@ theta
 ## Examples
 
 ``` r
-bank<-matrix(c(-1.853,-2.214,-0.936,-1.508,-0.412,
-               -0.627,-0.504,-1.215,-0.183,0.338,
-               0.418,0.692,0.284,0.735,1.102,
-               1.636,1.927,1.405,2.118,2.285),
-             nrow=5,
-             dimnames=list(c(1,2,3,4,5),
-                           c("deltaj1","deltaj2","deltaj3","deltaj4")))
-catR::nextItem(bank,model="PCM",theta=0,criterion="MFI") # with catR installed
+bank <- matrix(
+  c(
+    -1.853, -2.214, -0.936, -1.508, -0.412,
+    -0.627, -0.504, -1.215, -0.183, 0.338,
+    0.418, 0.692, 0.284, 0.735, 1.102,
+    1.636, 1.927, 1.405, 2.118, 2.285
+  ),
+  nrow = 5,
+  dimnames = list(
+    c(1, 2, 3, 4, 5),
+    c("deltaj1", "deltaj2", "deltaj3", "deltaj4")
+  )
+)
+catR::nextItem(bank, model = "PCM", theta = 0, criterion = "MFI") # with catR installed
 #> $item
 #> [1] 5
 #> 
@@ -92,7 +98,7 @@ catR::nextItem(bank,model="PCM",theta=0,criterion="MFI") # with catR installed
 #> $cb.prop
 #> [1] NA
 #> 
-compute_next_item_pcm(theta=0,bank)
+compute_next_item_pcm(theta = 0, bank = bank)
 #> $item
 #> [1] 5
 #> 

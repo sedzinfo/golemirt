@@ -51,12 +51,18 @@ in shape so the maximum is a pure nearest neighbor lookup on lambdaj
 ## Examples
 
 ``` r
-bank<-matrix(c(-0.560,-0.230,1.559,0.071,0.129,
-               rep(1.715,5),rep(0.461,5),rep(-1.265,5),rep(-0.687,5)),
-             nrow=5,
-             dimnames=list(c(1,2,3,4,5),
-                           c("lambdaj","delta1","delta2","delta3","delta4")))
-catR::nextItem(bank,model="RSM",theta=0,criterion="MFI") # with catR installed
+bank <- matrix(
+  c(
+    -0.560, -0.230, 1.559, 0.071, 0.129,
+    rep(1.715, 5), rep(0.461, 5), rep(-1.265, 5), rep(-0.687, 5)
+  ),
+  nrow = 5,
+  dimnames = list(
+    c(1, 2, 3, 4, 5),
+    c("lambdaj", "delta1", "delta2", "delta3", "delta4")
+  )
+)
+catR::nextItem(bank, model = "RSM", theta = 0, criterion = "MFI") # with catR installed
 #> $item
 #> [1] 4
 #> 
@@ -85,7 +91,7 @@ catR::nextItem(bank,model="RSM",theta=0,criterion="MFI") # with catR installed
 #> $cb.prop
 #> [1] NA
 #> 
-compute_next_item_rsm(theta=0,bank)
+compute_next_item_rsm(theta = 0, bank = bank)
 #> $item
 #> [1] 4
 #> 

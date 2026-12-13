@@ -53,16 +53,22 @@ this function should return the same result as the catR::eapEst function
 ## Examples
 
 ``` r
-bank<-matrix(c(1.75,1.80,1.85,1.90,1.95,
-              -3,-2,0,2,3,
-               0.1,0.1,0.1,0.1,0.1,
-               0.9,0.9,0.9,0.9,0.9),
-             nrow=5,
-             dimnames=list(c(1,2,3,4,5),
-                           c("a","b","c","d")))
-response<-c(1,0,0,0,0)
-catR::eapEst(bank,response)
+bank <- matrix(
+  c(
+    1.75, 1.80, 1.85, 1.90, 1.95,
+    -3, -2, 0, 2, 3,
+    0.1, 0.1, 0.1, 0.1, 0.1,
+    0.9, 0.9, 0.9, 0.9, 0.9
+  ),
+  nrow = 5,
+  dimnames = list(
+    c(1, 2, 3, 4, 5),
+    c("a", "b", "c", "d")
+  )
+)
+response <- c(1, 0, 0, 0, 0)
+catR::eapEst(bank, response)
 #> [1] -0.8954934
-compute_eap_dichotomous(bank,response)
+compute_eap_dichotomous(bank = bank, x = response)
 #> [1] -0.8954934
 ```

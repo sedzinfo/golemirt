@@ -24,6 +24,6 @@ A `tagList` of Shiny UI elements.
 
 ``` r
 if (FALSE) { # \dontrun{
-shiny::fluidPage(mod_gpcm_ui("gpcm"))
+shiny::fluidPage(mod_gpcm_ui(id = "gpcm"))
 } # }
 ```

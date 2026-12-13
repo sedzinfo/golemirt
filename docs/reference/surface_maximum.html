@@ -69,8 +69,11 @@ default those that <code><a href="loglik_surface.html">loglik_surface()</a></cod
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">theta</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq</a></span><span class="op">(</span><span class="op">-</span><span class="fl">3</span>, <span class="fl">3</span>, length.out <span class="op">=</span> <span class="fl">50</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">surface</span> <span class="op">&lt;-</span> <span class="fu"><a href="loglik_surface.html">loglik_surface</a></span><span class="op">(</span><span class="fu"><a href="simulate_responses.html">simulate_responses</a></span><span class="op">(</span><span class="va">theta</span>, a <span class="op">=</span> <span class="fl">1</span>, b <span class="op">=</span> <span class="op">-</span><span class="fl">0.5</span><span class="op">)</span>, <span class="va">theta</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu">surface_maximum</span><span class="op">(</span><span class="va">surface</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">surface</span> <span class="op">&lt;-</span> <span class="fu"><a href="loglik_surface.html">loglik_surface</a></span><span class="op">(</span></span></span>
+<span class="r-in"><span>  responses <span class="op">=</span> <span class="fu"><a href="simulate_responses.html">simulate_responses</a></span><span class="op">(</span>theta <span class="op">=</span> <span class="va">theta</span>, a <span class="op">=</span> <span class="fl">1</span>, b <span class="op">=</span> <span class="op">-</span><span class="fl">0.5</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>  theta <span class="op">=</span> <span class="va">theta</span></span></span>
+<span class="r-in"><span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">surface_maximum</span><span class="op">(</span>loglik <span class="op">=</span> <span class="va">surface</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $a</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 1.2</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>

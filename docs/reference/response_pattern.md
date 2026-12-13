@@ -27,6 +27,6 @@ A numeric vector of `n` ones and zeros.
 ## Examples
 
 ``` r
-response_pattern(2)
+response_pattern(score = 2)
 #> [1] 1 1 0 0 0
 ```

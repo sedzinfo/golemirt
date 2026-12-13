@@ -58,16 +58,22 @@ this function should return the same result as the catR::eapSem function
 ## Examples
 
 ``` r
-bank<-matrix(c(1.75,1.80,1.85,1.90,1.95,
-              -3,-2,0,2,3,
-               0.1,0.1,0.1,0.1,0.1,
-               0.9,0.9,0.9,0.9,0.9),
-             nrow=5,
-             dimnames=list(c(1,2,3,4,5),
-                           c("a","b","c","d")))
-response<-c(0,0,0,0,0)
-catR::eapSem(0,bank,response)
+bank <- matrix(
+  c(
+    1.75, 1.80, 1.85, 1.90, 1.95,
+    -3, -2, 0, 2, 3,
+    0.1, 0.1, 0.1, 0.1, 0.1,
+    0.9, 0.9, 0.9, 0.9, 0.9
+  ),
+  nrow = 5,
+  dimnames = list(
+    c(1, 2, 3, 4, 5),
+    c("a", "b", "c", "d")
+  )
+)
+response <- c(0, 0, 0, 0, 0)
+catR::eapSem(0, bank, response)
 #> [1] 1.673209
-compute_eap_se_dichotomous(theta=0,bank=bank,x=response)
+compute_eap_se_dichotomous(theta = 0, bank = bank, x = response)
 #> [1] 1.673209
 ```

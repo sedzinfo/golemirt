@@ -28,7 +28,7 @@ None. Called for its side effect of registering the module server.
 if (FALSE) { # \dontrun{
 # inside app_server():
 function(input, output, session) {
-  mod_mle_2pl_server("mle_2pl")
+  mod_mle_2pl_server(id = "mle_2pl")
 }
 } # }
 ```

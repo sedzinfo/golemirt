@@ -60,10 +60,10 @@ Other CAT session:
 ## Examples
 
 ``` r
-q <- read_questionnaire(example_questionnaires()[3]) # IPIP-50, graded response model
-s <- cat_start(q, scales = "Extraversion", se_threshold = 0.45)
-while (s$stage == "testing") s <- cat_answer(s, 4) # always "Moderately accurate"
-cat_results(s)
+q <- read_questionnaire(file = example_questionnaires()[3]) # IPIP-50, graded response model
+s <- cat_start(bank = q, scales = "Extraversion", se_threshold = 0.45)
+while (s$stage == "testing") s <- cat_answer(s = s, answer = 4) # always "Moderately accurate"
+cat_results(s = s)
 #>          scale     theta        se percentile answered total    status
 #> 1 Extraversion 0.4534394 0.4414101   67.48838        2    10 completed
 s$log

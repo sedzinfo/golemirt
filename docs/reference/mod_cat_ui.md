@@ -29,6 +29,6 @@ A `bslib` sidebar layout.
 
 ``` r
 if (FALSE) { # \dontrun{
-shiny::fluidPage(mod_cat_ui("cat"))
+shiny::fluidPage(mod_cat_ui(id = "cat"))
 } # }
 ```

@@ -30,6 +30,6 @@ None. Called for its side effect of registering the module server.
 ``` r
 if (FALSE) { # \dontrun{
 # inside app_server():
-mod_cat_server("cat")
+mod_cat_server(id = "cat")
 } # }
 ```

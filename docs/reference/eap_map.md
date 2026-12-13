@@ -66,7 +66,7 @@ Theory*. New York: Guilford Press.
 ## Examples
 
 ``` r
-estimate <- eap_map(response_pattern(2))
+estimate <- eap_map(responses = response_pattern(score = 2))
 c(EAP = estimate$eap, MAP = estimate$map)
 #>        EAP        MAP 
 #> -0.2271434 -0.4444444 

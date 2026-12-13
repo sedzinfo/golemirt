@@ -26,6 +26,6 @@ A `tagList` of Shiny UI elements.
 
 ``` r
 if (FALSE) { # \dontrun{
-shiny::fluidPage(mod_eap_map_ui("eap_map"))
+shiny::fluidPage(mod_eap_map_ui(id = "eap_map"))
 } # }
 ```

@@ -26,6 +26,6 @@ A `tagList` of Shiny UI elements.
 
 ``` r
 if (FALSE) { # \dontrun{
-shiny::fluidPage(mod_tirt_ui("tirt"))
+shiny::fluidPage(mod_tirt_ui(id = "tirt"))
 } # }
 ```

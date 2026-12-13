@@ -65,15 +65,21 @@ so the curve is minimized at the EAP estimate
 ## Examples
 
 ``` r
-bank<-matrix(c(1.227,0.845,1.694,1.012,2.103,
-               -0.482,0.137,0.715,-0.936,0.298,
-               rep(1.812,5),rep(0.603,5),rep(-0.452,5),rep(-1.963,5)),
-             nrow=5,
-             dimnames=list(c(1,2,3,4,5),
-                           c("alphaj","bj","c1","c2","c3","c4")))
-response<-c(4,3,2,1,0)
-catR::eapSem(0,bank,response,model="MGRM")
+bank <- matrix(
+  c(
+    1.227, 0.845, 1.694, 1.012, 2.103,
+    -0.482, 0.137, 0.715, -0.936, 0.298,
+    rep(1.812, 5), rep(0.603, 5), rep(-0.452, 5), rep(-1.963, 5)
+  ),
+  nrow = 5,
+  dimnames = list(
+    c(1, 2, 3, 4, 5),
+    c("alphaj", "bj", "c1", "c2", "c3", "c4")
+  )
+)
+response <- c(4, 3, 2, 1, 0)
+catR::eapSem(0, bank, response, model = "MGRM")
 #> [1] 0.6378481
-compute_eap_se_ggrm(theta=0,bank=bank,x=response)
+compute_eap_se_ggrm(theta = 0, bank = bank, x = response)
 #> [1] 0.6378481
 ```

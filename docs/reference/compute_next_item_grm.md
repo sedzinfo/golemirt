@@ -62,15 +62,21 @@ is why randomesque matters more here than under the rating scale model
 ## Examples
 
 ``` r
-bank<-matrix(c(1.227,0.845,1.694,1.012,2.103,
-               -2.183,-1.542,-1.021,-2.460,-0.812,
-               -0.874,-0.415,-0.231,-1.105,0.094,
-               0.316,0.783,0.652,0.047,0.881,
-               1.592,2.064,1.438,1.271,1.736),
-             nrow=5,
-             dimnames=list(c(1,2,3,4,5),
-                           c("alphaj","betaj1","betaj2","betaj3","betaj4")))
-catR::nextItem(bank,model="GRM",theta=0,criterion="MFI") # with catR installed
+bank <- matrix(
+  c(
+    1.227, 0.845, 1.694, 1.012, 2.103,
+    -2.183, -1.542, -1.021, -2.460, -0.812,
+    -0.874, -0.415, -0.231, -1.105, 0.094,
+    0.316, 0.783, 0.652, 0.047, 0.881,
+    1.592, 2.064, 1.438, 1.271, 1.736
+  ),
+  nrow = 5,
+  dimnames = list(
+    c(1, 2, 3, 4, 5),
+    c("alphaj", "betaj1", "betaj2", "betaj3", "betaj4")
+  )
+)
+catR::nextItem(bank, model = "GRM", theta = 0, criterion = "MFI") # with catR installed
 #> $item
 #> [1] 5
 #> 
@@ -99,7 +105,7 @@ catR::nextItem(bank,model="GRM",theta=0,criterion="MFI") # with catR installed
 #> $cb.prop
 #> [1] NA
 #> 
-compute_next_item_grm(theta=0,bank)
+compute_next_item_grm(theta = 0, bank = bank)
 #> $item
 #> [1] 5
 #> 

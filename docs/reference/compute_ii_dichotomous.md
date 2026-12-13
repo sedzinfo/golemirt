@@ -55,30 +55,36 @@ with respect to theta
 ## Examples
 
 ``` r
-bank<-matrix(c(1.75,1.80,1.85,1.90,1.95,
-              -3,-2,0,2,3,
-               0.1,0.1,0.1,0.1,0.1,
-               0.9,0.9,0.9,0.9,0.9),
-             nrow=5,
-             dimnames=list(c(1,2,3,4,5),
-                           c("a","b","c","d")))
-li_catr<-catR::Ii(th=0,bank)
-li<-compute_ii_dichotomous(theta=0,bank)
-data.frame(catr=li_catr[[1]],li=li[[1]],equal=li_catr[[1]]==li[[1]])
+bank <- matrix(
+  c(
+    1.75, 1.80, 1.85, 1.90, 1.95,
+    -3, -2, 0, 2, 3,
+    0.1, 0.1, 0.1, 0.1, 0.1,
+    0.9, 0.9, 0.9, 0.9, 0.9
+  ),
+  nrow = 5,
+  dimnames = list(
+    c(1, 2, 3, 4, 5),
+    c("a", "b", "c", "d")
+  )
+)
+li_catr <- catR::Ii(th = 0, bank)
+li <- compute_ii_dichotomous(theta = 0, bank = bank)
+data.frame(catr = li_catr[[1]], li = li[[1]], equal = li_catr[[1]] == li[[1]])
 #>           catr           li equal
 #> 1 0.0005663452 0.0005663452  TRUE
 #> 2 0.0130419693 0.0130419693  TRUE
 #> 3 0.5476000000 0.5476000000  TRUE
 #> 4 0.0102057931 0.0102057931  TRUE
 #> 5 0.0002172758 0.0002172758  TRUE
-data.frame(catr=li_catr[[2]],li=li[[2]],equal=li_catr[[2]]==li[[2]])
+data.frame(catr = li_catr[[2]], li = li[[2]], equal = li_catr[[2]] == li[[2]])
 #>            catr            li equal
 #> 1 -0.0019265867 -0.0019265867  TRUE
 #> 2 -0.0409977656 -0.0409977656  TRUE
 #> 3  0.0000000000  0.0000000000  TRUE
 #> 4  0.0346355167  0.0346355167  TRUE
 #> 5  0.0008341025  0.0008341025  TRUE
-data.frame(catr=li_catr[[3]],li=li[[3]],equal=li_catr[[3]]==li[[3]])
+data.frame(catr = li_catr[[3]], li = li[[3]], equal = li_catr[[3]] == li[[3]])
 #>           catr           li equal
 #> 1  0.006460126  0.006460126  TRUE
 #> 2  0.119867898  0.119867898  TRUE

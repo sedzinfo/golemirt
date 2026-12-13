@@ -69,12 +69,12 @@ A numeric vector of probabilities, one for each value of `eta`.
 
 ``` r
 eta <- c(-2, 0, 2)
-prob_tirt(eta)
+prob_tirt(eta = eta)
 #> [1] 0.0786496 0.5000000 0.9213504
 # the pair and intercept forms agree when alpha = -gamma / sqrt(psi_i + psi_k)
 # and each beta = lambda / sqrt(psi_i + psi_k)
-prob_tirt_pair(eta, gamma = 0.5, lambda_i = 1, lambda_k = 0.2)
+prob_tirt_pair(eta = eta, gamma = 0.5, lambda_i = 1, lambda_k = 0.2)
 #> [1] 0.01786442 0.30853754 0.86433394
-prob_tirt_intercept(eta, alpha = -0.5, beta_i = 1, beta_k = 0.2)
+prob_tirt_intercept(eta = eta, alpha = -0.5, beta_i = 1, beta_k = 0.2)
 #> [1] 0.01786442 0.30853754 0.86433394
 ```

@@ -73,7 +73,7 @@ four-parameter logistic model. *Applied Psychological Measurement*,
 
 ``` r
 theta <- seq(-4, 4, length.out = 5)
-info_mirt(theta, theta)
+info_mirt(theta1 = theta, theta2 = theta)
 #>              [,1]         [,2]        [,3]         [,4]         [,5]
 #> [1,] 7.072849e-06 0.0002127659 0.006387238 0.1803882447 1.448402e+00
 #> [2,] 2.127659e-04 0.0063872380 0.180388245 1.4484020000 1.803882e-01

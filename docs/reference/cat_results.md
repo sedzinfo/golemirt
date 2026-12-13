@@ -34,10 +34,10 @@ Other CAT session:
 ## Examples
 
 ``` r
-q <- read_questionnaire(example_questionnaires()[3])
-s <- cat_start(q, scales = c("Openness", "Neuroticism"))
-while (s$stage == "testing") s <- cat_answer(s, 2)
-cat_results(s)
+q <- read_questionnaire(file = example_questionnaires()[3])
+s <- cat_start(bank = q, scales = c("Openness", "Neuroticism"))
+while (s$stage == "testing") s <- cat_answer(s = s, answer = 2)
+cat_results(s = s)
 #>         scale      theta        se percentile answered total    status
 #> 1    Openness -1.5433321 0.4477210   6.137511        5    10 completed
 #> 2 Neuroticism -0.5165523 0.4436883  30.273438        2    10 completed

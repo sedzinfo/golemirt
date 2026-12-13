@@ -57,7 +57,7 @@ Other questionnaire:
 ## Examples
 
 ``` r
-q <- read_questionnaire(example_questionnaires()[5]) # SAT12, 3PL
+q <- read_questionnaire(file = example_questionnaires()[5]) # SAT12, 3PL
 table(q$scale, q$model)
 #>                  
 #>                   dichotomous

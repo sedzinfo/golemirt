@@ -33,10 +33,10 @@ EAP estimate in the 7th decimal so exp(1) is used instead
 ## Examples
 
 ``` r
-v<-seq(-3,3,by=.001)
-plot(y=density_function(x=v),x=v)
+v <- seq(-3, 3, by = .001)
+plot(y = density_function(x = v), x = v)
 
-data.frame(x1=dnorm(v),x2=density_function(v))
+data.frame(x1 = dnorm(v), x2 = density_function(x = v))
 #>               x1          x2
 #> 1    0.004431848 0.004431848
 #> 2    0.004445162 0.004445162
@@ -6039,8 +6039,8 @@ data.frame(x1=dnorm(v),x2=density_function(v))
 #> 5999 0.004458511 0.004458511
 #> 6000 0.004445162 0.004445162
 #> 6001 0.004431848 0.004431848
-density_function(x=0)
+density_function(x = 0)
 #> [1] 0.3989423
-dnorm(x=0)
+dnorm(x = 0)
 #> [1] 0.3989423
 ```

@@ -38,6 +38,6 @@ value of `theta`.
 
 ``` r
 set.seed(1)
-simulate_responses(seq(-3, 3, length.out = 10), a = 1, b = -0.5)
+simulate_responses(theta = seq(-3, 3, length.out = 10), a = 1, b = -0.5)
 #>  [1] 0 0 0 1 1 0 0 1 1 1
 ```

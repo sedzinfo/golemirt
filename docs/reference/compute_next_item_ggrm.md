@@ -60,13 +60,19 @@ of every available item has to be computed at theta
 ## Examples
 
 ``` r
-bank<-matrix(c(1.227,0.845,1.694,1.012,2.103,
-               -0.482,0.137,0.715,-0.936,0.298,
-               rep(1.812,5),rep(0.603,5),rep(-0.452,5),rep(-1.963,5)),
-             nrow=5,
-             dimnames=list(c(1,2,3,4,5),
-                           c("alphaj","bj","c1","c2","c3","c4")))
-catR::nextItem(bank,model="MGRM",theta=0,criterion="MFI") # with catR installed
+bank <- matrix(
+  c(
+    1.227, 0.845, 1.694, 1.012, 2.103,
+    -0.482, 0.137, 0.715, -0.936, 0.298,
+    rep(1.812, 5), rep(0.603, 5), rep(-0.452, 5), rep(-1.963, 5)
+  ),
+  nrow = 5,
+  dimnames = list(
+    c(1, 2, 3, 4, 5),
+    c("alphaj", "bj", "c1", "c2", "c3", "c4")
+  )
+)
+catR::nextItem(bank, model = "MGRM", theta = 0, criterion = "MFI") # with catR installed
 #> $item
 #> [1] 5
 #> 
@@ -95,7 +101,7 @@ catR::nextItem(bank,model="MGRM",theta=0,criterion="MFI") # with catR installed
 #> $cb.prop
 #> [1] NA
 #> 
-compute_next_item_ggrm(theta=0,bank)
+compute_next_item_ggrm(theta = 0, bank = bank)
 #> $item
 #> [1] 5
 #> 

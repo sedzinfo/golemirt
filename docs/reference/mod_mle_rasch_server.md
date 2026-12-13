@@ -27,7 +27,7 @@ None. Called for its side effect of registering the module server.
 if (FALSE) { # \dontrun{
 # inside app_server():
 function(input, output, session) {
-  mod_mle_rasch_server("mle_rasch")
+  mod_mle_rasch_server(id = "mle_rasch")
 }
 } # }
 ```
