@@ -72,6 +72,18 @@ cat_start <- function(bank, scales = unique(bank$scale), se_threshold = 0.45) {
 #'
 #' @return The session, with the first item of the scale selected.
 #' @noRd
+#'
+#' @examples
+#' \dontrun{
+#' bank <- read_questionnaire(file = example_questionnaires()[3])
+#' s <- list(
+#'   bank = bank, scales = "Extraversion",
+#'   progress = data.frame(scale = "Extraversion", status = "pending", stringsAsFactors = FALSE)
+#' )
+#' s <- cat_start_scale(s = s, idx = 1L)
+#' s$current_item # the first item to ask
+#' s$progress$status
+#' }
 cat_start_scale <- function(s, idx) {
   d <- s$bank[s$bank$scale == s$scales[idx], ]
   s$idx <- idx

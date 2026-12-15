@@ -63,6 +63,13 @@ irt_models <- function() {
 #' @return A list of functions: \code{pi} (category probabilities), \code{next_item},
 #'   \code{eap} and \code{se}.
 #' @noRd
+#'
+#' @examples
+#' \dontrun{
+#' engine <- engine_of(model = "grm")
+#' names(engine)
+#' engine$pi(theta = 0, bank = matrix(c(1.2, -1, 0, 1), nrow = 1))
+#' }
 engine_of <- function(model) {
   switch(model,
     rsm = list(pi = compute_pi_rsm, next_item = compute_next_item_rsm, eap = compute_eap_rsm, se = compute_eap_se_rsm),
@@ -86,12 +93,25 @@ engine_of <- function(model) {
 ##########################################################################################
 #' Columns of a family, in numeric order (b1, b2, ..., b10)
 #' @noRd
+#'
+#' @examples
+#' \dontrun{
+#' d <- data.frame(b10 = 1, b2 = 2, b1 = 3, other = 4)
+#' numbered_cols(d = d, prefix = "b") # "b1" "b2" "b10", not "b1" "b10" "b2"
+#' }
 numbered_cols <- function(d, prefix) {
   cols <- grep(paste0("^", prefix, "[0-9]+$"), names(d), value = TRUE)
   cols[order(as.integer(sub(prefix, "", cols, fixed = TRUE)))]
 }
 #' One row's values of some columns, without the missing ones
 #' @noRd
+#'
+#' @examples
+#' \dontrun{
+#' d <- data.frame(b1 = c(-1, 0.5), b2 = c(NA, 1.5))
+#' row_values(d = d, i = 1, cols = c("b1", "b2")) # the missing b2 is dropped
+#' row_values(d = d, i = 2, cols = character(0))
+#' }
 row_values <- function(d, i, cols) {
   if (!length(cols)) {
     return(numeric(0))
@@ -101,6 +121,14 @@ row_values <- function(d, i, cols) {
 }
 #' One numeric value of a row, or a default when the column is missing or empty
 #' @noRd
+#'
+#' @examples
+#' \dontrun{
+#' d <- data.frame(a1 = c(1.2, NA))
+#' row_value(d = d, i = 1, col = "a1")
+#' row_value(d = d, i = 2, col = "a1", default = 1)
+#' row_value(d = d, i = 1, col = "g", default = 0) # no such column
+#' }
 row_value <- function(d, i, col, default = NA_real_) {
   if (is.null(d[[col]])) {
     return(default)
@@ -118,6 +146,12 @@ row_value <- function(d, i, col, default = NA_real_) {
 #'
 #' @return A list: \code{model}, \code{par} (the engine parameters) and \code{n_cat}.
 #' @noRd
+#'
+#' @examples
+#' \dontrun{
+#' d <- data.frame(itemtype = "graded", a1 = 1.5, d1 = 1, d2 = -1)
+#' item_to_engine(d = d, i = 1)
+#' }
 item_to_engine <- function(d, i) {
   # mirt calls grsm items after the first one "grsmIRT"
   type <- sub("irt$", "", tolower(trimws(d$itemtype[i])))
@@ -467,6 +501,12 @@ example_questionnaires <- function() {
 #'
 #' @return A numeric matrix, without the columns that are empty in every row.
 #' @noRd
+#'
+#' @examples
+#' \dontrun{
+#' bank <- read_questionnaire(file = example_questionnaires()[3])
+#' bank_matrix(d = bank[bank$scale == "Extraversion", ])
+#' }
 bank_matrix <- function(d) {
   m <- as.matrix(d[, numbered_cols(d, "par"), drop = FALSE])
   m[, colSums(!is.na(m)) > 0, drop = FALSE]
@@ -482,6 +522,14 @@ bank_matrix <- function(d) {
 #' @return The category of the model: 0 or 1 for a keyed dichotomous item, otherwise
 #'   \code{answer - 1}, reversed on a reversed item.
 #' @noRd
+#'
+#' @examples
+#' \dontrun{
+#' row <- list(model = "grm", key = NA, reverse = TRUE, n_cat = 5L)
+#' score_answer(row = row, answer = 5) # reversed: 0
+#' row <- list(model = "dichotomous", key = 3, reverse = FALSE, n_cat = 2L)
+#' score_answer(row = row, answer = 3) # the keyed option: 1
+#' }
 score_answer <- function(row, answer) {
   if (row$model == "dichotomous" && !is.na(row$key)) {
     return(as.integer(answer == row$key))

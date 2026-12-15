@@ -99,6 +99,11 @@ vline_shape <- function(x, color, dash = "solid") {
 #' when a plot has fewer than three categories.
 #'
 #' @noRd
+#'
+#' @examples
+#' \dontrun{
+#' category_colours
+#' }
 category_colours <- c("#66C2A5", "#FC8D62", "#8DA0CB", "#E78AC3", "#A6D854")
 ##########################################################################################
 #
@@ -112,6 +117,11 @@ category_colours <- c("#66C2A5", "#FC8D62", "#8DA0CB", "#E78AC3", "#A6D854")
 #'
 #' @return \code{x} with \code{&}, \code{<}, \code{>} and \code{"} as entities.
 #' @noRd
+#'
+#' @examples
+#' \dontrun{
+#' escape_html(x = c("a < b & c", "say \"hi\""))
+#' }
 escape_html <- function(x) {
   x <- gsub("&", "&amp;", x, fixed = TRUE)
   x <- gsub("<", "&lt;", x, fixed = TRUE)
@@ -133,6 +143,15 @@ escape_html <- function(x) {
 #'
 #' @return \code{layout} with the class \code{plot-first}.
 #' @noRd
+#'
+#' @examples
+#' \dontrun{
+#' layout <- shiny::sidebarLayout(
+#'   sidebarPanel = shiny::sidebarPanel("sliders"),
+#'   mainPanel = shiny::mainPanel("chart")
+#' )
+#' plot_first_on_phones(layout = layout)
+#' }
 plot_first_on_phones <- function(layout) {
   htmltools::tagAppendAttributes(layout, class = "plot-first")
 }

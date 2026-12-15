@@ -79,6 +79,12 @@ app_ui <- function(request, analytics = FALSE, keep_alive = TRUE) {
 #' README.
 #'
 #' @noRd
+#'
+#' @examples
+#' \dontrun{
+#' app_meta$url
+#' app_meta$title
+#' }
 app_meta <- list(
   url = "https://sedzinfo-golemirt.share.connect.posit.cloud/",
   title = "IRT Explorer",
