@@ -4036,7 +4036,7 @@
       "checksum": "8203ff87d12b3ea168e59a77734057cd"
     },
     "DESCRIPTION": {
-      "checksum": "31f602fdf4d3120b113d54f5f08b9208"
+      "checksum": "d347cf3edc08ee5561e815517f733b43"
     },
     "inst/app/www/dark_mode.css": {
       "checksum": "012ee427175e722a0cf4afa9b3cd6f88"
@@ -4084,7 +4084,7 @@
       "checksum": "8dc575fc0c983a44b4ab0f611a12b88f"
     },
     "R/app_ui.R": {
-      "checksum": "d000188052771cc9be06f4a44f112ec9"
+      "checksum": "b17d4e35a55d1b4a6fcbc71ff75eba09"
     },
     "R/fct_cat_engine_common.R": {
       "checksum": "46142781d0c46d1e62a09c3b3c6f9d9b"
@@ -4108,7 +4108,7 @@
       "checksum": "c2a9f57e226c240e499c100932d3a7a3"
     },
     "R/fct_cat.R": {
-      "checksum": "73a431a79f2b8ca440da954a851e9115"
+      "checksum": "f23c01dc3b65208df43ff87c20a0d587"
     },
     "R/fct_estimation.R": {
       "checksum": "215fc4a500e94dc3a7737f9f5e402884"
@@ -4120,7 +4120,7 @@
       "checksum": "4bae4d38ad9574bd06684ed6044549a6"
     },
     "R/fct_questionnaire.R": {
-      "checksum": "9920275d28e6df4e65d3d3a55fe76f84"
+      "checksum": "57406a10855fe9aeb48d432275f5f11e"
     },
     "R/mod_about.R": {
       "checksum": "3fe8fcb4976fbabe75c1e541a7c41cfb"
@@ -4165,10 +4165,10 @@
       "checksum": "0e15d67337e2a605c2a6b29f463aebd0"
     },
     "R/utils_analytics.R": {
-      "checksum": "95fec23c4cd85006bf41cb245427b8c1"
+      "checksum": "6172ee65f600bad64b65a766875bec81"
     },
     "R/utils_helpers.R": {
-      "checksum": "a1adfe66526a66057e99b35f222698ab"
+      "checksum": "0e653b834aa33a546ca6fe62387c3c54"
     },
     "TODO.md": {
       "checksum": "f9300f1ec097af258d461876d5587c0e"
