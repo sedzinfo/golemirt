@@ -1,7 +1,7 @@
 # EAP-MAP Rasch module - server
 
 Estimates the ability of the chosen raw score with
-[`eap_map()`](https://sedzinfo.github.io/golemirt/reference/eap_map.md)
+[`compute_eap_map()`](https://sedzinfo.github.io/golemirt/reference/compute_eap_map.md)
 and draws the five plots of
 [`plot_prior()`](https://sedzinfo.github.io/golemirt/reference/plot_prior.md)
 and its siblings.

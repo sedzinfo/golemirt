@@ -1,7 +1,7 @@
 # RSM-GRSM module - server
 
 Plots the category response curves of
-[`prob_grsm()`](https://sedzinfo.github.io/golemirt/reference/prob_grsm.md),
+[`compute_prob_grsm()`](https://sedzinfo.github.io/golemirt/reference/compute_prob_grsm.md),
 titled Rating Scale Model when the discrimination is 1 and Generalized
 Rating Scale Model otherwise. A discrimination of 0 is rejected with a
 message in place of the plot.

@@ -134,9 +134,9 @@ PCM-GPCM, GRM, RSM-GRSM, NRM, TIRT and MIRT Dichotomous in the Models
 menu, MLE Rasch, MLE 2PL, MLE 3PL and EAP-MAP Rasch in the Estimation
 menu, and CAT. The models and estimation methods are also available as
 functions, such as
-[`prob_gpcm()`](https://sedzinfo.github.io/golemirt/reference/prob_gpcm.md)
+[`compute_prob_gpcm()`](https://sedzinfo.github.io/golemirt/reference/compute_prob_gpcm.md)
 and
-[`eap_map()`](https://sedzinfo.github.io/golemirt/reference/eap_map.md),
+[`compute_eap_map()`](https://sedzinfo.github.io/golemirt/reference/compute_eap_map.md),
 and each plot of the app as a `plot_*()` function, such as
 [`plot_category_curves()`](https://sedzinfo.github.io/golemirt/reference/plot_category_curves.md).
 

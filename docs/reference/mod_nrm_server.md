@@ -1,7 +1,7 @@
 # NRM module - server
 
 Plots the category response curves of
-[`prob_nrm()`](https://sedzinfo.github.io/golemirt/reference/prob_nrm.md),
+[`compute_prob_nrm()`](https://sedzinfo.github.io/golemirt/reference/compute_prob_nrm.md),
 labeled a to e, with a note on Baker's (1992) reparameterization under
 the title.
 

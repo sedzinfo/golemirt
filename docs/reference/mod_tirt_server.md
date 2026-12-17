@@ -1,10 +1,10 @@
 # TIRT module - server
 
 Plots
-[`prob_tirt()`](https://sedzinfo.github.io/golemirt/reference/prob_tirt.md),
-[`prob_tirt_pair()`](https://sedzinfo.github.io/golemirt/reference/prob_tirt.md)
+[`compute_prob_tirt()`](https://sedzinfo.github.io/golemirt/reference/compute_prob_tirt.md),
+[`compute_prob_tirt_pair()`](https://sedzinfo.github.io/golemirt/reference/compute_prob_tirt.md)
 and
-[`prob_tirt_intercept()`](https://sedzinfo.github.io/golemirt/reference/prob_tirt.md)
+[`compute_prob_tirt_intercept()`](https://sedzinfo.github.io/golemirt/reference/compute_prob_tirt.md)
 on the three sub-tabs, each from \\-\eta\\ to \\\eta\\ in steps of 0.1,
 where \\\eta\\ is the range set on the sub-tab.
 

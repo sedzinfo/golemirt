@@ -2,10 +2,10 @@
 
 Reads a questionnaire from a csv file, one row per item, for any of the
 six IRT models of
-[`irt_models`](https://sedzinfo.github.io/golemirt/reference/irt_models.md):
+[`generate_irt_models`](https://sedzinfo.github.io/golemirt/reference/generate_irt_models.md):
 the items, their answer options and the coefficients of the item
 response model fitted with `mirt`, in `mirt`'s own column names (see
-[`questionnaire_from_mirt`](https://sedzinfo.github.io/golemirt/reference/questionnaire_from_mirt.md),
+[`generate_questionnaire_from_mirt`](https://sedzinfo.github.io/golemirt/reference/generate_questionnaire_from_mirt.md),
 which writes such a table from a fitted model). The coefficients are
 converted to the parameters of the engine of the model. It stops with a
 message naming the row and the problem, so that a test does not start on
@@ -48,16 +48,16 @@ latent trait of each scale (0 and 1 when absent).
 ## See also
 
 Other questionnaire:
-[`example_questionnaires()`](https://sedzinfo.github.io/golemirt/reference/example_questionnaires.md),
-[`irt_models()`](https://sedzinfo.github.io/golemirt/reference/irt_models.md),
-[`questionnaire_from_mirt()`](https://sedzinfo.github.io/golemirt/reference/questionnaire_from_mirt.md),
+[`generate_irt_models()`](https://sedzinfo.github.io/golemirt/reference/generate_irt_models.md),
+[`generate_questionnaire_from_mirt()`](https://sedzinfo.github.io/golemirt/reference/generate_questionnaire_from_mirt.md),
+[`get_example_questionnaires()`](https://sedzinfo.github.io/golemirt/reference/get_example_questionnaires.md),
 [`validate_questionnaire_against_mirt()`](https://sedzinfo.github.io/golemirt/reference/validate_questionnaire_against_mirt.md),
 [`write_questionnaire()`](https://sedzinfo.github.io/golemirt/reference/write_questionnaire.md)
 
 ## Examples
 
 ``` r
-q <- read_questionnaire(file = example_questionnaires()[5]) # SAT12, 3PL
+q <- read_questionnaire(file = get_example_questionnaires()[5]) # SAT12, 3PL
 table(q$scale, q$model)
 #>                  
 #>                   dichotomous

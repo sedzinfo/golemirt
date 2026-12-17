@@ -99,7 +99,13 @@ installs the packages golemirt needs.
 
 #### From R-universe (recommended)
 
-[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(`` `` ``"golemirt"``,`` `` repos ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"https://sedzinfo.r-universe.dev"``, ``"https://cloud.r-project.org"``)`` ``)`
+``` r
+
+install.packages(
+  "golemirt",
+  repos = c("https://sedzinfo.r-universe.dev", "https://cloud.r-project.org")
+)
+```
 
 [R-universe](https://sedzinfo.r-universe.dev/golemirt) builds golemirt
 from this repository after every change, ready to install on Windows,
@@ -107,7 +113,11 @@ macOS and Linux, and CRAN provides the packages it needs.
 
 #### From GitHub
 
-[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(``"pak"``)`` ``# once`` ``pak``::`[`pak`](https://pak.r-lib.org/reference/pak.html)`(``"sedzinfo/golemirt"``)`
+``` r
+
+install.packages("pak")   # once
+pak::pak("sedzinfo/golemirt")
+```
 
 #### From the release tarball
 
@@ -116,7 +126,11 @@ release](https://github.com/sedzinfo/golemirt/releases/tag/latest) has
 the source tarball and the PDF manual, rebuilt from `main` on every
 change:
 
-[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(``"pak"``)`` ``# once`` ``pak``::`[`pak`](https://pak.r-lib.org/reference/pak.html)`(``"url::https://github.com/sedzinfo/golemirt/releases/download/latest/golemirt_0.0.0.9000.tar.gz"``)`
+``` r
+
+install.packages("pak")   # once
+pak::pak("url::https://github.com/sedzinfo/golemirt/releases/download/latest/golemirt_0.0.0.9000.tar.gz")
+```
 
 #### From a clone of the repository
 
@@ -127,13 +141,21 @@ plain clone with [Git](https://git-scm.com/downloads) has everything:
 git clone https://github.com/sedzinfo/golemirt.git
 ```
 
-[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(``"pak"``)`` ``# once`` ``pak``::`[`local_install`](https://pak.r-lib.org/reference/local_install.html)`(``"path/to/golemirt"``)`
+``` r
+
+install.packages("pak")   # once
+pak::local_install("path/to/golemirt")
+```
 
 ## Usage
 
 Launch the app with two lines of code:
 
-[`library`](https://rdrr.io/r/base/library.html)`(`[`golemirt`](https://sedzinfo.github.io/golemirt/)`)`` `[`run_app`](https://sedzinfo.github.io/golemirt/reference/run_app.md)`(``)`
+``` r
+
+library(golemirt)
+run_app()
+```
 
 The app opens in your default web browser. Any
 [`shiny::shinyApp()`](https://shiny.posit.co/r/reference/shiny/latest/shinyapp.html)
@@ -230,11 +252,48 @@ highlighted](reference/figures/golemirt15.png)
 The models, estimation methods and plots of the app are also available
 as functions, for scripts, R Markdown reports and teaching material:
 
-[`library`](https://rdrr.io/r/base/library.html)`(`[`golemirt`](https://sedzinfo.github.io/golemirt/)`)`` `` ``# category response curves of a polytomous item`` ``theta`` ``<-`` `[`seq`](https://rdrr.io/r/base/seq.html)`(``-``6``, ``6``, by ``=`` ``0.1``)`` `[`plot_category_curves`](https://sedzinfo.github.io/golemirt/reference/plot_category_curves.md)`(``theta ``=`` ``theta``, probs ``=`` `[`prob_gpcm`](https://sedzinfo.github.io/golemirt/reference/prob_gpcm.md)`(``theta ``=`` ``theta``, a ``=`` ``1.5``)``,`` `` title ``=`` ``"Generalized Partial Credit Model"``)`` `[`plot_category_curves`](https://sedzinfo.github.io/golemirt/reference/plot_category_curves.md)`(``theta ``=`` ``theta``, probs ``=`` `[`prob_grm`](https://sedzinfo.github.io/golemirt/reference/prob_grm.md)`(``theta ``=`` ``theta``, b ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``-``1.5``, ``0``, ``1.5``)``)``,`` `` title ``=`` ``"Graded Response Model"``)`` `` ``# an item that measures mostly the first of two abilities`` ``grid`` ``<-`` `[`seq`](https://rdrr.io/r/base/seq.html)`(``-``4``, ``4``, length.out ``=`` ``50``)`` ``a`` ``<-`` `[`c`](https://rdrr.io/r/base/c.html)`(``2``, ``0.5``)`` `[`plot_mirt_contour`](https://sedzinfo.github.io/golemirt/reference/plot_mirt_contour.md)`(``theta1 ``=`` ``grid``, theta2 ``=`` ``grid``, z ``=`` `[`prob_mirt`](https://sedzinfo.github.io/golemirt/reference/prob_mirt.md)`(``theta1 ``=`` ``grid``, theta2 ``=`` ``grid``, a ``=`` ``a``)``,`` `` level ``=`` ``0.5``, arrow ``=`` `[`item_vector`](https://sedzinfo.github.io/golemirt/reference/item_vector.md)`(``a ``=`` ``a``)``)`` `` ``# Newton-Raphson steps towards the maximum likelihood estimate of ability`` ``nr`` ``<-`` `[`newton_raphson_rasch`](https://sedzinfo.github.io/golemirt/reference/newton_raphson_rasch.md)`(``responses ``=`` `[`response_pattern`](https://sedzinfo.github.io/golemirt/reference/response_pattern.md)`(``score ``=`` ``2``)``, iterations ``=`` ``5``)`` ``nr``$``steps``[``, `[`c`](https://rdrr.io/r/base/c.html)`(``"start"``, ``"end"``)``]`` `[`plot_newton_raphson`](https://sedzinfo.github.io/golemirt/reference/plot_newton_raphson.md)`(``nr ``=`` ``nr``)`` `` ``# EAP and MAP estimates with 40 quadrature points`` ``estimate`` ``<-`` `[`eap_map`](https://sedzinfo.github.io/golemirt/reference/eap_map.md)`(``responses ``=`` `[`response_pattern`](https://sedzinfo.github.io/golemirt/reference/response_pattern.md)`(``score ``=`` ``2``)``, quadrature ``=`` ``40``)`` `[`c`](https://rdrr.io/r/base/c.html)`(``EAP ``=`` ``estimate``$``eap``, MAP ``=`` ``estimate``$``map``)`` `[`plot_eap_combined`](https://sedzinfo.github.io/golemirt/reference/plot_prior.md)`(``estimate ``=`` ``estimate``)`
+``` r
+
+library(golemirt)
+
+# category response curves of a polytomous item
+theta <- seq(-6, 6, by = 0.1)
+plot_category_curves(theta = theta, probs = compute_prob_gpcm(theta = theta, a = 1.5),
+                     title = "Generalized Partial Credit Model")
+plot_category_curves(theta = theta, probs = compute_prob_grm(theta = theta, b = c(-1.5, 0, 1.5)),
+                     title = "Graded Response Model")
+
+# an item that measures mostly the first of two abilities
+grid <- seq(-4, 4, length.out = 50)
+a <- c(2, 0.5)
+plot_mirt_contour(theta1 = grid, theta2 = grid, z = compute_prob_mirt(theta1 = grid, theta2 = grid, a = a),
+                  level = 0.5, arrow = compute_item_vector(a = a))
+
+# Newton-Raphson steps towards the maximum likelihood estimate of ability
+nr <- compute_newton_raphson_rasch(responses = generate_response_pattern(score = 2), iterations = 5)
+nr$steps[, c("start", "end")]
+plot_newton_raphson(nr = nr)
+
+# EAP and MAP estimates with 40 quadrature points
+estimate <- compute_eap_map(responses = generate_response_pattern(score = 2), quadrature = 40)
+c(EAP = estimate$eap, MAP = estimate$map)
+plot_eap_combined(estimate = estimate)
+```
 
 An adaptive test runs the same way outside the app:
 
-`# the IPIP-50 Big Five example under the graded response model`` ``q`` ``<-`` `[`read_questionnaire`](https://sedzinfo.github.io/golemirt/reference/read_questionnaire.md)`(``file ``=`` `[`example_questionnaires`](https://sedzinfo.github.io/golemirt/reference/example_questionnaires.md)`(``)``[``3``]``)`` ``s`` ``<-`` `[`cat_start`](https://sedzinfo.github.io/golemirt/reference/cat_start.md)`(``bank ``=`` ``q``, scales ``=`` ``"Extraversion"``, se_threshold ``=`` ``0.40``)`` ``while`` ``(``s``$``stage`` ``==`` ``"testing"``)`` ``{`` `` ``item`` ``<-`` `[`cat_item`](https://sedzinfo.github.io/golemirt/reference/cat_item.md)`(``s ``=`` ``s``)`` `` ``s`` ``<-`` `[`cat_answer`](https://sedzinfo.github.io/golemirt/reference/cat_answer.md)`(``s ``=`` ``s``, answer ``=`` ``4``)`` ``# the option chosen: "Moderately accurate"`` ``}`` `[`cat_results`](https://sedzinfo.github.io/golemirt/reference/cat_results.md)`(``s ``=`` ``s``)`` `[`plot_cat_trajectory`](https://sedzinfo.github.io/golemirt/reference/plot_cat_trajectory.md)`(``s ``=`` ``s``)`
+``` r
+
+# the IPIP-50 Big Five example under the graded response model
+q <- read_questionnaire(file = get_example_questionnaires()[3])
+s <- cat_start(bank = q, scales = "Extraversion", se_threshold = 0.40)
+while (s$stage == "testing") {
+  item <- cat_item(s = s)
+  s <- cat_answer(s = s, answer = 4) # the option chosen: "Moderately accurate"
+}
+cat_results(s = s)
+plot_cat_trajectory(s = s)
+```
 
 The help page of
 [`run_app()`](https://sedzinfo.github.io/golemirt/reference/run_app.md)
@@ -260,7 +319,16 @@ The columns are the item text, its answer options and the coefficients
 **as mirt names them**, so a csv is written straight from a fitted
 model:
 
-[`library`](https://rdrr.io/r/base/library.html)`(`[`mirt`](https://philchalmers.github.io/mirt/)`)`` ``fit`` ``<-`` `[`mirt`](https://philchalmers.github.io/mirt/reference/mirt.html)`(``responses``, ``1``, itemtype ``=`` ``"graded"``)`` ``# one model per scale`` ``q`` ``<-`` `[`questionnaire_from_mirt`](https://sedzinfo.github.io/golemirt/reference/questionnaire_from_mirt.md)`(``fit ``=`` ``fit``, scale ``=`` ``"Anxiety"``,`` `` question ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"I worry a lot"``, ``"I feel tense"``, ``...``)``,`` `` options ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"Never"``, ``"Sometimes"``, ``"Often"``, ``"Always"``)`` ``)`` `[`write_questionnaire`](https://sedzinfo.github.io/golemirt/reference/write_questionnaire.md)`(``x ``=`` ``q``, file ``=`` ``"anxiety.csv"``)`` ``# or a list of scales`
+``` r
+
+library(mirt)
+fit <- mirt(responses, 1, itemtype = "graded")       # one model per scale
+q <- generate_questionnaire_from_mirt(fit = fit, scale = "Anxiety",
+  question = c("I worry a lot", "I feel tense", ...),
+  options = c("Never", "Sometimes", "Often", "Always")
+)
+write_questionnaire(x = q, file = "anxiety.csv")     # or a list of scales
+```
 
 | Column |  |
 |----|----|

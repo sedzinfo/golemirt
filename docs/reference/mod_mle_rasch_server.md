@@ -1,7 +1,7 @@
 # MLE Rasch module - server
 
 Takes the chosen number of Newton-Raphson steps with
-[`newton_raphson_rasch()`](https://sedzinfo.github.io/golemirt/reference/newton_raphson_rasch.md)
+[`compute_newton_raphson_rasch()`](https://sedzinfo.github.io/golemirt/reference/compute_newton_raphson_rasch.md)
 and shows the last one, in a plot and as numbers.
 
 ## Usage

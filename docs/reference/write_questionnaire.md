@@ -1,7 +1,7 @@
 # Save a questionnaire table
 
 Writes a questionnaire table
-([`questionnaire_from_mirt`](https://sedzinfo.github.io/golemirt/reference/questionnaire_from_mirt.md))
+([`generate_questionnaire_from_mirt`](https://sedzinfo.github.io/golemirt/reference/generate_questionnaire_from_mirt.md))
 as a UTF-8 csv that
 [`read_questionnaire`](https://sedzinfo.github.io/golemirt/reference/read_questionnaire.md)
 and the app read. When the scales have different models, the columns are
@@ -30,8 +30,8 @@ write_questionnaire(x, file)
 ## See also
 
 Other questionnaire:
-[`example_questionnaires()`](https://sedzinfo.github.io/golemirt/reference/example_questionnaires.md),
-[`irt_models()`](https://sedzinfo.github.io/golemirt/reference/irt_models.md),
-[`questionnaire_from_mirt()`](https://sedzinfo.github.io/golemirt/reference/questionnaire_from_mirt.md),
+[`generate_irt_models()`](https://sedzinfo.github.io/golemirt/reference/generate_irt_models.md),
+[`generate_questionnaire_from_mirt()`](https://sedzinfo.github.io/golemirt/reference/generate_questionnaire_from_mirt.md),
+[`get_example_questionnaires()`](https://sedzinfo.github.io/golemirt/reference/get_example_questionnaires.md),
 [`read_questionnaire()`](https://sedzinfo.github.io/golemirt/reference/read_questionnaire.md),
 [`validate_questionnaire_against_mirt()`](https://sedzinfo.github.io/golemirt/reference/validate_questionnaire_against_mirt.md)

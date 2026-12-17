@@ -1,7 +1,7 @@
 # PCM-GPCM module - server
 
 Plots the category response curves of
-[`prob_gpcm()`](https://sedzinfo.github.io/golemirt/reference/prob_gpcm.md),
+[`compute_prob_gpcm()`](https://sedzinfo.github.io/golemirt/reference/compute_prob_gpcm.md),
 titled Partial Credit Model when the discrimination is 1 and Generalized
 Partial Credit Model otherwise. A discrimination of 0 is rejected with a
 message in place of the plot.

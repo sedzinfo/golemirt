@@ -34,7 +34,7 @@ Other CAT session:
 ## Examples
 
 ``` r
-q <- read_questionnaire(file = example_questionnaires()[3])
+q <- read_questionnaire(file = get_example_questionnaires()[3])
 s <- cat_start(bank = q, scales = c("Openness", "Neuroticism"))
 while (s$stage == "testing") s <- cat_answer(s = s, answer = 2)
 cat_results(s = s)

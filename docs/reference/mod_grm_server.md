@@ -1,7 +1,7 @@
 # GRM module - server
 
 Plots the category response curves of
-[`prob_grm()`](https://sedzinfo.github.io/golemirt/reference/prob_grm.md).
+[`compute_prob_grm()`](https://sedzinfo.github.io/golemirt/reference/compute_prob_grm.md).
 
 ## Usage
 

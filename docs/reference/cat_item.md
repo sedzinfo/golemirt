@@ -32,7 +32,7 @@ Other CAT session:
 ## Examples
 
 ``` r
-q <- read_questionnaire(file = example_questionnaires()[5]) # SAT12, 3PL
+q <- read_questionnaire(file = get_example_questionnaires()[5]) # SAT12, 3PL
 cat_item(s = cat_start(bank = q))
 #> $scale
 #> [1] "Science (SAT12)"

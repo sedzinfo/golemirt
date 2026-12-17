@@ -9,65 +9,70 @@
 
 Response functions of the models in the Models menu
 
-- [`prob_4pl()`](https://sedzinfo.github.io/golemirt/reference/prob_4pl.md)
-  : Four-parameter logistic item response function
-- [`prob_gpcm()`](https://sedzinfo.github.io/golemirt/reference/prob_gpcm.md)
-  : Category response curves of the generalized partial credit model
-- [`prob_grsm()`](https://sedzinfo.github.io/golemirt/reference/prob_grsm.md)
-  : Category response curves of the generalized rating scale model
-- [`prob_grm()`](https://sedzinfo.github.io/golemirt/reference/prob_grm.md)
-  : Category response curves of the graded response model
-- [`prob_nrm()`](https://sedzinfo.github.io/golemirt/reference/prob_nrm.md)
-  : Category response curves of the nominal response model
-- [`prob_tirt()`](https://sedzinfo.github.io/golemirt/reference/prob_tirt.md)
-  [`prob_tirt_pair()`](https://sedzinfo.github.io/golemirt/reference/prob_tirt.md)
-  [`prob_tirt_intercept()`](https://sedzinfo.github.io/golemirt/reference/prob_tirt.md)
-  : Probit response functions of Thurstonian IRT
-- [`prob_mirt()`](https://sedzinfo.github.io/golemirt/reference/prob_mirt.md)
-  : Response surface of a two-dimensional dichotomous item
-- [`info_mirt()`](https://sedzinfo.github.io/golemirt/reference/info_mirt.md)
-  : Information surface of a two-dimensional dichotomous item
-- [`item_vector()`](https://sedzinfo.github.io/golemirt/reference/item_vector.md)
-  : Item vector of a compensatory two-dimensional item
+- [`compute_prob_4pl()`](https://sedzinfo.github.io/golemirt/reference/compute_prob_4pl.md)
+  : Compute the four-parameter logistic item response function
+- [`compute_prob_gpcm()`](https://sedzinfo.github.io/golemirt/reference/compute_prob_gpcm.md)
+  : Compute the category response curves of the generalized partial
+  credit model
+- [`compute_prob_grsm()`](https://sedzinfo.github.io/golemirt/reference/compute_prob_grsm.md)
+  : Compute the category response curves of the generalized rating scale
+  model
+- [`compute_prob_grm()`](https://sedzinfo.github.io/golemirt/reference/compute_prob_grm.md)
+  : Compute the category response curves of the graded response model
+- [`compute_prob_nrm()`](https://sedzinfo.github.io/golemirt/reference/compute_prob_nrm.md)
+  : Compute the category response curves of the nominal response model
+- [`compute_prob_tirt()`](https://sedzinfo.github.io/golemirt/reference/compute_prob_tirt.md)
+  [`compute_prob_tirt_pair()`](https://sedzinfo.github.io/golemirt/reference/compute_prob_tirt.md)
+  [`compute_prob_tirt_intercept()`](https://sedzinfo.github.io/golemirt/reference/compute_prob_tirt.md)
+  : Compute the probit response functions of Thurstonian IRT
+- [`compute_prob_mirt()`](https://sedzinfo.github.io/golemirt/reference/compute_prob_mirt.md)
+  : Compute the response surface of a two-dimensional dichotomous item
+- [`compute_info_mirt()`](https://sedzinfo.github.io/golemirt/reference/compute_info_mirt.md)
+  : Compute the information surface of a two-dimensional dichotomous
+  item
+- [`compute_item_vector()`](https://sedzinfo.github.io/golemirt/reference/compute_item_vector.md)
+  : Compute the item vector of a compensatory two-dimensional item
 
 ## Estimation
 
 The estimation methods of the Estimation menu
 
-- [`response_pattern()`](https://sedzinfo.github.io/golemirt/reference/response_pattern.md)
-  : Response pattern of a raw score
+- [`generate_response_pattern()`](https://sedzinfo.github.io/golemirt/reference/generate_response_pattern.md)
+  : Generate the response pattern of a raw score
 - [`simulate_responses()`](https://sedzinfo.github.io/golemirt/reference/simulate_responses.md)
   : Simulate dichotomous responses
-- [`loglik_surface()`](https://sedzinfo.github.io/golemirt/reference/loglik_surface.md)
-  : Log-likelihood surface of an item's discrimination and difficulty
-- [`surface_maximum()`](https://sedzinfo.github.io/golemirt/reference/surface_maximum.md)
-  : Highest point of a log-likelihood surface
-- [`loglik_rasch()`](https://sedzinfo.github.io/golemirt/reference/loglik_rasch.md)
-  : Log-likelihood of a response pattern under the Rasch model
-- [`newton_raphson_rasch()`](https://sedzinfo.github.io/golemirt/reference/newton_raphson_rasch.md)
-  : Newton-Raphson steps towards the maximum likelihood estimate of
-  ability
-- [`prior_weights()`](https://sedzinfo.github.io/golemirt/reference/prior_weights.md)
-  : Prior weights at quadrature points
-- [`eap_map()`](https://sedzinfo.github.io/golemirt/reference/eap_map.md)
-  : EAP and MAP estimates of ability by quadrature
+- [`compute_loglik_surface()`](https://sedzinfo.github.io/golemirt/reference/compute_loglik_surface.md)
+  : Compute the log-likelihood surface of an item's discrimination and
+  difficulty
+- [`compute_surface_maximum()`](https://sedzinfo.github.io/golemirt/reference/compute_surface_maximum.md)
+  : Compute the highest point of a log-likelihood surface
+- [`compute_loglik_rasch()`](https://sedzinfo.github.io/golemirt/reference/compute_loglik_rasch.md)
+  : Compute the log-likelihood of a response pattern under the Rasch
+  model
+- [`compute_newton_raphson_rasch()`](https://sedzinfo.github.io/golemirt/reference/compute_newton_raphson_rasch.md)
+  : Compute Newton-Raphson steps towards the maximum likelihood estimate
+  of ability
+- [`compute_prior_weights()`](https://sedzinfo.github.io/golemirt/reference/compute_prior_weights.md)
+  : Compute the prior weights at quadrature points
+- [`compute_eap_map()`](https://sedzinfo.github.io/golemirt/reference/compute_eap_map.md)
+  : Compute EAP and MAP estimates of ability by quadrature
 
 ## Adaptive testing
 
 The CAT tab: questionnaires as csv files and the adaptive test session
 
-- [`irt_models()`](https://sedzinfo.github.io/golemirt/reference/irt_models.md)
-  : The IRT models
+- [`generate_irt_models()`](https://sedzinfo.github.io/golemirt/reference/generate_irt_models.md)
+  : Generate the IRT models
 - [`read_questionnaire()`](https://sedzinfo.github.io/golemirt/reference/read_questionnaire.md)
   : Read a questionnaire
-- [`questionnaire_from_mirt()`](https://sedzinfo.github.io/golemirt/reference/questionnaire_from_mirt.md)
-  : A questionnaire table from a mirt model
+- [`generate_questionnaire_from_mirt()`](https://sedzinfo.github.io/golemirt/reference/generate_questionnaire_from_mirt.md)
+  : Generate a questionnaire table from a mirt model
 - [`write_questionnaire()`](https://sedzinfo.github.io/golemirt/reference/write_questionnaire.md)
   : Save a questionnaire table
 - [`validate_questionnaire_against_mirt()`](https://sedzinfo.github.io/golemirt/reference/validate_questionnaire_against_mirt.md)
   : Check a questionnaire against its mirt model
-- [`example_questionnaires()`](https://sedzinfo.github.io/golemirt/reference/example_questionnaires.md)
-  : The example questionnaires
+- [`get_example_questionnaires()`](https://sedzinfo.github.io/golemirt/reference/get_example_questionnaires.md)
+  : Get the example questionnaires
 - [`cat_start()`](https://sedzinfo.github.io/golemirt/reference/cat_start.md)
   : Start an adaptive test
 - [`cat_item()`](https://sedzinfo.github.io/golemirt/reference/cat_item.md)
@@ -89,6 +94,8 @@ of the six models, the same as catR
   model
 - [`compute_eap_grm()`](https://sedzinfo.github.io/golemirt/reference/compute_eap_grm.md)
   : compute theta EAP estimation under the graded response model
+- [`compute_eap_map()`](https://sedzinfo.github.io/golemirt/reference/compute_eap_map.md)
+  : Compute EAP and MAP estimates of ability by quadrature
 - [`compute_eap_nrm()`](https://sedzinfo.github.io/golemirt/reference/compute_eap_nrm.md)
   : compute theta EAP estimation under the nominal response model
 - [`compute_eap_pcm()`](https://sedzinfo.github.io/golemirt/reference/compute_eap_pcm.md)
@@ -124,6 +131,11 @@ of the six models, the same as catR
   : compute item information under the partial credit model
 - [`compute_ii_rsm()`](https://sedzinfo.github.io/golemirt/reference/compute_ii_rsm.md)
   : compute item information under the rating scale model
+- [`compute_info_mirt()`](https://sedzinfo.github.io/golemirt/reference/compute_info_mirt.md)
+  : Compute the information surface of a two-dimensional dichotomous
+  item
+- [`compute_item_vector()`](https://sedzinfo.github.io/golemirt/reference/compute_item_vector.md)
+  : Compute the item vector of a compensatory two-dimensional item
 - [`compute_likelihood_dichotomous()`](https://sedzinfo.github.io/golemirt/reference/compute_likelihood_dichotomous.md)
   : compute the likelihood of a dichotomous response pattern
 - [`compute_likelihood_ggrm()`](https://sedzinfo.github.io/golemirt/reference/compute_likelihood_ggrm.md)
@@ -136,6 +148,15 @@ of the six models, the same as catR
   : compute the likelihood of a polytomous response pattern
 - [`compute_likelihood_rsm()`](https://sedzinfo.github.io/golemirt/reference/compute_likelihood_rsm.md)
   : compute the likelihood of a polytomous response pattern
+- [`compute_loglik_rasch()`](https://sedzinfo.github.io/golemirt/reference/compute_loglik_rasch.md)
+  : Compute the log-likelihood of a response pattern under the Rasch
+  model
+- [`compute_loglik_surface()`](https://sedzinfo.github.io/golemirt/reference/compute_loglik_surface.md)
+  : Compute the log-likelihood surface of an item's discrimination and
+  difficulty
+- [`compute_newton_raphson_rasch()`](https://sedzinfo.github.io/golemirt/reference/compute_newton_raphson_rasch.md)
+  : Compute Newton-Raphson steps towards the maximum likelihood estimate
+  of ability
 - [`compute_next_item_dichotomous()`](https://sedzinfo.github.io/golemirt/reference/compute_next_item_dichotomous.md)
   : select the next item by maximum Fisher information
 - [`compute_next_item_ggrm()`](https://sedzinfo.github.io/golemirt/reference/compute_next_item_ggrm.md)
@@ -148,6 +169,8 @@ of the six models, the same as catR
   : select the next item by maximum Fisher information
 - [`compute_next_item_rsm()`](https://sedzinfo.github.io/golemirt/reference/compute_next_item_rsm.md)
   : select the next item by maximum Fisher information
+- [`compute_normal_density()`](https://sedzinfo.github.io/golemirt/reference/compute_normal_density.md)
+  : Compute the normal density
 - [`compute_pi_dichotomous()`](https://sedzinfo.github.io/golemirt/reference/compute_pi_dichotomous.md)
   : compute response probabilities and derivatives
 - [`compute_pi_ggrm()`](https://sedzinfo.github.io/golemirt/reference/compute_pi_ggrm.md)
@@ -165,8 +188,28 @@ of the six models, the same as catR
 - [`compute_pi_rsm()`](https://sedzinfo.github.io/golemirt/reference/compute_pi_rsm.md)
   : compute category response probabilities and derivatives under the
   rating scale model
-- [`density_function()`](https://sedzinfo.github.io/golemirt/reference/density_function.md)
-  : compute normal density function
+- [`compute_prior_weights()`](https://sedzinfo.github.io/golemirt/reference/compute_prior_weights.md)
+  : Compute the prior weights at quadrature points
+- [`compute_prob_4pl()`](https://sedzinfo.github.io/golemirt/reference/compute_prob_4pl.md)
+  : Compute the four-parameter logistic item response function
+- [`compute_prob_gpcm()`](https://sedzinfo.github.io/golemirt/reference/compute_prob_gpcm.md)
+  : Compute the category response curves of the generalized partial
+  credit model
+- [`compute_prob_grm()`](https://sedzinfo.github.io/golemirt/reference/compute_prob_grm.md)
+  : Compute the category response curves of the graded response model
+- [`compute_prob_grsm()`](https://sedzinfo.github.io/golemirt/reference/compute_prob_grsm.md)
+  : Compute the category response curves of the generalized rating scale
+  model
+- [`compute_prob_mirt()`](https://sedzinfo.github.io/golemirt/reference/compute_prob_mirt.md)
+  : Compute the response surface of a two-dimensional dichotomous item
+- [`compute_prob_nrm()`](https://sedzinfo.github.io/golemirt/reference/compute_prob_nrm.md)
+  : Compute the category response curves of the nominal response model
+- [`compute_prob_tirt()`](https://sedzinfo.github.io/golemirt/reference/compute_prob_tirt.md)
+  [`compute_prob_tirt_pair()`](https://sedzinfo.github.io/golemirt/reference/compute_prob_tirt.md)
+  [`compute_prob_tirt_intercept()`](https://sedzinfo.github.io/golemirt/reference/compute_prob_tirt.md)
+  : Compute the probit response functions of Thurstonian IRT
+- [`compute_surface_maximum()`](https://sedzinfo.github.io/golemirt/reference/compute_surface_maximum.md)
+  : Compute the highest point of a log-likelihood surface
 - [`integrate_cat()`](https://sedzinfo.github.io/golemirt/reference/integrate_cat.md)
   : compute integral of f(x)
 
