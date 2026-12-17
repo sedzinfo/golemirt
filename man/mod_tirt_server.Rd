@@ -14,8 +14,8 @@ mod_tirt_server(id)
 None. Called for its side effect of registering the module server.
 }
 \description{
-Plots \code{\link{prob_tirt}()}, \code{\link{prob_tirt_pair}()} and
-\code{\link{prob_tirt_intercept}()} on the three sub-tabs, each from
+Plots \code{\link{compute_prob_tirt}()}, \code{\link{compute_prob_tirt_pair}()} and
+\code{\link{compute_prob_tirt_intercept}()} on the three sub-tabs, each from
 \eqn{-\eta}{-eta} to \eqn{\eta}{eta} in steps of 0.1, where \eqn{\eta}{eta}
 is the range set on the sub-tab.
 }

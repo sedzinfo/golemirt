@@ -20,9 +20,9 @@ The item bank: a data frame with one row per item and the columns
 }
 \description{
 Reads a questionnaire from a csv file, one row per item, for any of the six IRT
-models of \code{\link{irt_models}}: the items, their answer options and the
+models of \code{\link{generate_irt_models}}: the items, their answer options and the
 coefficients of the item response model fitted with \code{mirt}, in \code{mirt}'s
-own column names (see \code{\link{questionnaire_from_mirt}}, which writes such a
+own column names (see \code{\link{generate_questionnaire_from_mirt}}, which writes such a
 table from a fitted model). The coefficients are converted to the parameters of the
 engine of the model. It stops with a message naming the row and the problem, so that
 a test does not start on a broken file.
@@ -40,15 +40,15 @@ names them); and \code{prior_mean} and \code{prior_sd}, the mean and standard
 deviation of the latent trait of each scale (0 and 1 when absent).
 }
 \examples{
-q <- read_questionnaire(file = example_questionnaires()[5]) # SAT12, 3PL
+q <- read_questionnaire(file = get_example_questionnaires()[5]) # SAT12, 3PL
 table(q$scale, q$model)
 q$options[[1]]
 }
 \seealso{
 Other questionnaire:
-\code{\link[=example_questionnaires]{example_questionnaires()}},
-\code{\link[=irt_models]{irt_models()}},
-\code{\link[=questionnaire_from_mirt]{questionnaire_from_mirt()}},
+\code{\link[=generate_irt_models]{generate_irt_models()}},
+\code{\link[=generate_questionnaire_from_mirt]{generate_questionnaire_from_mirt()}},
+\code{\link[=get_example_questionnaires]{get_example_questionnaires()}},
 \code{\link[=validate_questionnaire_against_mirt]{validate_questionnaire_against_mirt()}},
 \code{\link[=write_questionnaire]{write_questionnaire()}}
 }

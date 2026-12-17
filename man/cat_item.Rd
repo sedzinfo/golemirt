@@ -19,7 +19,7 @@ A list with the \code{scale}, the \code{stem} (\code{NA} when the bank has
 The item to show now
 }
 \examples{
-q <- read_questionnaire(file = example_questionnaires()[5]) # SAT12, 3PL
+q <- read_questionnaire(file = get_example_questionnaires()[5]) # SAT12, 3PL
 cat_item(s = cat_start(bank = q))
 }
 \seealso{

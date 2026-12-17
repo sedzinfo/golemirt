@@ -16,7 +16,7 @@ plot_category_curves(
 \item{theta}{Numeric vector of abilities.}
 
 \item{probs}{Matrix of probabilities, one row for each value of \code{theta}
-and one column for each category, as returned by \code{\link{prob_gpcm}()}
+and one column for each category, as returned by \code{\link{compute_prob_gpcm}()}
 and the other \code{prob_*()} functions; the column names label the
 categories.}
 
@@ -39,10 +39,10 @@ in which a click hides or shows a curve.
 \examples{
 theta <- seq(-6, 6, by = 0.1)
 plot_category_curves(
-  theta = theta, probs = prob_grm(theta = theta),
+  theta = theta, probs = compute_prob_grm(theta = theta),
   title = "Graded Response Model"
 )
-p <- prob_4pl(theta = theta, c = 0.2)
+p <- compute_prob_4pl(theta = theta, c = 0.2)
 plot_category_curves(
   theta = theta, probs = cbind("1" = p, "0" = 1 - p),
   title = "3PL Model", ylab = "P(x)"

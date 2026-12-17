@@ -10,7 +10,7 @@
 #'
 #' @param theta Numeric vector of abilities.
 #' @param probs Matrix of probabilities, one row for each value of \code{theta}
-#'   and one column for each category, as returned by \code{\link{prob_gpcm}()}
+#'   and one column for each category, as returned by \code{\link{compute_prob_gpcm}()}
 #'   and the other \code{prob_*()} functions; the column names label the
 #'   categories.
 #' @param title Title of the plot.
@@ -25,10 +25,10 @@
 #' @examples
 #' theta <- seq(-6, 6, by = 0.1)
 #' plot_category_curves(
-#'   theta = theta, probs = prob_grm(theta = theta),
+#'   theta = theta, probs = compute_prob_grm(theta = theta),
 #'   title = "Graded Response Model"
 #' )
-#' p <- prob_4pl(theta = theta, c = 0.2)
+#' p <- compute_prob_4pl(theta = theta, c = 0.2)
 #' plot_category_curves(
 #'   theta = theta, probs = cbind("1" = p, "0" = 1 - p),
 #'   title = "3PL Model", ylab = "P(x)"
@@ -50,7 +50,7 @@ plot_category_curves <- function(theta, probs, title = "", subtitle = NULL, ylab
       xaxis = list(title = "\u03b8"),
       yaxis = list(title = ylab, range = c(0, 1)),
       legend = list(x = 0, y = 0.99),
-      shapes = list(hline_shape(0.5))
+      shapes = list(generate_hline_shape(0.5))
     )
   # room above the plot for the second line of the title
   if (!is.null(subtitle)) p <- plotly::layout(p, margin = list(t = 60))
@@ -61,7 +61,7 @@ plot_category_curves <- function(theta, probs, title = "", subtitle = NULL, ylab
 ##########################################################################################
 #' Plot a Thurstonian IRT response function
 #'
-#' Draws a probability from \code{\link{prob_tirt}()} or its pair and
+#' Draws a probability from \code{\link{compute_prob_tirt}()} or its pair and
 #' intercept forms against the trait, with a marker at every value and a gray
 #' line at 0.5.
 #'
@@ -74,13 +74,13 @@ plot_category_curves <- function(theta, probs, title = "", subtitle = NULL, ylab
 #'
 #' @examples
 #' eta <- seq(-6, 6, by = 0.1)
-#' plot_tirt(eta = eta, p = prob_tirt(eta = eta))
+#' plot_tirt(eta = eta, p = compute_prob_tirt(eta = eta))
 plot_tirt <- function(eta, p) {
   plotly::plot_ly(x = eta, y = p, type = "scatter", mode = "lines+markers") |>
     plotly::layout(
       xaxis = list(title = "\u03b7"),
       yaxis = list(title = "P(\u03b7)", range = c(0, 1)),
-      shapes = list(hline_shape(0.5))
+      shapes = list(generate_hline_shape(0.5))
     )
 }
 ##########################################################################################
@@ -88,7 +88,7 @@ plot_tirt <- function(eta, p) {
 ##########################################################################################
 #' Plot a surface over the ability plane
 #'
-#' Draws a matrix from \code{\link{prob_mirt}()} or \code{\link{info_mirt}()}
+#' Draws a matrix from \code{\link{compute_prob_mirt}()} or \code{\link{compute_info_mirt}()}
 #' as an interactive 3-D surface, colored from purple (low) to yellow (high),
 #' that can be rotated and zoomed with the mouse.
 #'
@@ -106,9 +106,9 @@ plot_tirt <- function(eta, p) {
 #'
 #' @examples
 #' theta <- seq(-4, 4, length.out = 50)
-#' plot_mirt_surface(theta1 = theta, theta2 = theta, z = prob_mirt(theta1 = theta, theta2 = theta))
+#' plot_mirt_surface(theta1 = theta, theta2 = theta, z = compute_prob_mirt(theta1 = theta, theta2 = theta))
 #' plot_mirt_surface(
-#'   theta1 = theta, theta2 = theta, z = info_mirt(theta1 = theta, theta2 = theta),
+#'   theta1 = theta, theta2 = theta, z = compute_info_mirt(theta1 = theta, theta2 = theta),
 #'   zlab = "Information", zrange = NULL, eye = list(x = -1.5, y = 1.5, z = 1.5)
 #' )
 plot_mirt_surface <- function(theta1, theta2, z, xlab = NULL, ylab = NULL, zlab = "P(Y=1)",
@@ -131,7 +131,7 @@ plot_mirt_surface <- function(theta1, theta2, z, xlab = NULL, ylab = NULL, zlab 
 ##########################################################################################
 #' Plot the contours of a two-dimensional item
 #'
-#' Draws the response surface of \code{\link{prob_mirt}()} seen from above, as
+#' Draws the response surface of \code{\link{compute_prob_mirt}()} seen from above, as
 #' labeled contour lines of equal probability, with the zero lines of both
 #' axes, a thick line at one probability (usually halfway between the
 #' asymptotes) and, optionally, the item vector as a blue arrow. Both axes have
@@ -143,7 +143,7 @@ plot_mirt_surface <- function(theta1, theta2, z, xlab = NULL, ylab = NULL, zlab 
 #' @param nlevels Approximate number of contour levels.
 #' @param level Probability of the thick line, or \code{NULL} for none; every
 #'   piece of it is drawn, and none when the grid does not reach it.
-#' @param arrow Item vector from \code{\link{item_vector}()}, or \code{NULL};
+#' @param arrow Item vector from \code{\link{compute_item_vector}()}, or \code{NULL};
 #'   it is drawn when it lies inside the plotted grid.
 #' @param xlab,ylab Titles of the axes; \code{NULL} labels the abilities with
 #'   the Greek letter theta, as theta1 and theta2.
@@ -155,8 +155,8 @@ plot_mirt_surface <- function(theta1, theta2, z, xlab = NULL, ylab = NULL, zlab 
 #' @examples
 #' theta <- seq(-4, 4, length.out = 50)
 #' plot_mirt_contour(
-#'   theta1 = theta, theta2 = theta, z = prob_mirt(theta1 = theta, theta2 = theta),
-#'   level = 0.5, arrow = item_vector()
+#'   theta1 = theta, theta2 = theta, z = compute_prob_mirt(theta1 = theta, theta2 = theta),
+#'   level = 0.5, arrow = compute_item_vector()
 #' )
 plot_mirt_contour <- function(theta1, theta2, z, nlevels = 10, level = NULL, arrow = NULL,
                               xlab = NULL, ylab = NULL) {
@@ -206,20 +206,20 @@ plot_mirt_contour <- function(theta1, theta2, z, nlevels = 10, level = NULL, arr
 ##########################################################################################
 #' Plot a Newton-Raphson step
 #'
-#' Draws the log-likelihood from \code{\link{newton_raphson_rasch}()} with its
+#' Draws the log-likelihood from \code{\link{compute_newton_raphson_rasch}()} with its
 #' last step: the estimate the step starts from (red dot), the tangent to the
 #' log-likelihood there (blue line), the estimate the step ends at (green dot)
 #' and the triangle between the tangent and the horizontal axis, whose angle
 #' is zero at the maximum.
 #'
-#' @param nr Result of \code{\link{newton_raphson_rasch}()}.
+#' @param nr Result of \code{\link{compute_newton_raphson_rasch}()}.
 #'
 #' @return A \code{plotly} object.
 #'
 #' @export
 #'
 #' @examples
-#' nr <- newton_raphson_rasch(responses = response_pattern(score = 2), iterations = 2)
+#' nr <- compute_newton_raphson_rasch(responses = generate_response_pattern(score = 2), iterations = 2)
 #' plot_newton_raphson(nr = nr)
 plot_newton_raphson <- function(nr) {
   step <- nr$steps[nrow(nr$steps), ]
@@ -258,9 +258,9 @@ plot_newton_raphson <- function(nr) {
       xaxis = list(title = "\u03b8", range = c(-6, 6), zeroline = FALSE),
       yaxis = list(title = "LogLikelihood", range = c(-15, 1), zeroline = FALSE),
       shapes = list(
-        hline_shape(0),
-        vline_shape(step$start, "gray", "dot"),
-        vline_shape(step$end, "gray", "dot")
+        generate_hline_shape(0),
+        generate_vline_shape(step$start, "gray", "dot"),
+        generate_vline_shape(step$end, "gray", "dot")
       ),
       annotations = list(
         list(x = step$start, y = step$loglik_start - 1, text = label_start, showarrow = FALSE),
@@ -273,14 +273,14 @@ plot_newton_raphson <- function(nr) {
 ##########################################################################################
 #' Plot a log-likelihood surface
 #'
-#' Draws a surface from \code{\link{loglik_surface}()} in 3-D, with a red dot
+#' Draws a surface from \code{\link{compute_loglik_surface}()} in 3-D, with a red dot
 #' at its highest point: the maximum likelihood estimates of discrimination
 #' and difficulty.
 #'
 #' @param loglik Matrix of log-likelihoods, one row for each value of \code{a}
 #'   and one column for each value of \code{b}.
 #' @param a,b The grids of discriminations and difficulties of the surface; by
-#'   default those that \code{\link{loglik_surface}()} keeps with it.
+#'   default those that \code{\link{compute_loglik_surface}()} keeps with it.
 #'
 #' @return A \code{plotly} object.
 #'
@@ -290,9 +290,9 @@ plot_newton_raphson <- function(nr) {
 #' set.seed(1)
 #' theta <- seq(-3, 3, length.out = 50)
 #' responses <- simulate_responses(theta = theta, a = 1, b = -0.5)
-#' plot_loglik_surface(loglik = loglik_surface(responses = responses, theta = theta))
+#' plot_loglik_surface(loglik = compute_loglik_surface(responses = responses, theta = theta))
 plot_loglik_surface <- function(loglik, a = attr(loglik, "a"), b = attr(loglik, "b")) {
-  top <- surface_maximum(loglik, a, b)
+  top <- compute_surface_maximum(loglik, a, b)
   plotly::plot_ly() |>
     # surface z is indexed [y, x], so transpose the [a, b] matrix
     plotly::add_surface(
@@ -319,7 +319,7 @@ plot_loglik_surface <- function(loglik, a = attr(loglik, "a"), b = attr(loglik, 
 ##########################################################################################
 #' Plot log-likelihood surfaces for several lower asymptotes
 #'
-#' Draws one surface from \code{\link{loglik_surface}()} for each assumed lower
+#' Draws one surface from \code{\link{compute_loglik_surface}()} for each assumed lower
 #' asymptote (guessing value), in different colors on one vertical scale, each
 #' with a dot at its highest point. The legend gives the guessing value of each
 #' color, and a click on an entry hides or shows that surface.
@@ -328,7 +328,7 @@ plot_loglik_surface <- function(loglik, a = attr(loglik, "a"), b = attr(loglik, 
 #'   \code{guesses}, on the same grids.
 #' @param guesses The lower asymptotes assumed for the surfaces.
 #' @param a,b The grids of discriminations and difficulties of the surfaces; by
-#'   default those that \code{\link{loglik_surface}()} keeps with them.
+#'   default those that \code{\link{compute_loglik_surface}()} keeps with them.
 #'
 #' @return A \code{plotly} object.
 #'
@@ -341,7 +341,7 @@ plot_loglik_surface <- function(loglik, a = attr(loglik, "a"), b = attr(loglik, 
 #' guesses <- c(0.1, 0.3, 0.5)
 #' responses <- simulate_responses(theta = theta, a = 1, b = -0.5, c = 0.4)
 #' surfaces <- lapply(guesses, function(g) {
-#'   loglik_surface(
+#'   compute_loglik_surface(
 #'     responses = responses, theta = theta,
 #'     a = grid, b = grid, c = g
 #'   )
@@ -353,7 +353,7 @@ plot_loglik_surfaces <- function(surfaces, guesses = seq(0.05, 0.6, by = 0.05),
   p <- plotly::plot_ly()
   for (g in seq_along(guesses)) {
     group <- paste0("c=", guesses[g])
-    top <- surface_maximum(surfaces[[g]], a, b)
+    top <- compute_surface_maximum(surfaces[[g]], a, b)
     # surface and its maximum share a legend group, so the legend toggles both
     p <- p |>
       plotly::add_surface(
@@ -384,7 +384,7 @@ plot_loglik_surfaces <- function(surfaces, guesses = seq(0.05, 0.6, by = 0.05),
 ##########################################################################################
 #' Plot the parts of an EAP and MAP estimation
 #'
-#' Draw the parts of an estimation from \code{\link{eap_map}()}:
+#' Draw the parts of an estimation from \code{\link{compute_eap_map}()}:
 #' \describe{
 #'   \item{\code{plot_prior()}}{the prior weights at the quadrature points;}
 #'   \item{\code{plot_tracelines()}}{the probability of each observed response
@@ -399,14 +399,14 @@ plot_loglik_surfaces <- function(surfaces, guesses = seq(0.05, 0.6, by = 0.05),
 #'     lines at the prior mean and the posterior mean.}
 #' }
 #'
-#' @param estimate Result of \code{\link{eap_map}()}.
+#' @param estimate Result of \code{\link{compute_eap_map}()}.
 #'
 #' @return A \code{plotly} object.
 #'
 #' @export
 #'
 #' @examples
-#' estimate <- eap_map(responses = response_pattern(score = 2))
+#' estimate <- compute_eap_map(responses = generate_response_pattern(score = 2))
 #' plot_prior(estimate = estimate)
 #' plot_tracelines(estimate = estimate)
 #' plot_likelihood(estimate = estimate)
@@ -489,7 +489,7 @@ plot_posterior <- function(estimate) {
       showlegend = FALSE,
       xaxis = list(title = "X<sub>r</sub>", range = c(-2.5, 2.5)),
       yaxis = list(title = "A(X<sub>r</sub>) * L(X<sub>r</sub>)"),
-      shapes = list(vline_shape(estimate$eap, "#2297E6"), vline_shape(estimate$map, "#DF536B")),
+      shapes = list(generate_vline_shape(estimate$eap, "#2297E6"), generate_vline_shape(estimate$map, "#DF536B")),
       annotations = list(
         list(x = -1.8, y = height, text = paste("EAP =", round(estimate$eap, 4)), showarrow = FALSE, font = list(color = "#2297E6")),
         list(x = 1.8, y = height, text = paste("MAP =", round(estimate$map, 4)), showarrow = FALSE, font = list(color = "#DF536B"))
@@ -512,7 +512,7 @@ plot_eap_combined <- function(estimate) {
       legend = list(title = list(text = "Distribution")),
       xaxis = list(title = "X<sub>r</sub>", range = c(-4, 4)),
       yaxis = list(title = "f(X<sub>r</sub>)", range = c(0, 0.20)),
-      shapes = list(vline_shape(estimate$prior_mean, "red", "dash"), vline_shape(estimate$eap, "black", "dash")),
+      shapes = list(generate_vline_shape(estimate$prior_mean, "red", "dash"), generate_vline_shape(estimate$eap, "black", "dash")),
       annotations = list(
         list(
           x = -3.5, y = 0.2, yanchor = "top", showarrow = FALSE, font = list(color = "black"),
@@ -542,7 +542,7 @@ plot_eap_combined <- function(estimate) {
 #' @export
 #'
 #' @examples
-#' q <- read_questionnaire(file = example_questionnaires()[3])
+#' q <- read_questionnaire(file = get_example_questionnaires()[3])
 #' s <- cat_start(bank = q, scales = c("Openness", "Extraversion"), se_threshold = 0.5)
 #' while (s$stage == "testing") s <- cat_answer(s = s, answer = sample(1:5, 1))
 #' plot_cat_trajectory(s = s)

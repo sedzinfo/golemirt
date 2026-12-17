@@ -19,13 +19,13 @@ plot_posterior(estimate)
 plot_eap_combined(estimate)
 }
 \arguments{
-\item{estimate}{Result of \code{\link{eap_map}()}.}
+\item{estimate}{Result of \code{\link{compute_eap_map}()}.}
 }
 \value{
 A \code{plotly} object.
 }
 \description{
-Draw the parts of an estimation from \code{\link{eap_map}()}:
+Draw the parts of an estimation from \code{\link{compute_eap_map}()}:
 \describe{
   \item{\code{plot_prior()}}{the prior weights at the quadrature points;}
   \item{\code{plot_tracelines()}}{the probability of each observed response
@@ -41,7 +41,7 @@ Draw the parts of an estimation from \code{\link{eap_map}()}:
 }
 }
 \examples{
-estimate <- eap_map(responses = response_pattern(score = 2))
+estimate <- compute_eap_map(responses = generate_response_pattern(score = 2))
 plot_prior(estimate = estimate)
 plot_tracelines(estimate = estimate)
 plot_likelihood(estimate = estimate)

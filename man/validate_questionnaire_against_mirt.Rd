@@ -31,9 +31,9 @@ mistake does not go unnoticed. Items are matched by the \code{item} column.
 }
 \seealso{
 Other questionnaire:
-\code{\link[=example_questionnaires]{example_questionnaires()}},
-\code{\link[=irt_models]{irt_models()}},
-\code{\link[=questionnaire_from_mirt]{questionnaire_from_mirt()}},
+\code{\link[=generate_irt_models]{generate_irt_models()}},
+\code{\link[=generate_questionnaire_from_mirt]{generate_questionnaire_from_mirt()}},
+\code{\link[=get_example_questionnaires]{get_example_questionnaires()}},
 \code{\link[=read_questionnaire]{read_questionnaire()}},
 \code{\link[=write_questionnaire]{write_questionnaire()}}
 }

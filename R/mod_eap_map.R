@@ -56,7 +56,7 @@ mod_eap_map_ui <- function(id) {
 ##########################################################################################
 #' EAP-MAP Rasch module - server
 #'
-#' Estimates the ability of the chosen raw score with \code{\link{eap_map}()}
+#' Estimates the ability of the chosen raw score with \code{\link{compute_eap_map}()}
 #' and draws the five plots of \code{\link{plot_prior}()} and its siblings.
 #'
 #' @param id Character. Module namespace id, must match the id used in
@@ -76,7 +76,7 @@ mod_eap_map_ui <- function(id) {
 mod_eap_map_server <- function(id) {
   moduleServer(id, function(input, output, session) {
     estimate <- reactive({
-      eap_map(response_pattern(input$score),
+      compute_eap_map(generate_response_pattern(input$score),
         quadrature = input$quadrature, mean = input$mean, sd = input$sd, skew = input$skew
       )
     })

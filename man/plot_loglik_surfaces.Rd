@@ -18,13 +18,13 @@ plot_loglik_surfaces(
 \item{guesses}{The lower asymptotes assumed for the surfaces.}
 
 \item{a, b}{The grids of discriminations and difficulties of the surfaces; by
-default those that \code{\link{loglik_surface}()} keeps with them.}
+default those that \code{\link{compute_loglik_surface}()} keeps with them.}
 }
 \value{
 A \code{plotly} object.
 }
 \description{
-Draws one surface from \code{\link{loglik_surface}()} for each assumed lower
+Draws one surface from \code{\link{compute_loglik_surface}()} for each assumed lower
 asymptote (guessing value), in different colors on one vertical scale, each
 with a dot at its highest point. The legend gives the guessing value of each
 color, and a click on an entry hides or shows that surface.
@@ -36,7 +36,7 @@ grid <- seq(-3, 3, by = 0.15)
 guesses <- c(0.1, 0.3, 0.5)
 responses <- simulate_responses(theta = theta, a = 1, b = -0.5, c = 0.4)
 surfaces <- lapply(guesses, function(g) {
-  loglik_surface(
+  compute_loglik_surface(
     responses = responses, theta = theta,
     a = grid, b = grid, c = g
   )

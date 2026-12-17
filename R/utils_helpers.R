@@ -15,9 +15,9 @@
 #' @noRd
 #'
 #' @examples
-#' scaling_constant(choice = "2")
+#' compute_scaling_constant(choice = "2")
 #' #> [1] 1.702
-scaling_constant <- function(choice) {
+compute_scaling_constant <- function(choice) {
   switch(choice,
     "1" = 1,
     "2" = 1.702
@@ -39,11 +39,11 @@ scaling_constant <- function(choice) {
 #' @noRd
 #'
 #' @examples
-#' axis_title(name = "Math", symbol = "theta1")
+#' generate_axis_title(name = "Math", symbol = "theta1")
 #' #> [1] "Math (theta1)"
-#' axis_title(name = " ", symbol = "theta1")
+#' generate_axis_title(name = " ", symbol = "theta1")
 #' #> [1] "theta1"
-axis_title <- function(name, symbol) {
+generate_axis_title <- function(name, symbol) {
   if (is.null(name) || trimws(name) == "") symbol else paste0(name, " (", symbol, ")")
 }
 ##########################################################################################
@@ -62,8 +62,8 @@ axis_title <- function(name, symbol) {
 #' @noRd
 #'
 #' @examples
-#' plotly::layout(plotly::plot_ly(), shapes = list(hline_shape(y = 0.5)))
-hline_shape <- function(y, color = "gray") {
+#' plotly::layout(plotly::plot_ly(), shapes = list(generate_hline_shape(y = 0.5)))
+generate_hline_shape <- function(y, color = "gray") {
   list(type = "line", xref = "paper", x0 = 0, x1 = 1, y0 = y, y1 = y, line = list(color = color, width = 1))
 }
 ##########################################################################################
@@ -84,9 +84,9 @@ hline_shape <- function(y, color = "gray") {
 #'
 #' @examples
 #' plotly::layout(plotly::plot_ly(),
-#'   shapes = list(vline_shape(x = 0, color = "red", dash = "dash"))
+#'   shapes = list(generate_vline_shape(x = 0, color = "red", dash = "dash"))
 #' )
-vline_shape <- function(x, color, dash = "solid") {
+generate_vline_shape <- function(x, color, dash = "solid") {
   list(type = "line", yref = "paper", y0 = 0, y1 = 1, x0 = x, x1 = x, line = list(color = color, dash = dash, width = 1))
 }
 ##########################################################################################
@@ -150,8 +150,8 @@ escape_html <- function(x) {
 #'   sidebarPanel = shiny::sidebarPanel("sliders"),
 #'   mainPanel = shiny::mainPanel("chart")
 #' )
-#' plot_first_on_phones(layout = layout)
+#' generate_plot_first_layout(layout = layout)
 #' }
-plot_first_on_phones <- function(layout) {
+generate_plot_first_layout <- function(layout) {
   htmltools::tagAppendAttributes(layout, class = "plot-first")
 }

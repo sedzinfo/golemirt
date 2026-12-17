@@ -161,24 +161,24 @@ library(golemirt)
 
 # category response curves of a polytomous item
 theta <- seq(-6, 6, by = 0.1)
-plot_category_curves(theta = theta, probs = prob_gpcm(theta = theta, a = 1.5),
+plot_category_curves(theta = theta, probs = compute_prob_gpcm(theta = theta, a = 1.5),
                      title = "Generalized Partial Credit Model")
-plot_category_curves(theta = theta, probs = prob_grm(theta = theta, b = c(-1.5, 0, 1.5)),
+plot_category_curves(theta = theta, probs = compute_prob_grm(theta = theta, b = c(-1.5, 0, 1.5)),
                      title = "Graded Response Model")
 
 # an item that measures mostly the first of two abilities
 grid <- seq(-4, 4, length.out = 50)
 a <- c(2, 0.5)
-plot_mirt_contour(theta1 = grid, theta2 = grid, z = prob_mirt(theta1 = grid, theta2 = grid, a = a),
-                  level = 0.5, arrow = item_vector(a = a))
+plot_mirt_contour(theta1 = grid, theta2 = grid, z = compute_prob_mirt(theta1 = grid, theta2 = grid, a = a),
+                  level = 0.5, arrow = compute_item_vector(a = a))
 
 # Newton-Raphson steps towards the maximum likelihood estimate of ability
-nr <- newton_raphson_rasch(responses = response_pattern(score = 2), iterations = 5)
+nr <- compute_newton_raphson_rasch(responses = generate_response_pattern(score = 2), iterations = 5)
 nr$steps[, c("start", "end")]
 plot_newton_raphson(nr = nr)
 
 # EAP and MAP estimates with 40 quadrature points
-estimate <- eap_map(responses = response_pattern(score = 2), quadrature = 40)
+estimate <- compute_eap_map(responses = generate_response_pattern(score = 2), quadrature = 40)
 c(EAP = estimate$eap, MAP = estimate$map)
 plot_eap_combined(estimate = estimate)
 ```
@@ -187,7 +187,7 @@ An adaptive test runs the same way outside the app:
 
 ```r
 # the IPIP-50 Big Five example under the graded response model
-q <- read_questionnaire(file = example_questionnaires()[3])
+q <- read_questionnaire(file = get_example_questionnaires()[3])
 s <- cat_start(bank = q, scales = "Extraversion", se_threshold = 0.40)
 while (s$stage == "testing") {
   item <- cat_item(s = s)
@@ -219,7 +219,7 @@ so a csv is written straight from a fitted model:
 ```r
 library(mirt)
 fit <- mirt(responses, 1, itemtype = "graded")       # one model per scale
-q <- questionnaire_from_mirt(fit = fit, scale = "Anxiety",
+q <- generate_questionnaire_from_mirt(fit = fit, scale = "Anxiety",
   question = c("I worry a lot", "I feel tense", ...),
   options = c("Never", "Sometimes", "Often", "Always")
 )

@@ -25,7 +25,7 @@ mod_tirt_ui <- function(id) {
     tabsetPanel(
       tabPanel(
         "$$\\phi\\,\\left[\\frac{-\\gamma_l+\\lambda_l\\eta}{\\sqrt{\\psi^2_l}}\\right]$$",
-        plot_first_on_phones(sidebarLayout(
+        generate_plot_first_layout(sidebarLayout(
           sidebarPanel(
             sliderInput(ns("gamma"), label = "$$\\gamma$$", min = -10, max = 10, value = 0, step = 0.1),
             sliderInput(ns("lambda"), label = "$$\\lambda$$", min = -10, max = 10, value = 0.5, step = 0.1),
@@ -37,7 +37,7 @@ mod_tirt_ui <- function(id) {
       ),
       tabPanel(
         "$$\\phi\\,\\left[\\frac{-\\gamma+\\lambda_l\\eta_a-\\lambda_k\\eta_b}{\\sqrt{\\psi^2_i+\\psi^2_k}}\\right]$$",
-        plot_first_on_phones(sidebarLayout(
+        generate_plot_first_layout(sidebarLayout(
           sidebarPanel(
             sliderInput(ns("gamma_pair"), label = "$$\\gamma$$", min = -10, max = 10, value = 0, step = 0.1),
             sliderInput(ns("lambda_i"), label = "$$\\lambda_i$$", min = -10, max = 10, value = 0.5, step = 0.1),
@@ -51,7 +51,7 @@ mod_tirt_ui <- function(id) {
       ),
       tabPanel(
         "$$\\phi\\,\\left(\\alpha+\\left(\\beta_i-\\beta_k\\right)\\eta\\right)$$",
-        plot_first_on_phones(sidebarLayout(
+        generate_plot_first_layout(sidebarLayout(
           sidebarPanel(
             sliderInput(ns("alpha"), label = "$$\\alpha$$", min = -10, max = 10, value = 0, step = 0.1),
             sliderInput(ns("beta_i"), label = "$$\\beta_i$$", min = -10, max = 10, value = 0.5, step = 0.1),
@@ -69,8 +69,8 @@ mod_tirt_ui <- function(id) {
 ##########################################################################################
 #' TIRT module - server
 #'
-#' Plots \code{\link{prob_tirt}()}, \code{\link{prob_tirt_pair}()} and
-#' \code{\link{prob_tirt_intercept}()} on the three sub-tabs, each from
+#' Plots \code{\link{compute_prob_tirt}()}, \code{\link{compute_prob_tirt_pair}()} and
+#' \code{\link{compute_prob_tirt_intercept}()} on the three sub-tabs, each from
 #' \eqn{-\eta}{-eta} to \eqn{\eta}{eta} in steps of 0.1, where \eqn{\eta}{eta}
 #' is the range set on the sub-tab.
 #'
@@ -92,12 +92,12 @@ mod_tirt_server <- function(id) {
   moduleServer(id, function(input, output, session) {
     output$plot_single <- plotly::renderPlotly({
       eta <- seq(-input$range_single, input$range_single, by = 0.1)
-      plot_tirt(eta, prob_tirt(eta, gamma = input$gamma, lambda = input$lambda, psi = input$psi))
+      plot_tirt(eta, compute_prob_tirt(eta, gamma = input$gamma, lambda = input$lambda, psi = input$psi))
     })
 
     output$plot_pair <- plotly::renderPlotly({
       eta <- seq(-input$range_pair, input$range_pair, by = 0.1)
-      plot_tirt(eta, prob_tirt_pair(eta,
+      plot_tirt(eta, compute_prob_tirt_pair(eta,
         gamma = input$gamma_pair, lambda_i = input$lambda_i, lambda_k = input$lambda_k,
         psi_i = input$psi_i, psi_k = input$psi_k
       ))
@@ -105,7 +105,7 @@ mod_tirt_server <- function(id) {
 
     output$plot_intercept <- plotly::renderPlotly({
       eta <- seq(-input$range_intercept, input$range_intercept, by = 0.1)
-      plot_tirt(eta, prob_tirt_intercept(eta, alpha = input$alpha, beta_i = input$beta_i, beta_k = input$beta_k))
+      plot_tirt(eta, compute_prob_tirt_intercept(eta, alpha = input$alpha, beta_i = input$beta_i, beta_k = input$beta_k))
     })
   })
 }

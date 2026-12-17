@@ -11,13 +11,13 @@ plot_loglik_surface(loglik, a = attr(loglik, "a"), b = attr(loglik, "b"))
 and one column for each value of \code{b}.}
 
 \item{a, b}{The grids of discriminations and difficulties of the surface; by
-default those that \code{\link{loglik_surface}()} keeps with it.}
+default those that \code{\link{compute_loglik_surface}()} keeps with it.}
 }
 \value{
 A \code{plotly} object.
 }
 \description{
-Draws a surface from \code{\link{loglik_surface}()} in 3-D, with a red dot
+Draws a surface from \code{\link{compute_loglik_surface}()} in 3-D, with a red dot
 at its highest point: the maximum likelihood estimates of discrimination
 and difficulty.
 }
@@ -25,5 +25,5 @@ and difficulty.
 set.seed(1)
 theta <- seq(-3, 3, length.out = 50)
 responses <- simulate_responses(theta = theta, a = 1, b = -0.5)
-plot_loglik_surface(loglik = loglik_surface(responses = responses, theta = theta))
+plot_loglik_surface(loglik = compute_loglik_surface(responses = responses, theta = theta))
 }

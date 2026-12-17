@@ -31,7 +31,7 @@
 #   nominal  alpha_k = a1 (ak_k - ak_0), c_k = d_k - d_0   -> NRM
 #   rsm      lambda = -c, delta_t = b_t                    -> RSM
 ##########################################################################################
-#' The IRT models
+#' Generate the IRT models
 #'
 #' The six models a questionnaire can use, with the \code{mirt} itemtypes that map to
 #' each one.
@@ -41,8 +41,8 @@
 #' @export
 #'
 #' @examples
-#' irt_models()
-irt_models <- function() {
+#' generate_irt_models()
+generate_irt_models <- function() {
   data.frame(
     model = c("rsm", "pcm", "grm", "mgrm", "dichotomous", "nrm"),
     label = c(
@@ -58,7 +58,7 @@ irt_models <- function() {
 ##########################################################################################
 #' The engine of a model
 #'
-#' @param model One of \code{irt_models()$model}.
+#' @param model One of \code{generate_irt_models()$model}.
 #'
 #' @return A list of functions: \code{pi} (category probabilities), \code{next_item},
 #'   \code{eap} and \code{se}.
@@ -66,11 +66,11 @@ irt_models <- function() {
 #'
 #' @examples
 #' \dontrun{
-#' engine <- engine_of(model = "grm")
+#' engine <- generate_engine(model = "grm")
 #' names(engine)
 #' engine$pi(theta = 0, bank = matrix(c(1.2, -1, 0, 1), nrow = 1))
 #' }
-engine_of <- function(model) {
+generate_engine <- function(model) {
   switch(model,
     rsm = list(pi = compute_pi_rsm, next_item = compute_next_item_rsm, eap = compute_eap_rsm, se = compute_eap_se_rsm),
     pcm = list(pi = compute_pi_pcm, next_item = compute_next_item_pcm, eap = compute_eap_pcm, se = compute_eap_se_pcm),
@@ -97,9 +97,9 @@ engine_of <- function(model) {
 #' @examples
 #' \dontrun{
 #' d <- data.frame(b10 = 1, b2 = 2, b1 = 3, other = 4)
-#' numbered_cols(d = d, prefix = "b") # "b1" "b2" "b10", not "b1" "b10" "b2"
+#' generate_numbered_cols(d = d, prefix = "b") # "b1" "b2" "b10", not "b1" "b10" "b2"
 #' }
-numbered_cols <- function(d, prefix) {
+generate_numbered_cols <- function(d, prefix) {
   cols <- grep(paste0("^", prefix, "[0-9]+$"), names(d), value = TRUE)
   cols[order(as.integer(sub(prefix, "", cols, fixed = TRUE)))]
 }
@@ -109,10 +109,10 @@ numbered_cols <- function(d, prefix) {
 #' @examples
 #' \dontrun{
 #' d <- data.frame(b1 = c(-1, 0.5), b2 = c(NA, 1.5))
-#' row_values(d = d, i = 1, cols = c("b1", "b2")) # the missing b2 is dropped
-#' row_values(d = d, i = 2, cols = character(0))
+#' compute_row_values(d = d, i = 1, cols = c("b1", "b2")) # the missing b2 is dropped
+#' compute_row_values(d = d, i = 2, cols = character(0))
 #' }
-row_values <- function(d, i, cols) {
+compute_row_values <- function(d, i, cols) {
   if (!length(cols)) {
     return(numeric(0))
   }
@@ -125,11 +125,11 @@ row_values <- function(d, i, cols) {
 #' @examples
 #' \dontrun{
 #' d <- data.frame(a1 = c(1.2, NA))
-#' row_value(d = d, i = 1, col = "a1")
-#' row_value(d = d, i = 2, col = "a1", default = 1)
-#' row_value(d = d, i = 1, col = "g", default = 0) # no such column
+#' compute_row_value(d = d, i = 1, col = "a1")
+#' compute_row_value(d = d, i = 2, col = "a1", default = 1)
+#' compute_row_value(d = d, i = 1, col = "g", default = 0) # no such column
 #' }
-row_value <- function(d, i, col, default = NA_real_) {
+compute_row_value <- function(d, i, col, default = NA_real_) {
   if (is.null(d[[col]])) {
     return(default)
   }
@@ -150,38 +150,38 @@ row_value <- function(d, i, col, default = NA_real_) {
 #' @examples
 #' \dontrun{
 #' d <- data.frame(itemtype = "graded", a1 = 1.5, d1 = 1, d2 = -1)
-#' item_to_engine(d = d, i = 1)
+#' generate_item_engine(d = d, i = 1)
 #' }
-item_to_engine <- function(d, i) {
+generate_item_engine <- function(d, i) {
   # mirt calls grsm items after the first one "grsmIRT"
   type <- sub("irt$", "", tolower(trimws(d$itemtype[i])))
-  a1 <- row_value(d, i, "a1")
+  a1 <- compute_row_value(d, i, "a1")
   need <- function(x, what) {
     if (!length(x) || anyNA(x)) stop(sprintf("row %d (%s): missing %s", i + 1, d$itemtype[i], what), call. = FALSE)
     x
   }
-  if (type == "rasch" && !length(row_values(d, i, numbered_cols(d, "d")))) type <- "rasch2"
+  if (type == "rasch" && !length(compute_row_values(d, i, generate_numbered_cols(d, "d")))) type <- "rasch2"
   switch(type,
     rsm = {
-      b <- need(row_values(d, i, numbered_cols(d, "b")), "b1, b2, ...")
-      list(model = "rsm", par = c(-row_value(d, i, "c", 0), b), n_cat = length(b) + 1L)
+      b <- need(compute_row_values(d, i, generate_numbered_cols(d, "b")), "b1, b2, ...")
+      list(model = "rsm", par = c(-compute_row_value(d, i, "c", 0), b), n_cat = length(b) + 1L)
     },
     grsm = {
-      b <- need(row_values(d, i, numbered_cols(d, "b")), "b1, b2, ...")
-      list(model = "mgrm", par = c(need(a1, "a1"), -row_value(d, i, "c", 0), b), n_cat = length(b) + 1L)
+      b <- need(compute_row_values(d, i, generate_numbered_cols(d, "b")), "b1, b2, ...")
+      list(model = "mgrm", par = c(need(a1, "a1"), -compute_row_value(d, i, "c", 0), b), n_cat = length(b) + 1L)
     },
     graded = {
-      dk <- need(row_values(d, i, numbered_cols(d, "d")), "d1, d2, ...")
+      dk <- need(compute_row_values(d, i, generate_numbered_cols(d, "d")), "d1, d2, ...")
       if (!is.finite(a1) || a1 <= 0) stop(sprintf("row %d: a1 must be a positive number for graded items", i + 1), call. = FALSE)
       list(model = "grm", par = c(a1, -dk / a1), n_cat = length(dk) + 1L)
     },
     rasch = {
-      dd <- need(row_values(d, i, numbered_cols(d, "d")), "d0, d1, ...")
+      dd <- need(compute_row_values(d, i, generate_numbered_cols(d, "d")), "d0, d1, ...")
       list(model = "pcm", par = dd[-length(dd)] - dd[-1], n_cat = length(dd))
     },
     nominal = {
-      ak <- need(row_values(d, i, numbered_cols(d, "ak")), "ak0, ak1, ...")
-      dd <- need(row_values(d, i, numbered_cols(d, "d")), "d0, d1, ...")
+      ak <- need(compute_row_values(d, i, generate_numbered_cols(d, "ak")), "ak0, ak1, ...")
+      dd <- need(compute_row_values(d, i, generate_numbered_cols(d, "d")), "d0, d1, ...")
       if (length(ak) != length(dd)) stop(sprintf("row %d: as many ak as d columns are needed", i + 1), call. = FALSE)
       alpha <- need(a1, "a1") * (ak - ak[1])
       cc <- dd - dd[1]
@@ -191,10 +191,10 @@ item_to_engine <- function(d, i) {
     `2pl` = ,
     `3pl` = ,
     `4pl` = {
-      dd <- need(row_value(d, i, "d"), "d")
+      dd <- need(compute_row_value(d, i, "d"), "d")
       a <- if (type == "rasch2") 1 else need(a1, "a1")
       if (a <= 0) stop(sprintf("row %d: a1 must be positive", i + 1), call. = FALSE)
-      list(model = "dichotomous", par = c(a, -dd / a, row_value(d, i, "g", 0), row_value(d, i, "u", 1)), n_cat = 2L)
+      list(model = "dichotomous", par = c(a, -dd / a, compute_row_value(d, i, "g", 0), compute_row_value(d, i, "u", 1)), n_cat = 2L)
     },
     stop(sprintf(
       "row %d: itemtype '%s' is not supported; use rsm, Rasch, graded, grsm, 2PL, 3PL, 4PL or nominal",
@@ -208,9 +208,9 @@ item_to_engine <- function(d, i) {
 #' Read a questionnaire
 #'
 #' Reads a questionnaire from a csv file, one row per item, for any of the six IRT
-#' models of \code{\link{irt_models}}: the items, their answer options and the
+#' models of \code{\link{generate_irt_models}}: the items, their answer options and the
 #' coefficients of the item response model fitted with \code{mirt}, in \code{mirt}'s
-#' own column names (see \code{\link{questionnaire_from_mirt}}, which writes such a
+#' own column names (see \code{\link{generate_questionnaire_from_mirt}}, which writes such a
 #' table from a fitted model). The coefficients are converted to the parameters of the
 #' engine of the model. It stops with a message naming the row and the problem, so that
 #' a test does not start on a broken file.
@@ -239,7 +239,7 @@ item_to_engine <- function(d, i) {
 #' @export
 #'
 #' @examples
-#' q <- read_questionnaire(file = example_questionnaires()[5]) # SAT12, 3PL
+#' q <- read_questionnaire(file = get_example_questionnaires()[5]) # SAT12, 3PL
 #' table(q$scale, q$model)
 #' q$options[[1]]
 read_questionnaire <- function(file) {
@@ -252,7 +252,7 @@ read_questionnaire <- function(file) {
   d$scale <- trimws(as.character(d$scale))
   if (any(is.na(d$scale) | d$scale == "")) fail("every item needs a scale")
 
-  conv <- tryCatch(lapply(seq_len(nrow(d)), function(i) item_to_engine(d, i)), error = function(e) fail(conditionMessage(e)))
+  conv <- tryCatch(lapply(seq_len(nrow(d)), function(i) generate_item_engine(d, i)), error = function(e) fail(conditionMessage(e)))
   model <- vapply(conv, `[[`, "", "model")
   n_cat <- vapply(conv, `[[`, 0L, "n_cat")
   not_finite <- which(!vapply(conv, function(x) all(is.finite(x$par)), TRUE))
@@ -261,7 +261,7 @@ read_questionnaire <- function(file) {
   if (any(mixed)) fail("one model per scale, but these scales mix models: ", paste(names(mixed)[mixed], collapse = ", "))
 
   # answer options: option1, option2, ... in scoring order; numbered when absent
-  opt_cols <- numbered_cols(d, "option")
+  opt_cols <- generate_numbered_cols(d, "option")
   options <- lapply(seq_len(nrow(d)), function(i) {
     o <- if (length(opt_cols)) trimws(as.character(unlist(d[i, opt_cols]))) else character(0)
     o <- o[!is.na(o) & o != ""]
@@ -288,8 +288,8 @@ read_questionnaire <- function(file) {
     }
   }
 
-  prior_mean <- vapply(seq_len(nrow(d)), function(i) row_value(d, i, "prior_mean", 0), 0)
-  prior_sd <- vapply(seq_len(nrow(d)), function(i) row_value(d, i, "prior_sd", 1), 0)
+  prior_mean <- vapply(seq_len(nrow(d)), function(i) compute_row_value(d, i, "prior_mean", 0), 0)
+  prior_sd <- vapply(seq_len(nrow(d)), function(i) compute_row_value(d, i, "prior_sd", 1), 0)
   if (!all(is.finite(prior_mean)) || !all(is.finite(prior_sd)) || any(prior_sd <= 0 | prior_sd > 100)) {
     fail("prior_mean must be a number, and prior_sd a number above 0 and at most 100")
   }
@@ -323,7 +323,7 @@ read_questionnaire <- function(file) {
 ##########################################################################################
 #
 ##########################################################################################
-#' A questionnaire table from a mirt model
+#' Generate a questionnaire table from a mirt model
 #'
 #' Turns a unidimensional model fitted with \code{mirt} into the rows of a
 #' questionnaire csv (see \code{\link{read_questionnaire}}): the coefficients of each
@@ -356,14 +356,14 @@ read_questionnaire <- function(file) {
 #' @examples
 #' \dontrun{
 #' fit <- mirt::mirt(responses, 1, itemtype = "graded")
-#' q <- questionnaire_from_mirt(
+#' q <- generate_questionnaire_from_mirt(
 #'   fit = fit, scale = "Anxiety",
 #'   question = c("I worry a lot", "I feel tense"),
 #'   options = c("Never", "Sometimes", "Often", "Always")
 #' )
 #' write_questionnaire(x = q, file = "anxiety.csv")
 #' }
-questionnaire_from_mirt <- function(fit, scale, question = NULL, options = NULL, key = NULL, reverse = FALSE, stem = NA, public = TRUE) {
+generate_questionnaire_from_mirt <- function(fit, scale, question = NULL, options = NULL, key = NULL, reverse = FALSE, stem = NA, public = TRUE) {
   if (!requireNamespace("mirt", quietly = TRUE)) stop("mirt is required", call. = FALSE)
   if (mirt::extract.mirt(fit, "nfact") != 1) stop("the model must be unidimensional (one factor)", call. = FALSE)
   co <- mirt::coef(fit, simplify = TRUE)
@@ -399,7 +399,7 @@ questionnaire_from_mirt <- function(fit, scale, question = NULL, options = NULL,
 ##########################################################################################
 #' Save a questionnaire table
 #'
-#' Writes a questionnaire table (\code{\link{questionnaire_from_mirt}}) as a UTF-8 csv
+#' Writes a questionnaire table (\code{\link{generate_questionnaire_from_mirt}}) as a UTF-8 csv
 #' that \code{\link{read_questionnaire}} and the app read. When the scales have
 #' different models, the columns are the union of theirs and empty where a model has
 #' none.
@@ -444,8 +444,8 @@ validate_questionnaire_against_mirt <- function(bank_scale, fit, thetas = seq(-4
   if (!requireNamespace("mirt", quietly = TRUE)) stop("mirt is required to validate", call. = FALSE)
   names_fit <- mirt::extract.mirt(fit, "itemnames")
   if (!all(bank_scale$item %in% names_fit)) stop("items not in the model: ", paste(setdiff(bank_scale$item, names_fit), collapse = ", "), call. = FALSE)
-  e <- engine_of(bank_scale$model[1])
-  mat <- bank_matrix(bank_scale)
+  e <- generate_engine(bank_scale$model[1])
+  mat <- compute_bank_matrix(bank_scale)
   max_diff <- 0
   for (j in seq_len(nrow(mat))) {
     mirt_p <- mirt::probtrace(mirt::extract.item(fit, bank_scale$item[j]), thetas)
@@ -463,10 +463,10 @@ validate_questionnaire_against_mirt <- function(bank_scale, fit, thetas = seq(-4
 ##########################################################################################
 # EXAMPLES
 ##########################################################################################
-#' The example questionnaires
+#' Get the example questionnaires
 #'
 #' The questionnaires that come with the app, one for each IRT model, made with
-#' \code{\link{questionnaire_from_mirt}} (see \code{data-raw/examples.R}). The four
+#' \code{\link{generate_questionnaire_from_mirt}} (see \code{data-raw/examples.R}). The four
 #' ordered polytomous models use the 50 IPIP Big-Five statements fitted to the
 #' responses of 19,718 people (Open-Source Psychometrics Project); the dichotomous and
 #' nominal models use the 32 multiple-choice items of the SAT12 science test of
@@ -479,8 +479,8 @@ validate_questionnaire_against_mirt <- function(bank_scale, fit, thetas = seq(-4
 #' @export
 #'
 #' @examples
-#' example_questionnaires()
-example_questionnaires <- function() {
+#' get_example_questionnaires()
+get_example_questionnaires <- function() {
   files <- c(
     "IPIP-50 Big Five \u00b7 RSM" = "ipip50_rsm.csv",
     "IPIP-50 Big Five \u00b7 PCM" = "ipip50_pcm.csv",
@@ -504,11 +504,11 @@ example_questionnaires <- function() {
 #'
 #' @examples
 #' \dontrun{
-#' bank <- read_questionnaire(file = example_questionnaires()[3])
-#' bank_matrix(d = bank[bank$scale == "Extraversion", ])
+#' bank <- read_questionnaire(file = get_example_questionnaires()[3])
+#' compute_bank_matrix(d = bank[bank$scale == "Extraversion", ])
 #' }
-bank_matrix <- function(d) {
-  m <- as.matrix(d[, numbered_cols(d, "par"), drop = FALSE])
+compute_bank_matrix <- function(d) {
+  m <- as.matrix(d[, generate_numbered_cols(d, "par"), drop = FALSE])
   m[, colSums(!is.na(m)) > 0, drop = FALSE]
 }
 ##########################################################################################

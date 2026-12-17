@@ -21,7 +21,7 @@
 mod_grm_ui <- function(id) {
   ns <- NS(id)
   tagList(
-    plot_first_on_phones(sidebarLayout(
+    generate_plot_first_layout(sidebarLayout(
       sidebarPanel(
         selectInput(ns("D"), label = "Scaling Constant", choices = list("1" = 1, "1.702" = 2), selected = 1),
         sliderInput(ns("a"), label = "Discrimination", min = 0, max = 10, value = 1.5, step = 0.1),
@@ -39,7 +39,7 @@ mod_grm_ui <- function(id) {
 ##########################################################################################
 #' GRM module - server
 #'
-#' Plots the category response curves of \code{\link{prob_grm}()}.
+#' Plots the category response curves of \code{\link{compute_prob_grm}()}.
 #'
 #' @param id Character. Module namespace id, must match the id used in
 #'   \code{\link{mod_grm_ui}()}.
@@ -62,7 +62,7 @@ mod_grm_server <- function(id) {
     output$plot <- plotly::renderPlotly({
       b <- c(input$b1, input$b2, input$b3, input$b4)
       plot_category_curves(
-        theta, prob_grm(theta, a = input$a, b = b, D = scaling_constant(input$D)),
+        theta, compute_prob_grm(theta, a = input$a, b = b, D = compute_scaling_constant(input$D)),
         "Graded Response Model"
       )
     })

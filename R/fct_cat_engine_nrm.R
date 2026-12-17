@@ -362,14 +362,14 @@ compute_eap_nrm <- function(bank, x, D = 1, priorPar = c(0, 1), lower = -4, uppe
   g <- function(s) {
     res <- NULL
     for (i in 1:length(s)) {
-      res[i] <- s[i] * density_function(s[i], priorPar[1], priorPar[2]) * compute_likelihood_nrm(s[i], bank, x, D = D)
+      res[i] <- s[i] * compute_normal_density(s[i], priorPar[1], priorPar[2]) * compute_likelihood_nrm(s[i], bank, x, D = D)
     }
     return(res)
   }
   h <- function(s) {
     res <- NULL
     for (i in 1:length(s)) {
-      res[i] <- density_function(s[i], priorPar[1], priorPar[2]) * compute_likelihood_nrm(s[i], bank, x, D = D)
+      res[i] <- compute_normal_density(s[i], priorPar[1], priorPar[2]) * compute_likelihood_nrm(s[i], bank, x, D = D)
     }
     return(res)
   }
@@ -421,14 +421,14 @@ compute_eap_se_nrm <- function(theta, bank, x, D = 1, priorPar = c(0, 1), lower 
   g <- function(X) {
     res <- NULL
     for (i in 1:length(X)) {
-      res[i] <- (X[i] - theta)^2 * density_function(X[i], priorPar[1], priorPar[2]) * compute_likelihood_nrm(X[i], bank, x, D = D)
+      res[i] <- (X[i] - theta)^2 * compute_normal_density(X[i], priorPar[1], priorPar[2]) * compute_likelihood_nrm(X[i], bank, x, D = D)
     }
     return(res)
   }
   h <- function(X) {
     res <- NULL
     for (i in 1:length(X)) {
-      res[i] <- density_function(X[i], priorPar[1], priorPar[2]) * compute_likelihood_nrm(X[i], bank, x, D = D)
+      res[i] <- compute_normal_density(X[i], priorPar[1], priorPar[2]) * compute_likelihood_nrm(X[i], bank, x, D = D)
     }
     return(res)
   }

@@ -32,15 +32,15 @@ with the Greek letter theta, as theta1 and theta2.}
 A \code{plotly} object.
 }
 \description{
-Draws a matrix from \code{\link{prob_mirt}()} or \code{\link{info_mirt}()}
+Draws a matrix from \code{\link{compute_prob_mirt}()} or \code{\link{compute_info_mirt}()}
 as an interactive 3-D surface, colored from purple (low) to yellow (high),
 that can be rotated and zoomed with the mouse.
 }
 \examples{
 theta <- seq(-4, 4, length.out = 50)
-plot_mirt_surface(theta1 = theta, theta2 = theta, z = prob_mirt(theta1 = theta, theta2 = theta))
+plot_mirt_surface(theta1 = theta, theta2 = theta, z = compute_prob_mirt(theta1 = theta, theta2 = theta))
 plot_mirt_surface(
-  theta1 = theta, theta2 = theta, z = info_mirt(theta1 = theta, theta2 = theta),
+  theta1 = theta, theta2 = theta, z = compute_info_mirt(theta1 = theta, theta2 = theta),
   zlab = "Information", zrange = NULL, eye = list(x = -1.5, y = 1.5, z = 1.5)
 )
 }

@@ -20,7 +20,7 @@
 mod_gpcm_ui <- function(id) {
   ns <- NS(id)
   tagList(
-    plot_first_on_phones(sidebarLayout(
+    generate_plot_first_layout(sidebarLayout(
       sidebarPanel(
         selectInput(ns("D"), label = "Scaling Constant", choices = list("1" = 1, "1.702" = 2), selected = 1),
         sliderInput(ns("a"), label = "Discrimination", min = -10, max = 10, value = 1, step = 0.5),
@@ -38,7 +38,7 @@ mod_gpcm_ui <- function(id) {
 ##########################################################################################
 #' PCM-GPCM module - server
 #'
-#' Plots the category response curves of \code{\link{prob_gpcm}()}, titled
+#' Plots the category response curves of \code{\link{compute_prob_gpcm}()}, titled
 #' Partial Credit Model when the discrimination is 1 and Generalized Partial
 #' Credit Model otherwise. A discrimination of 0 is rejected with a message in
 #' place of the plot.
@@ -65,7 +65,7 @@ mod_gpcm_server <- function(id) {
       validate(need(input$a != 0, "Why would you have an item with 0(zero) discrimination!"))
       steps <- c(input$step1, input$step2, input$step3, input$step4)
       title <- if (input$a == 1) "Partial Credit Model (Masters,1982)" else "Generalized Partial Credit Model (Muraki,1992)"
-      plot_category_curves(theta, prob_gpcm(theta, a = input$a, steps = steps, D = scaling_constant(input$D)),
+      plot_category_curves(theta, compute_prob_gpcm(theta, a = input$a, steps = steps, D = compute_scaling_constant(input$D)),
         title,
         ylab = "P(x)"
       )

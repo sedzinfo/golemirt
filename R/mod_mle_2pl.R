@@ -19,7 +19,7 @@
 mod_mle_2pl_ui <- function(id) {
   ns <- NS(id)
   tagList(
-    plot_first_on_phones(sidebarLayout(
+    generate_plot_first_layout(sidebarLayout(
       sidebarPanel(
         width = 3,
         sliderInput(ns("a"), label = "Discrimination", min = -3, max = 3, value = 1, step = 0.1),
@@ -63,7 +63,7 @@ mod_mle_2pl_server <- function(id) {
     grid <- seq(-3, 3, by = 0.1)
     surface <- reactive({
       responses <- simulate_responses(theta, a = input$a, b = input$b)
-      loglik_surface(responses, theta, a = grid, b = grid)
+      compute_loglik_surface(responses, theta, a = grid, b = grid)
     })
 
     output$plot <- plotly::renderPlotly(plot_loglik_surface(surface()))

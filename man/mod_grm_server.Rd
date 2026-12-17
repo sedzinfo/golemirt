@@ -14,7 +14,7 @@ mod_grm_server(id)
 None. Called for its side effect of registering the module server.
 }
 \description{
-Plots the category response curves of \code{\link{prob_grm}()}.
+Plots the category response curves of \code{\link{compute_prob_grm}()}.
 }
 \examples{
 \dontrun{

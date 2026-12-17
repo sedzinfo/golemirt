@@ -102,7 +102,7 @@ test_that("the EAP-MAP module draws its five plots", {
 
 test_that("CAT: an example questionnaire, only the chosen scales, with the chosen threshold", {
   testServer(mod_cat_server, {
-    session$setInputs(source = names(example_questionnaires())[3]) # GRM
+    session$setInputs(source = names(get_example_questionnaires())[3]) # GRM
     session$flushReact()
     expect_equal(unique(loaded()$bank$model), "grm")
     session$setInputs(scales_include = c("Neuroticism", "Openness"), se_threshold = 0.5, start = 1)
@@ -135,7 +135,7 @@ test_that("CAT: the SAT12 examples show the options and the key", {
 
 test_that("CAT: public questions are not highlighted", {
   testServer(mod_cat_server, {
-    session$setInputs(source = names(example_questionnaires())[1])
+    session$setInputs(source = names(get_example_questionnaires())[1])
     session$flushReact()
     session$setInputs(scales_include = "Openness", se_threshold = 0.5, start = 1)
     expect_false(grepl("<mark", as.character(output$question_ui$html), fixed = TRUE))
@@ -147,7 +147,7 @@ test_that("CAT: an uploaded csv, and a broken one", {
     session$setInputs(source = "upload")
     session$flushReact()
     expect_null(loaded()$bank)
-    f <- example_questionnaires()[["SAT12 Science \u00b7 NRM"]]
+    f <- get_example_questionnaires()[["SAT12 Science \u00b7 NRM"]]
     session$setInputs(upload = list(datapath = f, name = "mine.csv"))
     expect_equal(unique(loaded()$bank$model), "nrm")
     bad <- tempfile(fileext = ".csv")

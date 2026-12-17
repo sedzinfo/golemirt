@@ -1,6 +1,6 @@
 ##########################################################################################
 # The example questionnaires of the CAT tab, one per IRT model (inst/extdata/examples/).
-# Each one is a model fitted with mirt and written with questionnaire_from_mirt(), the
+# Each one is a model fitted with mirt and written with generate_questionnaire_from_mirt(), the
 # same way a user makes their own csv; every scale is checked against mirt::probtrace.
 #   IPIP-50 Big Five (rwf::df_ocean, 19,718 people): rsm, Rasch (PCM), graded, grsm (MGRM)
 #   SAT12 science test (mirt::SAT12, 600 students):  3PL (scored with the key), nominal
@@ -43,7 +43,7 @@ ipip_fits <- function(itemtype) {
     d <- x[, it$itemo]
     d[, it$reverse] <- 6 - d[, it$reverse] # reverse-keyed items scored the other way
     fit <- mirt(d, 1, itemtype = itemtype, verbose = FALSE, SE = FALSE, technical = list(NCYCLES = 20000))
-    rows <- questionnaire_from_mirt(fit, trait,
+    rows <- generate_questionnaire_from_mirt(fit, trait,
       question = it$text, options = likert, reverse = it$reverse, stem = stem
     )
     check(rows, fit)
@@ -67,7 +67,7 @@ sat_stem <- "The texts of the SAT12 questions are not public: choose one of the 
 
 message("3PL")
 fit <- mirt(key2binary(sat, key), 1, itemtype = "3PL", verbose = FALSE, SE = FALSE, technical = list(NCYCLES = 20000))
-rows <- questionnaire_from_mirt(fit, "Science (SAT12)", question = sat_question, options = sat_options, key = key, stem = sat_stem, public = FALSE)
+rows <- generate_questionnaire_from_mirt(fit, "Science (SAT12)", question = sat_question, options = sat_options, key = key, stem = sat_stem, public = FALSE)
 write_questionnaire(check(rows, fit), file.path(out_dir, "sat12_3pl.csv"))
 
 message("nominal")
@@ -84,5 +84,5 @@ if (cor(fscores(fit, method = "EAP")[, 1], number_correct) < 0) {
   fit <- mirt(sat, 1, itemtype = "nominal", pars = values, TOL = NaN, verbose = FALSE, SE = FALSE)
 }
 message(sprintf("  theta and number correct: r = %.3f", cor(fscores(fit, method = "EAP")[, 1], number_correct)))
-rows <- questionnaire_from_mirt(fit, "Science (SAT12)", question = sat_question, options = sat_options, key = key, stem = sat_stem, public = FALSE)
+rows <- generate_questionnaire_from_mirt(fit, "Science (SAT12)", question = sat_question, options = sat_options, key = key, stem = sat_stem, public = FALSE)
 write_questionnaire(check(rows, fit), file.path(out_dir, "sat12_nrm.csv"))

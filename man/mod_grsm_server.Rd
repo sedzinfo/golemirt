@@ -14,7 +14,7 @@ mod_grsm_server(id)
 None. Called for its side effect of registering the module server.
 }
 \description{
-Plots the category response curves of \code{\link{prob_grsm}()}, titled
+Plots the category response curves of \code{\link{compute_prob_grsm}()}, titled
 Rating Scale Model when the discrimination is 1 and Generalized Rating Scale
 Model otherwise. A discrimination of 0 is rejected with a message in place
 of the plot.

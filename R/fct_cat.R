@@ -7,7 +7,7 @@
 #'
 #' Starts a computerized adaptive test (CAT) over the chosen scales of an item bank,
 #' one scale at a time, in the order given. Each scale is tested with the engine of its
-#' IRT model (any of \code{\link{irt_models}}): each next item is the most informative
+#' IRT model (any of \code{\link{generate_irt_models}}): each next item is the most informative
 #' one left at the current estimate (maximum Fisher information); after each answer the
 #' ability is estimated again by EAP, with the normal prior of the scale, over a grid
 #' of \eqn{\pm 6} prior standard deviations. A scale stops when the
@@ -30,7 +30,7 @@
 #' @export
 #'
 #' @examples
-#' q <- read_questionnaire(file = example_questionnaires()[3]) # IPIP-50, graded response model
+#' q <- read_questionnaire(file = get_example_questionnaires()[3]) # IPIP-50, graded response model
 #' s <- cat_start(bank = q, scales = "Extraversion", se_threshold = 0.45)
 #' while (s$stage == "testing") s <- cat_answer(s = s, answer = 4) # always "Moderately accurate"
 #' cat_results(s = s)
@@ -75,7 +75,7 @@ cat_start <- function(bank, scales = unique(bank$scale), se_threshold = 0.45) {
 #'
 #' @examples
 #' \dontrun{
-#' bank <- read_questionnaire(file = example_questionnaires()[3])
+#' bank <- read_questionnaire(file = get_example_questionnaires()[3])
 #' s <- list(
 #'   bank = bank, scales = "Extraversion",
 #'   progress = data.frame(scale = "Extraversion", status = "pending", stringsAsFactors = FALSE)
@@ -89,8 +89,8 @@ cat_start_scale <- function(s, idx) {
   s$idx <- idx
   s$scale_meta <- d
   s$model <- d$model[1]
-  s$engine <- engine_of(s$model)
-  s$scale_matrix <- bank_matrix(d)
+  s$engine <- generate_engine(s$model)
+  s$scale_matrix <- compute_bank_matrix(d)
   s$prior <- c(d$prior_mean[1], d$prior_sd[1])
   s$administered <- integer(0)
   s$responses <- integer(0)
@@ -115,7 +115,7 @@ cat_start_scale <- function(s, idx) {
 #' @export
 #'
 #' @examples
-#' q <- read_questionnaire(file = example_questionnaires()[5]) # SAT12, 3PL
+#' q <- read_questionnaire(file = get_example_questionnaires()[5]) # SAT12, 3PL
 #' cat_item(s = cat_start(bank = q))
 cat_item <- function(s) {
   if (s$stage != "testing") {
@@ -149,7 +149,7 @@ cat_item <- function(s) {
 #' @export
 #'
 #' @examples
-#' q <- read_questionnaire(file = example_questionnaires()[3])
+#' q <- read_questionnaire(file = get_example_questionnaires()[3])
 #' s <- cat_start(bank = q, scales = "Openness")
 #' s <- cat_answer(s = s, answer = 5)
 #' s$progress
@@ -221,7 +221,7 @@ cat_answer <- function(s, answer) {
 #' @export
 #'
 #' @examples
-#' q <- read_questionnaire(file = example_questionnaires()[3])
+#' q <- read_questionnaire(file = get_example_questionnaires()[3])
 #' s <- cat_start(bank = q, scales = c("Openness", "Neuroticism"))
 #' while (s$stage == "testing") s <- cat_answer(s = s, answer = 2)
 #' cat_results(s = s)

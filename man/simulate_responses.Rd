@@ -21,7 +21,7 @@ An integer vector of ones (correct) and zeros (incorrect), one for
 }
 \description{
 Draws one response of each person to an item, correct with the probability
-given by \code{\link{prob_4pl}()} (with \eqn{D = 1} and \eqn{d = 1}).
+given by \code{\link{compute_prob_4pl}()} (with \eqn{D = 1} and \eqn{d = 1}).
 }
 \examples{
 set.seed(1)

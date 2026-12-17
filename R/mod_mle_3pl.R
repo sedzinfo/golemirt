@@ -19,7 +19,7 @@
 mod_mle_3pl_ui <- function(id) {
   ns <- NS(id)
   tagList(
-    plot_first_on_phones(sidebarLayout(
+    generate_plot_first_layout(sidebarLayout(
       sidebarPanel(
         width = 3,
         sliderInput(ns("c"), label = "Lower Asymptote", min = 0.05, max = 0.6, value = 0.4, step = 0.05),
@@ -65,7 +65,7 @@ mod_mle_3pl_server <- function(id) {
     guesses <- seq(0.05, 0.6, by = 0.05)
     surfaces <- reactive({
       responses <- simulate_responses(theta, a = input$a, b = input$b, c = input$c)
-      lapply(guesses, function(guess) loglik_surface(responses, theta, a = grid, b = grid, c = guess))
+      lapply(guesses, function(guess) compute_loglik_surface(responses, theta, a = grid, b = grid, c = guess))
     })
 
     output$plot <- plotly::renderPlotly(plot_loglik_surfaces(surfaces(), guesses))

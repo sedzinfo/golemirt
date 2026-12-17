@@ -15,16 +15,16 @@ write_questionnaire(x, file)
 \code{file}, invisibly. It stops if the file would not read back.
 }
 \description{
-Writes a questionnaire table (\code{\link{questionnaire_from_mirt}}) as a UTF-8 csv
+Writes a questionnaire table (\code{\link{generate_questionnaire_from_mirt}}) as a UTF-8 csv
 that \code{\link{read_questionnaire}} and the app read. When the scales have
 different models, the columns are the union of theirs and empty where a model has
 none.
 }
 \seealso{
 Other questionnaire:
-\code{\link[=example_questionnaires]{example_questionnaires()}},
-\code{\link[=irt_models]{irt_models()}},
-\code{\link[=questionnaire_from_mirt]{questionnaire_from_mirt()}},
+\code{\link[=generate_irt_models]{generate_irt_models()}},
+\code{\link[=generate_questionnaire_from_mirt]{generate_questionnaire_from_mirt()}},
+\code{\link[=get_example_questionnaires]{get_example_questionnaires()}},
 \code{\link[=read_questionnaire]{read_questionnaire()}},
 \code{\link[=validate_questionnaire_against_mirt]{validate_questionnaire_against_mirt()}}
 }

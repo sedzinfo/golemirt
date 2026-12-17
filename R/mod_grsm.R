@@ -20,7 +20,7 @@
 mod_grsm_ui <- function(id) {
   ns <- NS(id)
   tagList(
-    plot_first_on_phones(sidebarLayout(
+    generate_plot_first_layout(sidebarLayout(
       sidebarPanel(
         selectInput(ns("D"), label = "Scaling Constant", choices = list("1" = 1, "1.702" = 2), selected = 1),
         sliderInput(ns("a"), label = "Discrimination", min = -10, max = 10, value = 1, step = 0.1),
@@ -39,7 +39,7 @@ mod_grsm_ui <- function(id) {
 ##########################################################################################
 #' RSM-GRSM module - server
 #'
-#' Plots the category response curves of \code{\link{prob_grsm}()}, titled
+#' Plots the category response curves of \code{\link{compute_prob_grsm}()}, titled
 #' Rating Scale Model when the discrimination is 1 and Generalized Rating Scale
 #' Model otherwise. A discrimination of 0 is rejected with a message in place
 #' of the plot.
@@ -68,7 +68,7 @@ mod_grsm_server <- function(id) {
       title <- if (input$a == 1) "Rating Scale Model (Andrich,1978)" else "Generalized Rating Scale Model (Muraki,1990)"
       plot_category_curves(
         theta,
-        prob_grsm(theta, a = input$a, b = input$b, thresholds = thresholds, D = scaling_constant(input$D)),
+        compute_prob_grsm(theta, a = input$a, b = input$b, thresholds = thresholds, D = compute_scaling_constant(input$D)),
         title
       )
     })

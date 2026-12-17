@@ -43,7 +43,7 @@
   }
 }
 
-/* Tabs with sliders and one chart (class plot-first, see plot_first_on_phones()): where Bootstrap
+/* Tabs with sliders and one chart (class plot-first, see generate_plot_first_layout()): where Bootstrap
    stacks the sidebar above the chart (below 576px), the chart comes first and stays at the top of
    the screen while the sliders scroll under it, so that a slider's effect is seen as it moves. */
 @media (max-width: 575.98px) {

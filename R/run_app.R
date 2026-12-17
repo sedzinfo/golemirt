@@ -54,7 +54,7 @@
 #' The app has twelve tabs, described in the sections below: Rasch-4PL, PCM-GPCM, GRM,
 #' RSM-GRSM, NRM, TIRT and MIRT Dichotomous in the Models menu, MLE Rasch, MLE 2PL, MLE 3PL
 #' and EAP-MAP Rasch in the Estimation menu, and CAT. The models and estimation methods are also
-#' available as functions, such as \code{\link{prob_gpcm}()} and \code{\link{eap_map}()}, and
+#' available as functions, such as \code{\link{compute_prob_gpcm}()} and \code{\link{compute_eap_map}()}, and
 #' each plot of the app as a \code{plot_*()} function, such as
 #' \code{\link{plot_category_curves}()}.
 #' @section Rasch-4PL:

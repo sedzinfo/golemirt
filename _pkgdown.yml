@@ -53,37 +53,37 @@ reference:
   - title: "Models"
     desc: "Response functions of the models in the Models menu"
     contents:
-      - prob_4pl
-      - prob_gpcm
-      - prob_grsm
-      - prob_grm
-      - prob_nrm
-      - prob_tirt
-      - prob_mirt
-      - info_mirt
-      - item_vector
+      - compute_prob_4pl
+      - compute_prob_gpcm
+      - compute_prob_grsm
+      - compute_prob_grm
+      - compute_prob_nrm
+      - compute_prob_tirt
+      - compute_prob_mirt
+      - compute_info_mirt
+      - compute_item_vector
 
   - title: "Estimation"
     desc: "The estimation methods of the Estimation menu"
     contents:
-      - response_pattern
+      - generate_response_pattern
       - simulate_responses
-      - loglik_surface
-      - surface_maximum
-      - loglik_rasch
-      - newton_raphson_rasch
-      - prior_weights
-      - eap_map
+      - compute_loglik_surface
+      - compute_surface_maximum
+      - compute_loglik_rasch
+      - compute_newton_raphson_rasch
+      - compute_prior_weights
+      - compute_eap_map
 
   - title: "Adaptive testing"
     desc: "The CAT tab: questionnaires as csv files and the adaptive test session"
     contents:
-      - irt_models
+      - generate_irt_models
       - read_questionnaire
-      - questionnaire_from_mirt
+      - generate_questionnaire_from_mirt
       - write_questionnaire
       - validate_questionnaire_against_mirt
-      - example_questionnaires
+      - get_example_questionnaires
       - cat_start
       - cat_item
       - cat_answer
@@ -93,7 +93,7 @@ reference:
     desc: "Response probabilities, information, item selection, likelihood and EAP of the six models, the same as catR"
     contents:
       - starts_with("compute_")
-      - density_function
+      - compute_normal_density
       - integrate_cat
 
   - title: "Plots"

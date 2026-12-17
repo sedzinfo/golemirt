@@ -14,11 +14,11 @@ mod_mirt_server(id)
 None. Called for its side effect of registering the module server.
 }
 \description{
-Computes the response surface of \code{\link{prob_mirt}()} and the
-information of \code{\link{info_mirt}()} on a grid of 50 by 50 abilities
+Computes the response surface of \code{\link{compute_prob_mirt}()} and the
+information of \code{\link{compute_info_mirt}()} on a grid of 50 by 50 abilities
 from -4 to 4, and plots them as surfaces and contours. The contour plot
 marks the line where the probability is halfway between the asymptotes and,
-for the compensatory model, the \code{\link{item_vector}()}. A
+for the compensatory model, the \code{\link{compute_item_vector}()}. A
 discrimination of 0 is rejected with a message in place of the plots.
 }
 \examples{

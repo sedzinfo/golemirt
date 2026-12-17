@@ -15,7 +15,7 @@ None. Called for its side effect of registering the module server.
 }
 \description{
 Takes the chosen number of Newton-Raphson steps with
-\code{\link{newton_raphson_rasch}()} and shows the last one, in a plot and
+\code{\link{compute_newton_raphson_rasch}()} and shows the last one, in a plot and
 as numbers.
 }
 \examples{

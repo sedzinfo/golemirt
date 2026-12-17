@@ -20,7 +20,7 @@
 #' }
 mod_cat_ui <- function(id) {
   ns <- NS(id)
-  examples <- example_questionnaires()
+  examples <- get_example_questionnaires()
   bslib::layout_sidebar(
     fillable = FALSE,
     sidebar = bslib::sidebar(
@@ -109,8 +109,8 @@ mod_cat_ui <- function(id) {
 mod_cat_server <- function(id) {
   moduleServer(id, function(input, output, session) {
     ns <- session$ns
-    examples <- example_questionnaires()
-    models <- irt_models()
+    examples <- get_example_questionnaires()
+    models <- generate_irt_models()
     rv <- reactiveValues(s = NULL)
     # a questionnaire that reads well can still have numbers that break the engine:
     # show the error and keep the session, instead of closing it

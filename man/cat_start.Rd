@@ -22,7 +22,7 @@ A CAT session: a list to pass to \code{\link{cat_answer}},
 \description{
 Starts a computerized adaptive test (CAT) over the chosen scales of an item bank,
 one scale at a time, in the order given. Each scale is tested with the engine of its
-IRT model (any of \code{\link{irt_models}}): each next item is the most informative
+IRT model (any of \code{\link{generate_irt_models}}): each next item is the most informative
 one left at the current estimate (maximum Fisher information); after each answer the
 ability is estimated again by EAP, with the normal prior of the scale, over a grid
 of \eqn{\pm 6} prior standard deviations. A scale stops when the
@@ -35,7 +35,7 @@ prior standard deviation), so the same threshold is the same target in every sca
 a threshold \code{se} aims at a reliability of about \eqn{1 - se^2}.
 }
 \examples{
-q <- read_questionnaire(file = example_questionnaires()[3]) # IPIP-50, graded response model
+q <- read_questionnaire(file = get_example_questionnaires()[3]) # IPIP-50, graded response model
 s <- cat_start(bank = q, scales = "Extraversion", se_threshold = 0.45)
 while (s$stage == "testing") s <- cat_answer(s = s, answer = 4) # always "Moderately accurate"
 cat_results(s = s)

@@ -20,7 +20,7 @@
 mod_nrm_ui <- function(id) {
   ns <- NS(id)
   tagList(
-    plot_first_on_phones(sidebarLayout(
+    generate_plot_first_layout(sidebarLayout(
       sidebarPanel(
         selectInput(ns("D"), label = "Scaling Constant", choices = list("1" = 1, "1.702" = 2), selected = 1),
         sliderInput(ns("a1"), label = "Discrimination 1", min = -10, max = 10, value = -4, step = 0.1),
@@ -41,7 +41,7 @@ mod_nrm_ui <- function(id) {
 ##########################################################################################
 #' NRM module - server
 #'
-#' Plots the category response curves of \code{\link{prob_nrm}()}, labeled
+#' Plots the category response curves of \code{\link{compute_prob_nrm}()}, labeled
 #' a to e, with a note on Baker's (1992) reparameterization under the title.
 #'
 #' @param id Character. Module namespace id, must match the id used in
@@ -65,7 +65,7 @@ mod_nrm_server <- function(id) {
     output$plot <- plotly::renderPlotly({
       a <- c(input$a1, input$a2, input$a3, input$a4)
       b <- c(input$b1, input$b2, input$b3, input$b4)
-      plot_category_curves(theta, prob_nrm(theta, a = a, b = b, D = scaling_constant(input$D)),
+      plot_category_curves(theta, compute_prob_nrm(theta, a = a, b = b, D = compute_scaling_constant(input$D)),
         "Nominal Response Model",
         subtitle = "Note: Baker's (1992) reparameterization used."
       )

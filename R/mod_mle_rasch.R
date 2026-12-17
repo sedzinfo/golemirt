@@ -20,7 +20,7 @@
 mod_mle_rasch_ui <- function(id) {
   ns <- NS(id)
   tagList(
-    plot_first_on_phones(sidebarLayout(
+    generate_plot_first_layout(sidebarLayout(
       sidebarPanel(
         width = 4,
         sliderInput(ns("score"), label = "Raw Score (r)", min = 0, max = 5, value = 2, step = 1),
@@ -47,7 +47,7 @@ mod_mle_rasch_ui <- function(id) {
 #' MLE Rasch module - server
 #'
 #' Takes the chosen number of Newton-Raphson steps with
-#' \code{\link{newton_raphson_rasch}()} and shows the last one, in a plot and
+#' \code{\link{compute_newton_raphson_rasch}()} and shows the last one, in a plot and
 #' as numbers.
 #'
 #' @param id Character. Module namespace id, must match the id used in
@@ -67,7 +67,7 @@ mod_mle_rasch_ui <- function(id) {
 mod_mle_rasch_server <- function(id) {
   moduleServer(id, function(input, output, session) {
     nr <- reactive({
-      newton_raphson_rasch(response_pattern(input$score), start = input$start, iterations = input$iteration)
+      compute_newton_raphson_rasch(generate_response_pattern(input$score), start = input$start, iterations = input$iteration)
     })
 
     output$plot <- plotly::renderPlotly(plot_newton_raphson(nr()))

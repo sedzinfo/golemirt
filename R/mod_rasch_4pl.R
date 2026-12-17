@@ -20,7 +20,7 @@
 mod_rasch_4pl_ui <- function(id) {
   ns <- NS(id)
   tagList(
-    plot_first_on_phones(sidebarLayout(
+    generate_plot_first_layout(sidebarLayout(
       sidebarPanel(
         selectInput(ns("D"), label = "Scaling Constant", choices = list("1" = 1, "1.702" = 2), selected = 1),
         sliderInput(ns("a"), label = "Discrimination (a)", min = -10, max = 10, value = 1, step = 0.1),
@@ -64,14 +64,14 @@ mod_rasch_4pl_ui <- function(id) {
 mod_rasch_4pl_server <- function(id) {
   moduleServer(id, function(input, output, session) {
     theta <- seq(-6, 6, by = 0.1)
-    title <- reactive(model_name_4pl(input$a, input$c, input$d))
+    title <- reactive(generate_model_name_4pl(input$a, input$c, input$d))
 
     output$feedback <- renderText({
       paste(title(), ": a=", input$a, " b=", input$b, " c=", input$c, " d=", input$d)
     })
 
     output$plot <- plotly::renderPlotly({
-      p <- prob_4pl(theta, a = input$a, b = input$b, c = input$c, d = input$d, D = scaling_constant(input$D))
+      p <- compute_prob_4pl(theta, a = input$a, b = input$b, c = input$c, d = input$d, D = compute_scaling_constant(input$D))
       probs <- if (input$probability == "1") cbind("1" = p) else cbind("1" = p, "0" = 1 - p)
       plot_category_curves(theta, probs, title(), ylab = "P(x)")
     })

@@ -1,11 +1,11 @@
-ex <- example_questionnaires()
+ex <- get_example_questionnaires()
 banks <- lapply(ex, read_questionnaire)
 catr_model <- c(rsm = "RSM", pcm = "PCM", grm = "GRM", mgrm = "MGRM", dichotomous = NA, nrm = "NRM")
 
 test_that("one example for each of the six models, every one readable", {
   expect_length(ex, 6)
   expect_true(all(file.exists(ex)))
-  expect_setequal(vapply(banks, function(b) unique(b$model), ""), irt_models()$model)
+  expect_setequal(vapply(banks, function(b) unique(b$model), ""), generate_irt_models()$model)
   for (b in banks) {
     expect_true(all(b$n_options == b$n_cat | (b$model == "dichotomous" & !is.na(b$key))))
     expect_true(all(lengths(b$options) == b$n_options))
@@ -21,10 +21,10 @@ test_that("the engines give the same results as catR on every example", {
   set.seed(42)
   for (b in banks) {
     d <- b[b$scale == b$scale[1], ]
-    mat <- golemirt:::bank_matrix(d)
+    mat <- golemirt:::compute_bank_matrix(d)
     model <- catr_model[[d$model[1]]]
     if (is.na(model)) model <- NULL
-    e <- golemirt:::engine_of(d$model[1])
+    e <- golemirt:::generate_engine(d$model[1])
     for (th in c(-2.5, 0, 1.3)) {
       ours <- e$pi(th, mat)$Pi
       theirs <- catR::Pi(th, mat, model = model)$Pi
@@ -106,12 +106,12 @@ test_that("broken files stop with the row and the problem", {
   expect_error(read_questionnaire(mixed), "one model per scale")
 })
 
-test_that("questionnaire_from_mirt writes a csv that reads back and matches mirt", {
+test_that("generate_questionnaire_from_mirt writes a csv that reads back and matches mirt", {
   skip_if_not_installed("mirt")
   set.seed(1)
   resp <- mirt::simdata(matrix(runif(6, 1, 2)), matrix(c(1, 0, -1), 6, 3, byrow = TRUE) + rnorm(6, sd = 0.3), 400, itemtype = "graded")
   fit <- mirt::mirt(as.data.frame(resp), 1, itemtype = "graded", verbose = FALSE)
-  q <- questionnaire_from_mirt(fit, "Simulated", options = c("Never", "Sometimes", "Often", "Always"))
+  q <- generate_questionnaire_from_mirt(fit, "Simulated", options = c("Never", "Sometimes", "Often", "Always"))
   f <- tempfile(fileext = ".csv")
   write_questionnaire(q, f)
   b <- read_questionnaire(f)

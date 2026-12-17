@@ -23,7 +23,7 @@
 mod_mirt_ui <- function(id) {
   ns <- NS(id)
   tagList(
-    plot_first_on_phones(sidebarLayout(
+    generate_plot_first_layout(sidebarLayout(
       sidebarPanel(
         width = 3,
         selectInput(ns("D"),
@@ -66,11 +66,11 @@ mod_mirt_ui <- function(id) {
 ##########################################################################################
 #' MIRT Dichotomous module - server
 #'
-#' Computes the response surface of \code{\link{prob_mirt}()} and the
-#' information of \code{\link{info_mirt}()} on a grid of 50 by 50 abilities
+#' Computes the response surface of \code{\link{compute_prob_mirt}()} and the
+#' information of \code{\link{compute_info_mirt}()} on a grid of 50 by 50 abilities
 #' from -4 to 4, and plots them as surfaces and contours. The contour plot
 #' marks the line where the probability is halfway between the asymptotes and,
-#' for the compensatory model, the \code{\link{item_vector}()}. A
+#' for the compensatory model, the \code{\link{compute_item_vector}()}. A
 #' discrimination of 0 is rejected with a message in place of the plots.
 #'
 #' @param id Character. Module namespace id, must match the id used in
@@ -97,25 +97,25 @@ mod_mirt_server <- function(id) {
         b = c(input$b1, input$b2),
         c = input$c,
         d = input$d,
-        D = scaling_constant(input$D),
+        D = compute_scaling_constant(input$D),
         compensatory = input$compensatory == "1"
       )
     })
-    xlab <- reactive(axis_title(input$name1, "\u{03b8}1"))
-    ylab <- reactive(axis_title(input$name2, "\u{03b8}2"))
-    surface <- reactive(do.call(prob_mirt, c(list(theta1 = theta, theta2 = theta), item())))
+    xlab <- reactive(generate_axis_title(input$name1, "\u{03b8}1"))
+    ylab <- reactive(generate_axis_title(input$name2, "\u{03b8}2"))
+    surface <- reactive(do.call(compute_prob_mirt, c(list(theta1 = theta, theta2 = theta), item())))
 
     output$surface <- plotly::renderPlotly({
       plot_mirt_surface(theta, theta, surface(), xlab(), ylab())
     })
 
     output$contour <- plotly::renderPlotly({
-      arrow <- if (item()$compensatory) item_vector(item()$a, item()$b)
+      arrow <- if (item()$compensatory) compute_item_vector(item()$a, item()$b)
       plot_mirt_contour(theta, theta, surface(), input$nlevels, (item()$c + item()$d) / 2, arrow, xlab(), ylab())
     })
 
     output$information <- plotly::renderPlotly({
-      info <- do.call(info_mirt, c(list(theta1 = theta, theta2 = theta), item()))
+      info <- do.call(compute_info_mirt, c(list(theta1 = theta, theta2 = theta), item()))
       plot_mirt_surface(theta, theta, info, xlab(), ylab(),
         zlab = "Information", zrange = NULL, eye = list(x = -1.5, y = 1.5, z = 1.5)
       )

@@ -14,7 +14,7 @@ mod_gpcm_server(id)
 None. Called for its side effect of registering the module server.
 }
 \description{
-Plots the category response curves of \code{\link{prob_gpcm}()}, titled
+Plots the category response curves of \code{\link{compute_prob_gpcm}()}, titled
 Partial Credit Model when the discrimination is 1 and Generalized Partial
 Credit Model otherwise. A discrimination of 0 is rejected with a message in
 place of the plot.

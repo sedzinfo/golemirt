@@ -26,7 +26,7 @@ for each value of \code{theta2}.}
 \item{level}{Probability of the thick line, or \code{NULL} for none; every
 piece of it is drawn, and none when the grid does not reach it.}
 
-\item{arrow}{Item vector from \code{\link{item_vector}()}, or \code{NULL};
+\item{arrow}{Item vector from \code{\link{compute_item_vector}()}, or \code{NULL};
 it is drawn when it lies inside the plotted grid.}
 
 \item{xlab, ylab}{Titles of the axes; \code{NULL} labels the abilities with
@@ -36,7 +36,7 @@ the Greek letter theta, as theta1 and theta2.}
 A \code{plotly} object.
 }
 \description{
-Draws the response surface of \code{\link{prob_mirt}()} seen from above, as
+Draws the response surface of \code{\link{compute_prob_mirt}()} seen from above, as
 labeled contour lines of equal probability, with the zero lines of both
 axes, a thick line at one probability (usually halfway between the
 asymptotes) and, optionally, the item vector as a blue arrow. Both axes have
@@ -45,7 +45,7 @@ the same scale, so the angle of the arrow is true.
 \examples{
 theta <- seq(-4, 4, length.out = 50)
 plot_mirt_contour(
-  theta1 = theta, theta2 = theta, z = prob_mirt(theta1 = theta, theta2 = theta),
-  level = 0.5, arrow = item_vector()
+  theta1 = theta, theta2 = theta, z = compute_prob_mirt(theta1 = theta, theta2 = theta),
+  level = 0.5, arrow = compute_item_vector()
 )
 }

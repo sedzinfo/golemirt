@@ -14,7 +14,7 @@ mod_eap_map_server(id)
 None. Called for its side effect of registering the module server.
 }
 \description{
-Estimates the ability of the chosen raw score with \code{\link{eap_map}()}
+Estimates the ability of the chosen raw score with \code{\link{compute_eap_map}()}
 and draws the five plots of \code{\link{plot_prior}()} and its siblings.
 }
 \examples{

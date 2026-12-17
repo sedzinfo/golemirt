@@ -15,11 +15,11 @@ plot_tirt(eta, p)
 A \code{plotly} object.
 }
 \description{
-Draws a probability from \code{\link{prob_tirt}()} or its pair and
+Draws a probability from \code{\link{compute_prob_tirt}()} or its pair and
 intercept forms against the trait, with a marker at every value and a gray
 line at 0.5.
 }
 \examples{
 eta <- seq(-6, 6, by = 0.1)
-plot_tirt(eta = eta, p = prob_tirt(eta = eta))
+plot_tirt(eta = eta, p = compute_prob_tirt(eta = eta))
 }

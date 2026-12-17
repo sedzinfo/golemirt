@@ -11,13 +11,14 @@
 # Magis D and Barrada JR (2017) Journal of Statistical Software Code Snippets 76(1) 1-19
 # doi:10.18637/jss.v076.c01
 # catR is licensed under GPL (>= 3) and this file is distributed under the same license
-# density_function is not taken from catR it writes out the normal density that catR
+# compute_normal_density is not taken from catR it writes out the normal density that catR
 # obtains from stats::dnorm
 # modified by Dimitrios Zacharatos 2023-2026 renamed and documented
 ##########################################################################################
 # DENSITY FUNCTION
 ##########################################################################################
-#' @title compute normal density function
+#' @title Compute the normal density
+#' @description The standard normal density with a given mean and sd, as \code{stats::dnorm} returns it
 #' @param x a vector of values at which the density is evaluated
 #' @param mean mean for normal distribution this should be set to 0
 #' @param sd standard deviation for normal distribution that should be set to 1
@@ -27,11 +28,11 @@
 #' @export
 #' @examplesIf requireNamespace("catR", quietly = TRUE)
 #' v <- seq(-3, 3, by = .001)
-#' plot(y = density_function(x = v), x = v)
-#' data.frame(x1 = dnorm(v), x2 = density_function(x = v))
-#' density_function(x = 0)
+#' plot(y = compute_normal_density(x = v), x = v)
+#' data.frame(x1 = dnorm(v), x2 = compute_normal_density(x = v))
+#' compute_normal_density(x = 0)
 #' dnorm(x = 0)
-density_function <- function(x, mean = 0, sd = 1) {
+compute_normal_density <- function(x, mean = 0, sd = 1) {
   # e<-2.718282
   e <- exp(1)
   result <- 1 / (sqrt(2 * pi) * sd) * e^-((x - mean)^2 / (2 * sd^2))

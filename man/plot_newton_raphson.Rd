@@ -7,19 +7,19 @@
 plot_newton_raphson(nr)
 }
 \arguments{
-\item{nr}{Result of \code{\link{newton_raphson_rasch}()}.}
+\item{nr}{Result of \code{\link{compute_newton_raphson_rasch}()}.}
 }
 \value{
 A \code{plotly} object.
 }
 \description{
-Draws the log-likelihood from \code{\link{newton_raphson_rasch}()} with its
+Draws the log-likelihood from \code{\link{compute_newton_raphson_rasch}()} with its
 last step: the estimate the step starts from (red dot), the tangent to the
 log-likelihood there (blue line), the estimate the step ends at (green dot)
 and the triangle between the tangent and the horizontal axis, whose angle
 is zero at the maximum.
 }
 \examples{
-nr <- newton_raphson_rasch(responses = response_pattern(score = 2), iterations = 2)
+nr <- compute_newton_raphson_rasch(responses = generate_response_pattern(score = 2), iterations = 2)
 plot_newton_raphson(nr = nr)
 }
