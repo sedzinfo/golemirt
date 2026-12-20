@@ -24,32 +24,32 @@ compute_ii_dichotomous(theta, bank, D = 1)
 
 ## Value
 
-Ii item information for each item\
-dIi first derivative of the item information for each item\
+Ii item information for each item  
+dIi first derivative of the item information for each item  
 d2Ii second derivative of the item information for each item
 
 ## Note
 
-this function should return the same result as the catR::Ii function\
-the item information is the squared first derivative divided by the\
-variance of the response\
-I_j(theta)=dP_j^2/(P_j\*(1-P_j))\
+this function should return the same result as the catR::Ii function  
+the item information is the squared first derivative divided by the  
+variance of the response  
+I_j(theta)=dP_j^2/(P_j\*(1-P_j))  
 this is the polytomous sum_k (dP_jk/dtheta)^2/P_jk with the two
-categories\
-P_j and 1-P_j\
+categories  
+P_j and 1-P_j  
 for the 2PL with c=0 and d=1 it becomes D^2\*a^2\*P_j\*(1-P_j) which
-peaks at\
-theta=b with a height of D^2\*a^2/4\
+peaks at  
+theta=b with a height of D^2\*a^2/4  
 a guessing parameter c above 0 or a slipping parameter d below 1 lowers
-the\
-information and with d=1 the peak moves above b to\
-b+log((1+sqrt(1+8\*c))/2)/(D\*a)\
+the  
+information and with d=1 the peak moves above b to  
+b+log((1+sqrt(1+8\*c))/2)/(D\*a)  
 Pi returns 1e-10 and 1-1e-10 instead of 0 and 1 so the information
-stays\
-finite when a probability rounds to 0 or 1\
-test information is the sum of the item informations\
+stays  
+finite when a probability rounds to 0 or 1  
+test information is the sum of the item informations  
 dIi and d2Ii are the first and second derivatives of the item
-information\
+information  
 with respect to theta
 
 ## Examples

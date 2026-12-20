@@ -28,26 +28,26 @@ Ii item information for each item
 
 ## Note
 
-this function should return the same result as catR::Ii(model="PCM")\
+this function should return the same result as catR::Ii(model="PCM")  
 the polytomous item information is the sum over categories of the
-squared\
-first derivative divided by the probability\
-I_j(theta)=sum_k (dP_jk/dtheta)^2/P_jk\
+squared  
+first derivative divided by the probability  
+I_j(theta)=sum_k (dP_jk/dtheta)^2/P_jk  
 under the partial credit model this sum is the variance of the item
-score at\
-theta times D^2 and with the catR derivative the D^2 is left out\
+score at  
+theta times D^2 and with the catR derivative the D^2 is left out  
 there is no discrimination so for a given D the height and the shape of
-the\
+the  
 curve depend only on the number of steps and on their spacing and the
-mean of\
-the steps only moves the curve\
+mean of  
+the steps only moves the curve  
 steps spread over a short range of theta or reversed give a taller
-curve\
+curve  
 around their mean and steps spread over a long range give a lower and
-wider\
-curve that splits into one bump per step when the gaps are large\
+wider  
+curve that splits into one bump per step when the gaps are large  
 the variance of a score from 0 to m is at most m^2/4 which caps the
-height\
+height  
 test information is the sum of the item informations
 
 ## Examples

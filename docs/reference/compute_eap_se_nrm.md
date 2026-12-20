@@ -56,11 +56,11 @@ compute_eap_se_nrm(
 ## Note
 
 this function should return the same result as
-catR::eapSem(model="NRM")\
+catR::eapSem(model="NRM")  
 pass the EAP estimate as theta to obtain the posterior standard
-deviation\
+deviation  
 any other value returns the posterior root mean squared deviation around
-it\
+it  
 so the curve is minimized at the EAP estimate
 
 ## Examples

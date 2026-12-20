@@ -49,13 +49,13 @@ compute_eap_pcm(
 ## Note
 
 this function should return the same result as
-catR::eapEst(model="PCM")\
+catR::eapEst(model="PCM")  
 the total score sum(x) is a sufficient statistic so two response
-patterns\
-with the same total score on the same items give the same EAP estimate\
+patterns  
+with the same total score on the same items give the same EAP estimate  
 mirt estimates the variance of theta for a Rasch model so a bank taken
-from\
-mirt is used with priorPar=c(0,sqrt(pars\$cov)) where\
+from  
+mirt is used with priorPar=c(0,sqrt(pars\$cov)) where  
 pars\<-mirt::coef(model,IRTpars=TRUE,simplify=TRUE)
 
 ## Examples

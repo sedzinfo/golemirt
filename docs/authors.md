@@ -4,13 +4,13 @@
 
 - **Dimitrios Zacharatos**. Author, maintainer.
 
-- **Wes Bonifay**. Contributor, copyright holder.\
+- **Wes Bonifay**. Contributor, copyright holder.  
   author of irtDemo, from which the app is adapted
 
-- **Metin Bulus**. Contributor, copyright holder.\
+- **Metin Bulus**. Contributor, copyright holder.  
   author of irtDemo, from which the app is adapted
 
-- **Kostas Maistrelis**. Contributor.\
+- **Kostas Maistrelis**. Contributor.  
   Thurstonian IRT curves
 
 ## Citation

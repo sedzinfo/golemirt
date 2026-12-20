@@ -50,11 +50,11 @@ compute_eap_nrm(
 ## Note
 
 this function should return the same result as
-catR::eapEst(model="NRM")\
+catR::eapEst(model="NRM")  
 the sufficient statistic for theta is the sum of the slopes alpha_jk of
-the\
+the  
 categories chosen so two response patterns on the same items with the
-same\
+same  
 sum of slopes give the same EAP estimate
 
 ## Examples

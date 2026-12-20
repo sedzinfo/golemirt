@@ -25,34 +25,36 @@ compute_ii_nrm(theta, bank, D = 1)
 
 ## Value
 
-Ii item information for each item\
-dIi first derivative of the item information for each item\
-d2Ii second derivative of the item information for each item\
+Ii item information for each item  
+dIi first derivative of the item information for each item  
+d2Ii second derivative of the item information for each item  
 d3Ii third derivative of the item information for each item
 
 ## Note
 
-this function should return the same result as catR::Ii(model="NRM")\
+this function should return the same result as catR::Ii(model="NRM")  
 the polytomous item information is the sum over categories of the
-squared\
-first derivative divided by the probability\
-I_j(theta)=sum_k (dP_jk/dtheta)^2/P_jk\
+squared  
+first derivative divided by the probability  
+I_j(theta)=sum_k (dP_jk/dtheta)^2/P_jk  
 under the nominal response model this sum is the variance at theta of
-the\
-slope alpha_jk of the category chosen\
-the information is therefore large where categories with very different\
+the  
+slope alpha_jk of the category chosen  
+the information is therefore large where categories with very
+different  
 slopes are both probable and it depends on the gaps between the slopes
-rather\
-than on their order\
-test information is the sum of the item informations\
+rather  
+than on their order  
+test information is the sum of the item informations  
 dIi and d2Ii are the first and second derivatives of the item
-information\
-with respect to theta obtained by differentiating each category term\
-dP_jk^2/P_jk and summing over categories\
-dIi=sum_k 2\*dP\*d2P/P-dP^3/P^2\
-d2Ii=sum_k (2\*d2P^2+2\*dP\*d3P)/P-5\*dP^2\*d2P/P^2+2\*dP^4/P^3\
-d3Ii=sum_k (6\*d2P\*d3P+2\*dP\*d4P)/P-(12\*dP\*d2P^2+7\*dP^2\*d3P)/P^2+\
-18\*dP^3\*d2P/P^3-6\*dP^5/P^4\
+information  
+with respect to theta obtained by differentiating each category term  
+dP_jk^2/P_jk and summing over categories  
+dIi=sum_k 2\*dP\*d2P/P-dP^3/P^2  
+d2Ii=sum_k (2\*d2P^2+2\*dP\*d3P)/P-5\*dP^2\*d2P/P^2+2\*dP^4/P^3  
+d3Ii=sum_k
+(6\*d2P\*d3P+2\*dP\*d4P)/P-(12\*dP\*d2P^2+7\*dP^2\*d3P)/P^2+  
+18\*dP^3\*d2P/P^3-6\*dP^5/P^4  
 catR stops at d2Ii so d3Ii has no catR counterpart
 
 ## Examples

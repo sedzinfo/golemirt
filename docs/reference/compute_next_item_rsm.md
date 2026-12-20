@@ -28,24 +28,24 @@ compute_next_item_rsm(theta, bank, out = NULL, D = 1, randomesque = 1)
 
 - randomesque:
 
-  number of most informative items to draw at random from\
+  number of most informative items to draw at random from  
   1 is pure maximum information and 3 to 5 spreads item exposure
 
 ## Value
 
-item index of the selected item in the bank\
-info information of the selected item at theta\
+item index of the selected item in the bank  
+info information of the selected item at theta  
 available indices of the items still available
 
 ## Note
 
-this function should return the same result as\
-catR::nextItem(itemBank,model="RSM",theta,out,criterion="MFI") when\
-randomesque is 1\
+this function should return the same result as  
+catR::nextItem(itemBank,model="RSM",theta,out,criterion="MFI") when  
+randomesque is 1  
 under the rating scale model this is equivalent to picking the item
-whose\
+whose  
 lambdaj sits closest to theta because all information curves are
-identical\
+identical  
 in shape so the maximum is a pure nearest neighbor lookup on lambdaj
 
 ## Examples

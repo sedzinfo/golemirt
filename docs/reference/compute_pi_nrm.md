@@ -1,9 +1,11 @@
 # compute category response probabilities and derivatives under the nominal response model
 
 returns the category response probabilities for a given ability value
-and a\
-given matrix of item parameters under Bock nominal response model (NRM)\
-returns the first second and third derivatives of the category response\
+and a  
+given matrix of item parameters under Bock nominal response model
+(NRM)  
+returns the first second and third derivatives of the category
+response  
 probabilities
 
 ## Usage
@@ -20,86 +22,87 @@ compute_pi_nrm(theta, bank, D = 1)
 
 - bank:
 
-  item parameters one row per item\
-  the columns come in pairs alpha_jk and c_jk for the categories 1 to m\
-  so the columns are alpha1 c1 alpha2 c2 up to alpha_m c_m\
-  alpha_jk is the slope and c_jk the intercept of category k\
+  item parameters one row per item  
+  the columns come in pairs alpha_jk and c_jk for the categories 1 to
+  m  
+  so the columns are alpha1 c1 alpha2 c2 up to alpha_m c_m  
+  alpha_jk is the slope and c_jk the intercept of category k  
   category 0 is the reference category with slope 0 and intercept 0 so
-  it\
-  has no columns\
+  it  
+  has no columns  
   the categories do not need to be ordered which is what makes the
-  model\
-  nominal\
+  model  
+  nominal  
   an item with fewer categories than the widest item is padded with NA
-  pairs\
-  a mirt model fitted with itemtype="nominal" converts with\
-  pars\<-mirt::coef(model,simplify=TRUE)\$items\
-  m\<-length(grep("^ak",colnames(pars)))-1\
-  alpha\<-pars\[,"a1"\]\*pars\[,paste("ak",1:m,sep="")\]\
-  cj\<-pars\[,paste("d",1:m,sep="")\]\
-  bank\<-cbind(alpha,cj)\[,order(rep(1:m,2))\]\
-  colnames(bank)\<-paste(c("alpha","c"),rep(1:m,each=2),sep="")\
-  mirt renumbers the observed categories of each item from 0 so the\
+  pairs  
+  a mirt model fitted with itemtype="nominal" converts with  
+  pars\<-mirt::coef(model,simplify=TRUE)\$items  
+  m\<-length(grep("^ak",colnames(pars)))-1  
+  alpha\<-pars\[,"a1"\]\*pars\[,paste("ak",1:m,sep="")\]  
+  cj\<-pars\[,paste("d",1:m,sep="")\]  
+  bank\<-cbind(alpha,cj)\[,order(rep(1:m,2))\]  
+  colnames(bank)\<-paste(c("alpha","c"),rep(1:m,each=2),sep="")  
+  mirt renumbers the observed categories of each item from 0 so the  
   responses must be coded the same way
 
 - D:
 
-  metric constant kept for the same interface as the other files\
+  metric constant kept for the same interface as the other files  
   the nominal response model has no metric constant because any
-  constant\
+  constant  
   multiplying the exponent is absorbed in the slopes and the intercepts
-  so D\
+  so D  
   is not used and catR ignores it too
 
 ## Value
 
 Pi category response probabilities one row per item one column per
-category\
-dPi first derivatives of the category response probabilities\
-d2Pi second derivatives of the category response probabilities\
-d3Pi third derivatives of the category response probabilities\
+category  
+dPi first derivatives of the category response probabilities  
+d2Pi second derivatives of the category response probabilities  
+d3Pi third derivatives of the category response probabilities  
 d4Pi fourth derivatives of the category response probabilities which
-catR\
+catR  
 does not return and which the third derivative of the information needs
 
 ## Note
 
-this function should return the same result as catR::Pi(model="NRM")\
+this function should return the same result as catR::Pi(model="NRM")  
 the number of response categories is ncol(bank)/2+1 so 5 response
-categories\
-coded 0 1 2 3 4 need a bank with 8 columns\
-the probability of category k is\
-P(X=k\|theta)=exp(alpha_jk\*theta+c_jk)/sum over all categories\
-with alpha_j0\*theta+c_j0 equal to zero\
-log(P(X=k)/P(X=0))=alpha_jk\*theta+c_jk is a straight line so the most\
-probable category at theta is the category with the highest line\
+categories  
+coded 0 1 2 3 4 need a bank with 8 columns  
+the probability of category k is  
+P(X=k\|theta)=exp(alpha_jk\*theta+c_jk)/sum over all categories  
+with alpha_j0\*theta+c_j0 equal to zero  
+log(P(X=k)/P(X=0))=alpha_jk\*theta+c_jk is a straight line so the most  
+probable category at theta is the category with the highest line  
 at very high theta that is the category with the largest slope and at
-very low\
-theta the category with the smallest slope\
+very low  
+theta the category with the smallest slope  
 when two categories share that slope their lines are parallel and the
-one\
-with the larger intercept wins\
+one  
+with the larger intercept wins  
 as theta grows the categories take turns being the most probable in the
-order\
-of their slopes and not of their codes\
+order  
+of their slopes and not of their codes  
 a category is skipped when the next category overtakes it before it
-overtakes\
-the previous one and this can happen with ordered slopes too\
+overtakes  
+the previous one and this can happen with ordered slopes too  
 with D=1 the partial credit model is the nominal model with alpha_jk=k
-and\
-c_jk=-(delta_j1+...+delta_jk) and the generalized partial credit model\
-multiplies both by the item discrimination\
+and  
+c_jk=-(delta_j1+...+delta_jk) and the generalized partial credit model  
+multiplies both by the item discrimination  
 for a bank used with D=1.702 both are multiplied by D as well because
-the\
-nominal model ignores D\
+the  
+nominal model ignores D  
 in the code dj holds alpha_jk\*theta+c_jk and gamma holds exp(dj) for
-each\
-category while v holds the slope alpha_jk\
+each  
+category while v holds the slope alpha_jk  
 the exponent of category k grows by alpha_jk when theta grows by one so
-the\
-derivative of gamma is gamma\*v and is exact\
+the  
+derivative of gamma is gamma\*v and is exact  
 each further derivative multiplies by v again so gamma\*v^2 and
-gamma\*v^3 give\
+gamma\*v^3 give  
 the second and third derivatives of Pi through the quotient rule
 
 ## Examples

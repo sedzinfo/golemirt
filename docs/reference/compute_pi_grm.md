@@ -1,10 +1,11 @@
 # compute category response probabilities and derivatives under the graded response model
 
 returns the category response probabilities for a given ability value
-and a\
+and a  
 given matrix of item parameters under Samejima graded response model
-(GRM)\
-returns the first second and third derivatives of the category response\
+(GRM)  
+returns the first second and third derivatives of the category
+response  
 probabilities
 
 ## Usage
@@ -21,21 +22,21 @@ compute_pi_grm(theta, bank, D = 1)
 
 - bank:
 
-  item parameters one row per item\
-  column 1 holds the item discrimination alpha_j\
-  columns 2 to ncat hold the item thresholds beta_j1 to beta_jm\
-  both the discrimination and the thresholds are item specific\
+  item parameters one row per item  
+  column 1 holds the item discrimination alpha_j  
+  columns 2 to ncat hold the item thresholds beta_j1 to beta_jm  
+  both the discrimination and the thresholds are item specific  
   a graded model whose thresholds have the same spacing for every item
-  so\
-  that beta_jk=b_j-c_k with c_k common to the items is the\
-  modified graded response model of cat_eap_ggrm.R\
-  the thresholds of an item must be strictly increasing\
+  so  
+  that beta_jk=b_j-c_k with c_k common to the items is the  
+  modified graded response model of cat_eap_ggrm.R  
+  the thresholds of an item must be strictly increasing  
   two equal thresholds leave a category with probability zero so a
-  response\
+  response  
   there makes the EAP NaN and a decreasing pair makes a probability
-  negative\
-  an item with fewer categories than the widest item is padded with NA\
-  a mirt model fitted with itemtype="graded" gives the bank with\
+  negative  
+  an item with fewer categories than the widest item is padded with NA  
+  a mirt model fitted with itemtype="graded" gives the bank with  
   mirt::coef(model,IRTpars=TRUE,simplify=TRUE)\$items to be used with
   D=1
 
@@ -46,48 +47,49 @@ compute_pi_grm(theta, bank, D = 1)
 ## Value
 
 Pi category response probabilities one row per item one column per
-category\
-dPi first derivatives of the category response probabilities\
-d2Pi second derivatives of the category response probabilities\
+category  
+dPi first derivatives of the category response probabilities  
+d2Pi second derivatives of the category response probabilities  
 d3Pi third derivatives of the category response probabilities
 
 ## Note
 
-this function should return the same result as catR::Pi(model="GRM")\
+this function should return the same result as catR::Pi(model="GRM")  
 the number of response categories is ncol(bank) so a 5 point Likert
-scale\
-scored 0 1 2 3 4 needs a bank with 5 columns\
-the model works in two steps\
+scale  
+scored 0 1 2 3 4 needs a bank with 5 columns  
+the model works in two steps  
 first the cumulative probability of responding in category k or above is
-a 2PL\
-curve with the item discrimination and the threshold beta_jk\
-Pstar_jk=P(X\>=k\|theta)=exp(D\*alpha_j\*(theta-beta_jk))/(1+exp(D\*alpha_j\*(theta-beta_jk)))\
-with Pstar_j0=1 and Pstar_j(m+1)=0\
+a 2PL  
+curve with the item discrimination and the threshold beta_jk  
+Pstar_jk=P(X\>=k\|theta)=exp(D\*alpha_j\*(theta-beta_jk))/(1+exp(D\*alpha_j\*(theta-beta_jk)))  
+with Pstar_j0=1 and Pstar_j(m+1)=0  
 then the probability of category k is the difference of two adjacent
-curves\
-P(X=k\|theta)=Pstar_jk-Pstar_j(k+1)\
+curves  
+P(X=k\|theta)=Pstar_jk-Pstar_j(k+1)  
 this is a cumulative model while the rating scale and the partial credit
-models\
-compare adjacent categories and divide by a total\
+models  
+compare adjacent categories and divide by a total  
 the derivative of a 2PL curve is D\*alpha_j\*Pstar_jk\*(1-Pstar_jk) so
-the\
+the  
 derivative of a category is the same difference of two adjacent
-derivatives\
+derivatives  
 differentiating again gives D\*alpha_j\*dPstar_jk\*(1-2\*Pstar_jk) for
-the second\
+the second  
 derivative and
-D\*alpha_j\*(d2Pstar_jk-2\*dPstar_jk^2-2\*Pstar_jk\*d2Pstar_jk) for\
+D\*alpha_j\*(d2Pstar_jk-2\*dPstar_jk^2-2\*Pstar_jk\*d2Pstar_jk) for  
 the third and the boundary curves Pstar_j0=1 and Pstar_j(m+1)=0 have
-zero\
-derivatives of every order\
+zero  
+derivatives of every order  
 when theta is far above the thresholds both cumulative curves are close
-to 1\
+to 1  
 and their difference loses precision so probabilities below about 1e-11
-are\
-inaccurate and below about 1e-16 they are rounding noise that is 0 or a\
-multiple of 1.1e-16 and can even be slightly negative\
+are  
+inaccurate and below about 1e-16 they are rounding noise that is 0 or
+a  
+multiple of 1.1e-16 and can even be slightly negative  
 catR computes them the same way and only response patterns that
-contradict\
+contradict  
 theta strongly on very discriminating items are affected
 
 ## Examples

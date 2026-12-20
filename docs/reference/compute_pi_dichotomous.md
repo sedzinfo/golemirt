@@ -1,7 +1,7 @@
 # compute response probabilities and derivatives
 
 returns the item response probabilities for a given ability value and a
-given matrix of item parameters under the 4PL model\
+given matrix of item parameters under the 4PL model  
 returns the first and second derivatives of the response probabilities
 
 ## Usage
@@ -26,18 +26,18 @@ compute_pi_dichotomous(theta, bank, D = 1)
 
 ## Value
 
-Pi response probabilities for each item\
-dPi first derivatives of the response probabilities for each item\
-d2Pi second derivatives of the response probabilities for each item\
-d3Pi third derivatives of the response probabilities for each item\
+Pi response probabilities for each item  
+dPi first derivatives of the response probabilities for each item  
+d2Pi second derivatives of the response probabilities for each item  
+d3Pi third derivatives of the response probabilities for each item  
 
 ## Note
 
-this function should return the same result as the catR::Pi function\
+this function should return the same result as the catR::Pi function  
 response probabilities exactly equal to zero are returned as 1e-10
-values\
+values  
 response probabilities exactly equal to one are returned as 1-1e-10
-values\
+values  
 
 ## Examples
 

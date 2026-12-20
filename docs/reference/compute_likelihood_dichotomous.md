@@ -28,14 +28,15 @@ compute_likelihood_dichotomous(theta, bank, x, D = 1)
 
 ## Note
 
-L(theta)=prod(P^x\*(1-P)^(1-x))\
-a correct response contributes P and a wrong response 1-P\
+L(theta)=prod(P^x\*(1-P)^(1-x))  
+a correct response contributes P and a wrong response 1-P  
 the probabilities of the observed responses are multiplied across items
-under\
-the local independence assumption\
-eap_est and eap_se compute the same product inside their own L function\
+under  
+the local independence assumption  
+eap_est and eap_se compute the same product inside their own L
+function  
 catR does not export a standalone likelihood function this product is
-the L\
+the L  
 function defined inside catR::eapEst so it is reproduced here with
 catR::Pi
 

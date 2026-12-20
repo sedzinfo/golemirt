@@ -1,14 +1,15 @@
 # compute category response probabilities and derivatives under the generalized graded response model
 
 returns the category response probabilities for a given ability value
-and a\
-given matrix of item parameters under Muraki modified graded response\
+and a  
+given matrix of item parameters under Muraki modified graded response  
 model which catR calls MGRM and mirt calls the graded rating scale
-model\
-and which this file calls the generalized graded response model\
-it is a restricted graded response model whose thresholds are b_j-c_k\
-and not an extension of it\
-returns the first second and third derivatives of the category response\
+model  
+and which this file calls the generalized graded response model  
+it is a restricted graded response model whose thresholds are b_j-c_k  
+and not an extension of it  
+returns the first second and third derivatives of the category
+response  
 probabilities
 
 ## Usage
@@ -25,33 +26,33 @@ compute_pi_ggrm(theta, bank, D = 1)
 
 - bank:
 
-  item parameters one row per item\
-  column 1 holds the item discrimination alpha_j\
-  column 2 holds the item location b_j\
-  columns 3 to ncol(bank) hold the category parameters c_1 to c_m\
-  the category parameters are common to the items of a block so those\
+  item parameters one row per item  
+  column 1 holds the item discrimination alpha_j  
+  column 2 holds the item location b_j  
+  columns 3 to ncol(bank) hold the category parameters c_1 to c_m  
+  the category parameters are common to the items of a block so those  
   columns are identical in every row of the block which is what
-  separates\
+  separates  
   this model from the graded response model where every item has its
-  own\
-  thresholds\
+  own  
+  thresholds  
   a bank with a single block has the same category parameters in every
-  row\
-  the category parameters must be strictly decreasing so that the item\
-  thresholds b_j-c_k are strictly increasing\
+  row  
+  the category parameters must be strictly decreasing so that the item  
+  thresholds b_j-c_k are strictly increasing  
   two equal category parameters leave a category with probability zero
-  so a\
-  response there makes the EAP NaN and an increasing pair makes a\
-  probability negative\
+  so a  
+  response there makes the EAP NaN and an increasing pair makes a  
+  probability negative  
   items that do not share a rating scale form separate blocks with their
-  own\
+  own  
   category parameters which is always the case for items with a
-  different\
-  number of categories and the shorter rows are padded with NA\
-  a mirt model fitted with itemtype="grsm" converts with\
-  pars\<-mirt::coef(model,simplify=TRUE)\$items\
-  cbind(pars\[,"a1"\],-pars\[,"c"\],pars\[,grep("^b\[0-9\]",colnames(pars))\])\
-  to be used with D=1 because mirt writes\
+  different  
+  number of categories and the shorter rows are padded with NA  
+  a mirt model fitted with itemtype="grsm" converts with  
+  pars\<-mirt::coef(model,simplify=TRUE)\$items  
+  cbind(pars\[,"a1"\],-pars\[,"c"\],pars\[,grep("^b\[0-9\]",colnames(pars))\])  
+  to be used with D=1 because mirt writes  
   Pstar_jk=P(X\>=k\|theta)=exp(a1\*(theta+c+b_k))/(1+exp(a1\*(theta+c+b_k)))
 
 - D:
@@ -61,52 +62,54 @@ compute_pi_ggrm(theta, bank, D = 1)
 ## Value
 
 Pi category response probabilities one row per item one column per
-category\
-dPi first derivatives of the category response probabilities\
-d2Pi second derivatives of the category response probabilities\
+category  
+dPi first derivatives of the category response probabilities  
+d2Pi second derivatives of the category response probabilities  
 d3Pi third derivatives of the category response probabilities
 
 ## Note
 
-this function should return the same result as catR::Pi(model="MGRM")\
+this function should return the same result as catR::Pi(model="MGRM")  
 the number of response categories is ncol(bank)-1 so a 5 point Likert
-scale\
-scored 0 1 2 3 4 needs a bank with 6 columns\
+scale  
+scored 0 1 2 3 4 needs a bank with 6 columns  
 the model is the graded response model with the item thresholds split
-into\
-an item location and category parameters shared by the items of a block\
-beta_jk=b_j-c_k\
-Pstar_jk=P(X\>=k\|theta)=exp(D\*alpha_j\*(theta-(b_j-c_k)))/(1+exp(D\*alpha_j\*(theta-(b_j-c_k))))\
-with Pstar_j0=1 and Pstar_j(m+1)=0\
-P(X=k\|theta)=Pstar_jk-Pstar_j(k+1)\
+into  
+an item location and category parameters shared by the items of a
+block  
+beta_jk=b_j-c_k  
+Pstar_jk=P(X\>=k\|theta)=exp(D\*alpha_j\*(theta-(b_j-c_k)))/(1+exp(D\*alpha_j\*(theta-(b_j-c_k))))  
+with Pstar_j0=1 and Pstar_j(m+1)=0  
+P(X=k\|theta)=Pstar_jk-Pstar_j(k+1)  
 the derivatives of a category are the differences of the derivatives of
-two\
-adjacent cumulative curves\
-dPstar_jk=D\*alpha_j\*Pstar_jk\*(1-Pstar_jk)\
-d2Pstar_jk=D\*alpha_j\*dPstar_jk\*(1-2\*Pstar_jk)\
-d3Pstar_jk=D\*alpha_j\*(d2Pstar_jk-2\*dPstar_jk^2-2\*Pstar_jk\*d2Pstar_jk)\
+two  
+adjacent cumulative curves  
+dPstar_jk=D\*alpha_j\*Pstar_jk\*(1-Pstar_jk)  
+d2Pstar_jk=D\*alpha_j\*dPstar_jk\*(1-2\*Pstar_jk)  
+d3Pstar_jk=D\*alpha_j\*(d2Pstar_jk-2\*dPstar_jk^2-2\*Pstar_jk\*d2Pstar_jk)  
 and the boundary curves Pstar_j0=1 and Pstar_j(m+1)=0 have zero
-derivatives\
+derivatives  
 it relates to the graded response model as the rating scale model
-relates to\
-the partial credit model and it keeps the item discrimination\
+relates to  
+the partial credit model and it keeps the item discrimination  
 it stays a cumulative model while the rating scale model compares
-adjacent\
-categories and divides by a total\
+adjacent  
+categories and divides by a total  
 when theta is far above the thresholds both cumulative curves are close
-to 1\
+to 1  
 and their difference loses precision so probabilities below about 1e-11
-are\
-inaccurate and below about 1e-16 they are rounding noise that is 0 or a\
-multiple of 1.1e-16 and can even be slightly negative\
+are  
+inaccurate and below about 1e-16 they are rounding noise that is 0 or
+a  
+multiple of 1.1e-16 and can even be slightly negative  
 catR computes them the same way and only response patterns that
-contradict\
-theta strongly on very discriminating items are affected\
+contradict  
+theta strongly on very discriminating items are affected  
 adding the same constant to the b_j and to the c_k of a block leaves
-every\
-probability unchanged so a constraint is needed\
+every  
+probability unchanged so a constraint is needed  
 Muraki centers the c_k of each block at zero while mirt sets b_j=0 for
-the\
+the  
 first item of each block and both give the same probabilities
 
 ## Examples

@@ -30,18 +30,18 @@ compute_likelihood_nrm(theta, bank, x, D = 1)
 ## Note
 
 this is the polytomous counterpart of prod(Pi^x\*(1-Pi)^(1-x)) used for
-the 4PL\
-model\
+the 4PL  
+model  
 compute_pi_nrm returns a matrix so the response of item i selects the
-column x\[i\]+1\
+column x\[i\]+1  
 the +1 is index bookkeeping because categories start at 0 and R columns
-start\
-at 1\
+start  
+at 1  
 the probabilities of the observed responses are multiplied across items
-under\
-the local independence assumption\
+under  
+the local independence assumption  
 the codes 0 to m only label the categories and carry no order so the
-response\
+response  
 enters the likelihood only through the slope and intercept of its
 category
 

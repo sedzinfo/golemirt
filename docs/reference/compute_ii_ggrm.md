@@ -24,31 +24,31 @@ compute_ii_ggrm(theta, bank, D = 1)
 
 ## Value
 
-Ii item information for each item\
-dIi first derivative of the item information for each item\
+Ii item information for each item  
+dIi first derivative of the item information for each item  
 d2Ii second derivative of the item information for each item
 
 ## Note
 
-this function should return the same result as catR::Ii(model="MGRM")\
+this function should return the same result as catR::Ii(model="MGRM")  
 the polytomous item information is the sum over categories of the
-squared\
-first derivative divided by the probability\
-I_j(theta)=sum_k (dP_jk/dtheta)^2/P_jk\
+squared  
+first derivative divided by the probability  
+I_j(theta)=sum_k (dP_jk/dtheta)^2/P_jk  
 the items of a block share the same spacing of thresholds so two items
-of a\
+of a  
 block with the same alpha_j have the same information curve shifted by
-the\
-difference of their b_j\
+the  
+difference of their b_j  
 a larger alpha_j gives a taller curve that grows roughly with alpha_j^2
-and is\
-narrower around each threshold\
-test information is the sum of the item informations\
+and is  
+narrower around each threshold  
+test information is the sum of the item informations  
 dIi and d2Ii are the first and second derivatives of the item
-information\
-with respect to theta obtained by differentiating each category term\
-dP_jk^2/P_jk and summing over categories\
-dIi=sum_k 2\*dP\*d2P/P-dP^3/P^2\
+information  
+with respect to theta obtained by differentiating each category term  
+dP_jk^2/P_jk and summing over categories  
+dIi=sum_k 2\*dP\*d2P/P-dP^3/P^2  
 d2Ii=sum_k (2\*d2P^2+2\*dP\*d3P)/P-5\*dP^2\*d2P/P^2+2\*dP^4/P^3
 
 ## Examples

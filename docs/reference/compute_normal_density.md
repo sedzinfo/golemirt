@@ -26,9 +26,9 @@ compute_normal_density(x, mean = 0, sd = 1)
 ## Note
 
 this function should return the same result as the stats::dnorm
-function\
+function  
 the literal 2.71828 is accurate to 6 significant digits only and shifts
-the\
+the  
 EAP estimate in the 7th decimal so exp(1) is used instead
 
 ## Examples

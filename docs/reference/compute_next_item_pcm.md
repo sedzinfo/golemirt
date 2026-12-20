@@ -28,28 +28,28 @@ compute_next_item_pcm(theta, bank, out = NULL, D = 1, randomesque = 1)
 
 - randomesque:
 
-  number of most informative items to draw at random from\
+  number of most informative items to draw at random from  
   1 is pure maximum information and 3 to 5 spreads item exposure
 
 ## Value
 
-item index of the selected item in the bank\
-info information of the selected item at theta\
+item index of the selected item in the bank  
+info information of the selected item at theta  
 available indices of the items still available
 
 ## Note
 
-this function should return the same result as\
-catR::nextItem(itemBank,model="PCM",theta,out,criterion="MFI") when\
-randomesque is 1 and the most informative item is unique\
+this function should return the same result as  
+catR::nextItem(itemBank,model="PCM",theta,out,criterion="MFI") when  
+randomesque is 1 and the most informative item is unique  
 when several items tie exactly catR draws one of them at random while
-this\
-function takes the first\
+this  
+function takes the first  
 with randomesque above 1 catR also keeps every item tied with the last
-one kept\
-so it can draw from more than randomesque items\
+one kept  
+so it can draw from more than randomesque items  
 every item has its own steps so the information curves differ in height
-and\
+and  
 shape and the information of every available item has to be computed at
 theta
 

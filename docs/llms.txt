@@ -100,7 +100,6 @@ installs the packages golemirt needs.
 #### From R-universe (recommended)
 
 ``` r
-
 install.packages(
   "golemirt",
   repos = c("https://sedzinfo.r-universe.dev", "https://cloud.r-project.org")
@@ -114,7 +113,6 @@ macOS and Linux, and CRAN provides the packages it needs.
 #### From GitHub
 
 ``` r
-
 install.packages("pak")   # once
 pak::pak("sedzinfo/golemirt")
 ```
@@ -127,7 +125,6 @@ the source tarball and the PDF manual, rebuilt from `main` on every
 change:
 
 ``` r
-
 install.packages("pak")   # once
 pak::pak("url::https://github.com/sedzinfo/golemirt/releases/download/latest/golemirt_0.0.0.9000.tar.gz")
 ```
@@ -142,7 +139,6 @@ git clone https://github.com/sedzinfo/golemirt.git
 ```
 
 ``` r
-
 install.packages("pak")   # once
 pak::local_install("path/to/golemirt")
 ```
@@ -152,7 +148,6 @@ pak::local_install("path/to/golemirt")
 Launch the app with two lines of code:
 
 ``` r
-
 library(golemirt)
 run_app()
 ```
@@ -253,7 +248,6 @@ The models, estimation methods and plots of the app are also available
 as functions, for scripts, R Markdown reports and teaching material:
 
 ``` r
-
 library(golemirt)
 
 # category response curves of a polytomous item
@@ -283,7 +277,6 @@ plot_eap_combined(estimate = estimate)
 An adaptive test runs the same way outside the app:
 
 ``` r
-
 # the IPIP-50 Big Five example under the graded response model
 q <- read_questionnaire(file = get_example_questionnaires()[3])
 s <- cat_start(bank = q, scales = "Extraversion", se_threshold = 0.40)
@@ -306,21 +299,20 @@ The CAT tab runs any questionnaire given as a csv file, one row per
 item, under the six models of the [EAP
 tutorials](https://sedzinfo.github.io/vignettes/cat_irt_eap/):
 
-| Model | mirt `itemtype` | Example in the app |
-|----|----|----|
-| Dichotomous 1PL to 4PL | `Rasch` (2 categories), `2PL`, `3PL`, `4PL` | SAT12 science test, 3PL |
-| Rating scale (RSM) | `rsm` | IPIP-50 Big Five |
-| Partial credit (PCM) | `Rasch` (3+ categories) | IPIP-50 Big Five |
-| Graded response (GRM) | `graded` | IPIP-50 Big Five |
-| Modified graded response (MGRM) | `grsm` | IPIP-50 Big Five |
-| Nominal response (NRM) | `nominal` | SAT12 science test, option by option |
+| Model                           | mirt `itemtype`                             | Example in the app                   |
+|---------------------------------|---------------------------------------------|--------------------------------------|
+| Dichotomous 1PL to 4PL          | `Rasch` (2 categories), `2PL`, `3PL`, `4PL` | SAT12 science test, 3PL              |
+| Rating scale (RSM)              | `rsm`                                       | IPIP-50 Big Five                     |
+| Partial credit (PCM)            | `Rasch` (3+ categories)                     | IPIP-50 Big Five                     |
+| Graded response (GRM)           | `graded`                                    | IPIP-50 Big Five                     |
+| Modified graded response (MGRM) | `grsm`                                      | IPIP-50 Big Five                     |
+| Nominal response (NRM)          | `nominal`                                   | SAT12 science test, option by option |
 
 The columns are the item text, its answer options and the coefficients
 **as mirt names them**, so a csv is written straight from a fitted
 model:
 
 ``` r
-
 library(mirt)
 fit <- mirt(responses, 1, itemtype = "graded")       # one model per scale
 q <- generate_questionnaire_from_mirt(fit = fit, scale = "Anxiety",
@@ -330,16 +322,16 @@ q <- generate_questionnaire_from_mirt(fit = fit, scale = "Anxiety",
 write_questionnaire(x = q, file = "anxiety.csv")     # or a list of scales
 ```
 
-| Column |  |
-|----|----|
-| `scale`, `question`, `itemtype` | required |
-| `item`, `stem` | optional id, and an instruction shown above the item |
-| `option1`, `option2`, … | the answer options in scoring order (numbered when absent) |
-| `key` | right/wrong items given as several options: the correct one |
-| `reverse` | `TRUE` for ordered items scored in reverse |
-| `public` | `FALSE` when the item text is not public and only a placeholder is shown: the CAT tab then highlights the correct option (`key`) in yellow |
-| `a1`, `b1`…, `c`, `d`, `d0`…, `ak0`…, `g`, `u` | the coefficients of `coef(fit, simplify = TRUE)$items` |
-| `prior_mean`, `prior_sd` | mean and sd of the latent trait of the scale (0 and 1 when absent) |
+| Column                                         |                                                                                                                                            |
+|------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------|
+| `scale`, `question`, `itemtype`                | required                                                                                                                                   |
+| `item`, `stem`                                 | optional id, and an instruction shown above the item                                                                                       |
+| `option1`, `option2`, …                        | the answer options in scoring order (numbered when absent)                                                                                 |
+| `key`                                          | right/wrong items given as several options: the correct one                                                                                |
+| `reverse`                                      | `TRUE` for ordered items scored in reverse                                                                                                 |
+| `public`                                       | `FALSE` when the item text is not public and only a placeholder is shown: the CAT tab then highlights the correct option (`key`) in yellow |
+| `a1`, `b1`…, `c`, `d`, `d0`…, `ak0`…, `g`, `u` | the coefficients of `coef(fit, simplify = TRUE)$items`                                                                                     |
+| `prior_mean`, `prior_sd`                       | mean and sd of the latent trait of the scale (0 and 1 when absent)                                                                         |
 
 [`read_questionnaire()`](https://sedzinfo.github.io/golemirt/reference/read_questionnaire.md)
 reads and checks a file, naming the row of any problem, and converts the
@@ -354,23 +346,23 @@ the app to see a complete file.
 The package follows the layout of a
 [golem](https://thinkr-open.github.io/golem/) app:
 
-| File | Contents |
-|----|----|
-| `R/run_app.R` | [`run_app()`](https://sedzinfo.github.io/golemirt/reference/run_app.md), which starts the app, with the help page that describes every tab |
-| `R/app_ui.R`, `R/app_server.R` | The navigation bar with the two menus, and the server, which starts the modules |
-| `R/mod_*.R` | One Shiny module per tab |
-| `R/fct_models.R` | The response functions of the models |
-| `R/fct_estimation.R` | Log-likelihoods, Newton-Raphson steps, and EAP and MAP estimation |
-| `R/fct_plots.R` | The plotly charts |
-| `R/fct_cat_engine_*.R` | The adaptive engines of the six models, ported unchanged from the EAP tutorials |
-| `R/fct_questionnaire.R` | The csv format of a questionnaire: reading, checking, writing from mirt, the examples |
-| `R/fct_cat.R` | The CAT session: start, next item, answer, results |
-| `R/utils_helpers.R` | Small helpers shared by the modules and charts |
-| `R/app_config.R`, `inst/golem-config.yml` | The golem configuration |
-| `inst/app/www/` | The favicon |
-| `inst/extdata/examples/` | The example questionnaires of the CAT tab, one per model |
-| `data-raw/examples.R` | Fits the example questionnaires with mirt and checks them |
-| `tests/testthat/` | Tests of the functions (the CAT engines against catR), the modules and the page |
+| File                                      | Contents                                                                                                                                   |
+|-------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------|
+| `R/run_app.R`                             | [`run_app()`](https://sedzinfo.github.io/golemirt/reference/run_app.md), which starts the app, with the help page that describes every tab |
+| `R/app_ui.R`, `R/app_server.R`            | The navigation bar with the two menus, and the server, which starts the modules                                                            |
+| `R/mod_*.R`                               | One Shiny module per tab                                                                                                                   |
+| `R/fct_models.R`                          | The response functions of the models                                                                                                       |
+| `R/fct_estimation.R`                      | Log-likelihoods, Newton-Raphson steps, and EAP and MAP estimation                                                                          |
+| `R/fct_plots.R`                           | The plotly charts                                                                                                                          |
+| `R/fct_cat_engine_*.R`                    | The adaptive engines of the six models, ported unchanged from the EAP tutorials                                                            |
+| `R/fct_questionnaire.R`                   | The csv format of a questionnaire: reading, checking, writing from mirt, the examples                                                      |
+| `R/fct_cat.R`                             | The CAT session: start, next item, answer, results                                                                                         |
+| `R/utils_helpers.R`                       | Small helpers shared by the modules and charts                                                                                             |
+| `R/app_config.R`, `inst/golem-config.yml` | The golem configuration                                                                                                                    |
+| `inst/app/www/`                           | The favicon                                                                                                                                |
+| `inst/extdata/examples/`                  | The example questionnaires of the CAT tab, one per model                                                                                   |
+| `data-raw/examples.R`                     | Fits the example questionnaires with mirt and checks them                                                                                  |
+| `tests/testthat/`                         | Tests of the functions (the CAT engines against catR), the modules and the page                                                            |
 
 Run the tests with
 [`devtools::test()`](https://devtools.r-lib.org/reference/test.html),

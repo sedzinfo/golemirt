@@ -326,42 +326,42 @@
 <col width="33%">
 <col width="33%">
 </colgroup>
-<thead><tr>
+<thead><tr class="header">
 <th>Model</th>
 <th>mirt <code>itemtype</code>
 </th>
 <th>Example in the app</th>
 </tr></thead>
 <tbody>
-<tr>
+<tr class="odd">
 <td>Dichotomous 1PL to 4PL</td>
 <td>
 <code>Rasch</code> (2 categories), <code>2PL</code>, <code>3PL</code>, <code>4PL</code>
 </td>
 <td>SAT12 science test, 3PL</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Rating scale (RSM)</td>
 <td><code>rsm</code></td>
 <td>IPIP-50 Big Five</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Partial credit (PCM)</td>
 <td>
 <code>Rasch</code> (3+ categories)</td>
 <td>IPIP-50 Big Five</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Graded response (GRM)</td>
 <td><code>graded</code></td>
 <td>IPIP-50 Big Five</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Modified graded response (MGRM)</td>
 <td><code>grsm</code></td>
 <td>IPIP-50 Big Five</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Nominal response (NRM)</td>
 <td><code>nominal</code></td>
 <td>SAT12 science test, option by option</td>
@@ -382,50 +382,50 @@
 <col width="50%">
 <col width="50%">
 </colgroup>
-<thead><tr>
+<thead><tr class="header">
 <th>Column</th>
 <th></th>
 </tr></thead>
 <tbody>
-<tr>
+<tr class="odd">
 <td>
 <code>scale</code>, <code>question</code>, <code>itemtype</code>
 </td>
 <td>required</td>
 </tr>
-<tr>
+<tr class="even">
 <td>
 <code>item</code>, <code>stem</code>
 </td>
 <td>optional id, and an instruction shown above the item</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>
 <code>option1</code>, <code>option2</code>, …</td>
 <td>the answer options in scoring order (numbered when absent)</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>key</code></td>
 <td>right/wrong items given as several options: the correct one</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>reverse</code></td>
 <td>
 <code>TRUE</code> for ordered items scored in reverse</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>public</code></td>
 <td>
 <code>FALSE</code> when the item text is not public and only a placeholder is shown: the CAT tab then highlights the correct option (<code>key</code>) in yellow</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>
 <code>a1</code>, <code>b1</code>…, <code>c</code>, <code>d</code>, <code>d0</code>…, <code>ak0</code>…, <code>g</code>, <code>u</code>
 </td>
 <td>the coefficients of <code>coef(fit, simplify = TRUE)$items</code>
 </td>
 </tr>
-<tr>
+<tr class="even">
 <td>
 <code>prior_mean</code>, <code>prior_sd</code>
 </td>
@@ -444,73 +444,73 @@
 <col width="50%">
 <col width="50%">
 </colgroup>
-<thead><tr>
+<thead><tr class="header">
 <th>File</th>
 <th>Contents</th>
 </tr></thead>
 <tbody>
-<tr>
+<tr class="odd">
 <td><code>R/run_app.R</code></td>
 <td>
 <code><a href="reference/run_app.html">run_app()</a></code>, which starts the app, with the help page that describes every tab</td>
 </tr>
-<tr>
+<tr class="even">
 <td>
 <code>R/app_ui.R</code>, <code>R/app_server.R</code>
 </td>
 <td>The navigation bar with the two menus, and the server, which starts the modules</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>R/mod_*.R</code></td>
 <td>One Shiny module per tab</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>R/fct_models.R</code></td>
 <td>The response functions of the models</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>R/fct_estimation.R</code></td>
 <td>Log-likelihoods, Newton-Raphson steps, and EAP and MAP estimation</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>R/fct_plots.R</code></td>
 <td>The plotly charts</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>R/fct_cat_engine_*.R</code></td>
 <td>The adaptive engines of the six models, ported unchanged from the EAP tutorials</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>R/fct_questionnaire.R</code></td>
 <td>The csv format of a questionnaire: reading, checking, writing from mirt, the examples</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>R/fct_cat.R</code></td>
 <td>The CAT session: start, next item, answer, results</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>R/utils_helpers.R</code></td>
 <td>Small helpers shared by the modules and charts</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>
 <code>R/app_config.R</code>, <code>inst/golem-config.yml</code>
 </td>
 <td>The golem configuration</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>inst/app/www/</code></td>
 <td>The favicon</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>inst/extdata/examples/</code></td>
 <td>The example questionnaires of the CAT tab, one per model</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>data-raw/examples.R</code></td>
 <td>Fits the example questionnaires with mirt and checks them</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>tests/testthat/</code></td>
 <td>Tests of the functions (the CAT engines against catR), the modules and the page</td>
 </tr>

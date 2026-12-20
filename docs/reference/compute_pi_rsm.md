@@ -1,9 +1,10 @@
 # compute category response probabilities and derivatives under the rating scale model
 
 returns the category response probabilities for a given ability value
-and a\
-given matrix of item parameters under Andrich rating scale model (RSM)\
-returns the first second and third derivatives of the category response\
+and a  
+given matrix of item parameters under Andrich rating scale model (RSM)  
+returns the first second and third derivatives of the category
+response  
 probabilities
 
 ## Usage
@@ -20,12 +21,13 @@ compute_pi_rsm(theta, bank, D = 1)
 
 - bank:
 
-  item parameters one row per item\
-  column 1 holds the item location lambda_j\
-  columns 2 to ncat hold the category thresholds delta_1 to delta_m\
-  the thresholds are common to all items so those columns are identical\
-  in every row which is what makes this the rating scale and not the\
-  partial credit model\
+  item parameters one row per item  
+  column 1 holds the item location lambda_j  
+  columns 2 to ncat hold the category thresholds delta_1 to delta_m  
+  the thresholds are common to all items so those columns are
+  identical  
+  in every row which is what makes this the rating scale and not the  
+  partial credit model  
   an item with fewer categories than the widest item is padded with NA
 
 - D:
@@ -35,20 +37,20 @@ compute_pi_rsm(theta, bank, D = 1)
 ## Value
 
 Pi category response probabilities one row per item one column per
-category\
-dPi first derivatives of the category response probabilities\
-d2Pi second derivatives of the category response probabilities\
+category  
+dPi first derivatives of the category response probabilities  
+d2Pi second derivatives of the category response probabilities  
 d3Pi third derivatives of the category response probabilities
 
 ## Note
 
-this function should return the same result as catR::Pi(model="RSM")\
+this function should return the same result as catR::Pi(model="RSM")  
 the number of response categories is ncol(bank) so a 5 point Likert
-scale\
-scored 0 1 2 3 4 needs a bank with 5 columns\
-the probability of category k is\
+scale  
+scored 0 1 2 3 4 needs a bank with 5 columns  
+the probability of category k is  
 P(X=k\|theta)=exp(sum_t=1^k D\*(theta-(lambda_j+delta_t)))/sum over all
-categories\
+categories  
 with the empty sum for category 0 equal to zero
 
 ## Examples
