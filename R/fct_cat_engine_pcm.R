@@ -163,9 +163,21 @@ compute_pi_pcm <- function(theta, bank, D = 1) {
 #' li <- compute_ii_pcm(theta = 0, bank = bank)
 #' li_catr
 #' li
-#' data.frame(catr = li_catr[[1]], li = li[[1]], equal = li_catr[[1]] == li[[1]])
-#' data.frame(catr = li_catr[[2]], li = li[[2]], equal = li_catr[[2]] == li[[2]])
-#' data.frame(catr = li_catr[[3]], li = li[[3]], equal = li_catr[[3]] == li[[3]])
+#' data.frame(
+#'   catr = li_catr[[1]],
+#'   li = li[[1]],
+#'   equal = li_catr[[1]] == li[[1]]
+#' )
+#' data.frame(
+#'   catr = li_catr[[2]],
+#'   li = li[[2]],
+#'   equal = li_catr[[2]] == li[[2]]
+#' )
+#' data.frame(
+#'   catr = li_catr[[3]],
+#'   li = li[[3]],
+#'   equal = li_catr[[3]] == li[[3]]
+#' )
 compute_ii_pcm <- function(theta, bank, D = 1) {
   bank <- rbind(bank)
   prob <- compute_pi_pcm(theta, bank, D = D)
@@ -216,7 +228,8 @@ compute_ii_pcm <- function(theta, bank, D = 1) {
 #'     c("deltaj1", "deltaj2", "deltaj3", "deltaj4")
 #'   )
 #' )
-#' catR::nextItem(bank, model = "PCM", theta = 0, criterion = "MFI") # with catR installed
+#' # with catR installed
+#' catR::nextItem(bank, model = "PCM", theta = 0, criterion = "MFI")
 #' compute_next_item_pcm(theta = 0, bank = bank)
 compute_next_item_pcm <- function(theta, bank, out = NULL, D = 1, randomesque = 1) {
   bank <- rbind(bank)

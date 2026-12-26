@@ -35,9 +35,11 @@ prior standard deviation), so the same threshold is the same target in every sca
 a threshold \code{se} aims at a reliability of about \eqn{1 - se^2}.
 }
 \examples{
-q <- read_questionnaire(file = get_example_questionnaires()[3]) # IPIP-50, graded response model
+# IPIP-50, graded response model
+q <- read_questionnaire(file = get_example_questionnaires()[3])
 s <- cat_start(bank = q, scales = "Extraversion", se_threshold = 0.45)
-while (s$stage == "testing") s <- cat_answer(s = s, answer = 4) # always "Moderately accurate"
+# always "Moderately accurate"
+while (s$stage == "testing") s <- cat_answer(s = s, answer = 4)
 cat_results(s = s)
 s$log
 }

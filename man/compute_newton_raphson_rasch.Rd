@@ -45,7 +45,10 @@ For a raw score of 0 or of all items the log-likelihood has no maximum, and
 the steps move away.
 }
 \examples{
-nr <- compute_newton_raphson_rasch(responses = generate_response_pattern(score = 2), iterations = 5)
+nr <- compute_newton_raphson_rasch(
+  responses = generate_response_pattern(score = 2),
+  iterations = 5
+)
 nr$steps[, c("start", "end")]
 }
 \references{

@@ -111,9 +111,21 @@ compute_pi_dichotomous <- function(theta, bank, D = 1) {
 #' )
 #' li_catr <- catR::Ii(th = 0, bank)
 #' li <- compute_ii_dichotomous(theta = 0, bank = bank)
-#' data.frame(catr = li_catr[[1]], li = li[[1]], equal = li_catr[[1]] == li[[1]])
-#' data.frame(catr = li_catr[[2]], li = li[[2]], equal = li_catr[[2]] == li[[2]])
-#' data.frame(catr = li_catr[[3]], li = li[[3]], equal = li_catr[[3]] == li[[3]])
+#' data.frame(
+#'   catr = li_catr[[1]],
+#'   li = li[[1]],
+#'   equal = li_catr[[1]] == li[[1]]
+#' )
+#' data.frame(
+#'   catr = li_catr[[2]],
+#'   li = li[[2]],
+#'   equal = li_catr[[2]] == li[[2]]
+#' )
+#' data.frame(
+#'   catr = li_catr[[3]],
+#'   li = li[[3]],
+#'   equal = li_catr[[3]] == li[[3]]
+#' )
 compute_ii_dichotomous <- function(theta, bank, D = 1) {
   bank <- rbind(bank)
   prob <- compute_pi_dichotomous(theta, bank, D = D)

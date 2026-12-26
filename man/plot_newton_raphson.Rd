@@ -20,6 +20,9 @@ and the triangle between the tangent and the horizontal axis, whose angle
 is zero at the maximum.
 }
 \examples{
-nr <- compute_newton_raphson_rasch(responses = generate_response_pattern(score = 2), iterations = 2)
+nr <- compute_newton_raphson_rasch(
+  responses = generate_response_pattern(score = 2),
+  iterations = 2
+)
 plot_newton_raphson(nr = nr)
 }

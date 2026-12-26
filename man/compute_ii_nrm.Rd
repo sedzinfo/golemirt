@@ -61,12 +61,25 @@ bank <- matrix(
     c("alpha1", "c1", "alpha2", "c2", "alpha3", "c3", "alpha4", "c4")
   )
 )
-li_catr <- catR::Ii(th = 0, bank, model = "NRM") # this will work with catR package installed
+# this will work with catR package installed
+li_catr <- catR::Ii(th = 0, bank, model = "NRM")
 li <- compute_ii_nrm(theta = 0, bank = bank)
 li_catr
 li
-data.frame(catr = li_catr[[1]], li = li[[1]], equal = li_catr[[1]] == li[[1]])
-data.frame(catr = li_catr[[2]], li = li[[2]], equal = li_catr[[2]] == li[[2]])
-data.frame(catr = li_catr[[3]], li = li[[3]], equal = li_catr[[3]] == li[[3]])
+data.frame(
+  catr = li_catr[[1]],
+  li = li[[1]],
+  equal = li_catr[[1]] == li[[1]]
+)
+data.frame(
+  catr = li_catr[[2]],
+  li = li[[2]],
+  equal = li_catr[[2]] == li[[2]]
+)
+data.frame(
+  catr = li_catr[[3]],
+  li = li[[3]],
+  equal = li_catr[[3]] == li[[3]]
+)
 \dontshow{\}) # examplesIf}
 }

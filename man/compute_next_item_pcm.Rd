@@ -52,7 +52,8 @@ bank <- matrix(
     c("deltaj1", "deltaj2", "deltaj3", "deltaj4")
   )
 )
-catR::nextItem(bank, model = "PCM", theta = 0, criterion = "MFI") # with catR installed
+# with catR installed
+catR::nextItem(bank, model = "PCM", theta = 0, criterion = "MFI")
 compute_next_item_pcm(theta = 0, bank = bank)
 \dontshow{\}) # examplesIf}
 }

@@ -209,10 +209,16 @@ compute_prob_nrm <- function(theta, a = c(-4, -2, 2, 4), b = c(-4, -2, 2, 4), D 
 #' @examples
 #' eta <- c(-2, 0, 2)
 #' compute_prob_tirt(eta = eta)
-#' # the pair and intercept forms agree when alpha = -gamma / sqrt(psi_i + psi_k)
+#' # the pair and intercept forms agree when
+#' # alpha = -gamma / sqrt(psi_i + psi_k)
 #' # and each beta = lambda / sqrt(psi_i + psi_k)
 #' compute_prob_tirt_pair(eta = eta, gamma = 0.5, lambda_i = 1, lambda_k = 0.2)
-#' compute_prob_tirt_intercept(eta = eta, alpha = -0.5, beta_i = 1, beta_k = 0.2)
+#' compute_prob_tirt_intercept(
+#'   eta = eta,
+#'   alpha = -0.5,
+#'   beta_i = 1,
+#'   beta_k = 0.2
+#' )
 compute_prob_tirt <- function(eta, gamma = 0, lambda = 0.5, psi = 0.5) {
   stats::pnorm((-gamma + lambda * eta) / sqrt(psi))
 }
@@ -263,7 +269,12 @@ compute_prob_tirt_intercept <- function(eta, alpha = 0, beta_i = 0.5, beta_k = 0
 #' @examples
 #' theta <- seq(-4, 4, length.out = 5)
 #' compute_prob_mirt(theta1 = theta, theta2 = theta)
-#' compute_prob_mirt(theta1 = theta, theta2 = theta, a = c(2, 0.5), compensatory = FALSE)
+#' compute_prob_mirt(
+#'   theta1 = theta,
+#'   theta2 = theta,
+#'   a = c(2, 0.5),
+#'   compensatory = FALSE
+#' )
 compute_prob_mirt <- function(theta1, theta2, a = c(1, 1), b = c(0, 0), c = 0, d = 1, D = 1.702, compensatory = TRUE) {
   if (compensatory) {
     z <- D * outer(a[1] * (theta1 - b[1]), a[2] * (theta2 - b[2]), "+")

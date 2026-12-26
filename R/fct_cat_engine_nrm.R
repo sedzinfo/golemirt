@@ -100,7 +100,8 @@
 #'     c("alpha1", "c1", "alpha2", "c2", "alpha3", "c3", "alpha4", "c4")
 #'   )
 #' )
-#' pi_cat <- catR::Pi(th = 0, bank, model = "NRM") # this will work with catR package installed
+#' # this will work with catR package installed
+#' pi_cat <- catR::Pi(th = 0, bank, model = "NRM")
 #' pi <- compute_pi_nrm(theta = 0, bank = bank)
 #' pi_cat
 #' pi
@@ -199,13 +200,26 @@ compute_pi_nrm <- function(theta, bank, D = 1) {
 #'     c("alpha1", "c1", "alpha2", "c2", "alpha3", "c3", "alpha4", "c4")
 #'   )
 #' )
-#' li_catr <- catR::Ii(th = 0, bank, model = "NRM") # this will work with catR package installed
+#' # this will work with catR package installed
+#' li_catr <- catR::Ii(th = 0, bank, model = "NRM")
 #' li <- compute_ii_nrm(theta = 0, bank = bank)
 #' li_catr
 #' li
-#' data.frame(catr = li_catr[[1]], li = li[[1]], equal = li_catr[[1]] == li[[1]])
-#' data.frame(catr = li_catr[[2]], li = li[[2]], equal = li_catr[[2]] == li[[2]])
-#' data.frame(catr = li_catr[[3]], li = li[[3]], equal = li_catr[[3]] == li[[3]])
+#' data.frame(
+#'   catr = li_catr[[1]],
+#'   li = li[[1]],
+#'   equal = li_catr[[1]] == li[[1]]
+#' )
+#' data.frame(
+#'   catr = li_catr[[2]],
+#'   li = li[[2]],
+#'   equal = li_catr[[2]] == li[[2]]
+#' )
+#' data.frame(
+#'   catr = li_catr[[3]],
+#'   li = li[[3]],
+#'   equal = li_catr[[3]] == li[[3]]
+#' )
 compute_ii_nrm <- function(theta, bank, D = 1) {
   bank <- rbind(bank)
   prob <- compute_pi_nrm(theta, bank, D = D)
@@ -264,7 +278,8 @@ compute_ii_nrm <- function(theta, bank, D = 1) {
 #'     c("alpha1", "c1", "alpha2", "c2", "alpha3", "c3", "alpha4", "c4")
 #'   )
 #' )
-#' catR::nextItem(bank, model = "NRM", theta = 0, criterion = "MFI") # with catR installed
+#' # with catR installed
+#' catR::nextItem(bank, model = "NRM", theta = 0, criterion = "MFI")
 #' compute_next_item_nrm(theta = 0, bank = bank)
 compute_next_item_nrm <- function(theta, bank, out = NULL, D = 1, randomesque = 1) {
   bank <- rbind(bank)
@@ -356,7 +371,8 @@ compute_likelihood_nrm <- function(theta, bank, x, D = 1) {
 #'   )
 #' )
 #' response <- c(4, 3, 2, 1, 0)
-#' catR::eapEst(bank, response, model = "NRM") # this will work with catR package installed
+#' # this will work with catR package installed
+#' catR::eapEst(bank, response, model = "NRM")
 #' compute_eap_nrm(bank = bank, x = response)
 compute_eap_nrm <- function(bank, x, D = 1, priorPar = c(0, 1), lower = -4, upper = 4, nqp = 33) {
   g <- function(s) {
@@ -415,7 +431,8 @@ compute_eap_nrm <- function(bank, x, D = 1, priorPar = c(0, 1), lower = -4, uppe
 #'   )
 #' )
 #' response <- c(4, 3, 2, 1, 0)
-#' catR::eapSem(0, bank, response, model = "NRM") # this will work with catR package installed
+#' # this will work with catR package installed
+#' catR::eapSem(0, bank, response, model = "NRM")
 #' compute_eap_se_nrm(theta = 0, bank = bank, x = response)
 compute_eap_se_nrm <- function(theta, bank, x, D = 1, priorPar = c(0, 1), lower = -4, upper = 4, nqp = 33) {
   g <- function(X) {

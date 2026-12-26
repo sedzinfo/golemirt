@@ -139,9 +139,21 @@ compute_pi_rsm <- function(theta, bank, D = 1) {
 #' )
 #' li_catr <- catR::Ii(th = 0, bank, model = "RSM")
 #' li <- compute_ii_rsm(theta = 0, bank = bank)
-#' data.frame(catr = li_catr[[1]], li = li[[1]], equal = li_catr[[1]] == li[[1]])
-#' data.frame(catr = li_catr[[2]], li = li[[2]], equal = li_catr[[2]] == li[[2]])
-#' data.frame(catr = li_catr[[3]], li = li[[3]], equal = li_catr[[3]] == li[[3]])
+#' data.frame(
+#'   catr = li_catr[[1]],
+#'   li = li[[1]],
+#'   equal = li_catr[[1]] == li[[1]]
+#' )
+#' data.frame(
+#'   catr = li_catr[[2]],
+#'   li = li[[2]],
+#'   equal = li_catr[[2]] == li[[2]]
+#' )
+#' data.frame(
+#'   catr = li_catr[[3]],
+#'   li = li[[3]],
+#'   equal = li_catr[[3]] == li[[3]]
+#' )
 compute_ii_rsm <- function(theta, bank, D = 1) {
   bank <- rbind(bank)
   prob <- compute_pi_rsm(theta, bank, D = D)
@@ -187,7 +199,8 @@ compute_ii_rsm <- function(theta, bank, D = 1) {
 #'     c("lambdaj", "delta1", "delta2", "delta3", "delta4")
 #'   )
 #' )
-#' catR::nextItem(bank, model = "RSM", theta = 0, criterion = "MFI") # with catR installed
+#' # with catR installed
+#' catR::nextItem(bank, model = "RSM", theta = 0, criterion = "MFI")
 #' compute_next_item_rsm(theta = 0, bank = bank)
 compute_next_item_rsm <- function(theta, bank, out = NULL, D = 1, randomesque = 1) {
   bank <- rbind(bank)

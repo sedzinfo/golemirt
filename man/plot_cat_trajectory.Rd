@@ -20,7 +20,11 @@ answer; a dashed line marks the standard error at which a scale stops.
 }
 \examples{
 q <- read_questionnaire(file = get_example_questionnaires()[3])
-s <- cat_start(bank = q, scales = c("Openness", "Extraversion"), se_threshold = 0.5)
+s <- cat_start(
+  bank = q,
+  scales = c("Openness", "Extraversion"),
+  se_threshold = 0.5
+)
 while (s$stage == "testing") s <- cat_answer(s = s, answer = sample(1:5, 1))
 plot_cat_trajectory(s = s)
 }

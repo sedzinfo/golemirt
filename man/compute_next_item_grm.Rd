@@ -57,7 +57,8 @@ bank <- matrix(
     c("alphaj", "betaj1", "betaj2", "betaj3", "betaj4")
   )
 )
-catR::nextItem(bank, model = "GRM", theta = 0, criterion = "MFI") # with catR installed
+# with catR installed
+catR::nextItem(bank, model = "GRM", theta = 0, criterion = "MFI")
 compute_next_item_grm(theta = 0, bank = bank)
 \dontshow{\}) # examplesIf}
 }

@@ -45,7 +45,10 @@ the same scale, so the angle of the arrow is true.
 \examples{
 theta <- seq(-4, 4, length.out = 50)
 plot_mirt_contour(
-  theta1 = theta, theta2 = theta, z = compute_prob_mirt(theta1 = theta, theta2 = theta),
-  level = 0.5, arrow = compute_item_vector()
+  theta1 = theta,
+  theta2 = theta,
+  z = compute_prob_mirt(theta1 = theta, theta2 = theta),
+  level = 0.5,
+  arrow = compute_item_vector()
 )
 }

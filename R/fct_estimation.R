@@ -184,7 +184,10 @@ compute_loglik_rasch <- function(theta, responses, b) {
 #' @export
 #'
 #' @examples
-#' nr <- compute_newton_raphson_rasch(responses = generate_response_pattern(score = 2), iterations = 5)
+#' nr <- compute_newton_raphson_rasch(
+#'   responses = generate_response_pattern(score = 2),
+#'   iterations = 5
+#' )
 #' nr$steps[, c("start", "end")]
 compute_newton_raphson_rasch <- function(responses, b = c(-1.90, -0.60, -0.25, 0.30, 0.45), start = 0, iterations = 1,
                                  theta = seq(-6, 6, by = 0.001)) {

@@ -106,10 +106,18 @@ plot_tirt <- function(eta, p) {
 #'
 #' @examples
 #' theta <- seq(-4, 4, length.out = 50)
-#' plot_mirt_surface(theta1 = theta, theta2 = theta, z = compute_prob_mirt(theta1 = theta, theta2 = theta))
 #' plot_mirt_surface(
-#'   theta1 = theta, theta2 = theta, z = compute_info_mirt(theta1 = theta, theta2 = theta),
-#'   zlab = "Information", zrange = NULL, eye = list(x = -1.5, y = 1.5, z = 1.5)
+#'   theta1 = theta,
+#'   theta2 = theta,
+#'   z = compute_prob_mirt(theta1 = theta, theta2 = theta)
+#' )
+#' plot_mirt_surface(
+#'   theta1 = theta,
+#'   theta2 = theta,
+#'   z = compute_info_mirt(theta1 = theta, theta2 = theta),
+#'   zlab = "Information",
+#'   zrange = NULL,
+#'   eye = list(x = -1.5, y = 1.5, z = 1.5)
 #' )
 plot_mirt_surface <- function(theta1, theta2, z, xlab = NULL, ylab = NULL, zlab = "P(Y=1)",
                               zrange = c(0, 1), eye = list(x = 1.5, y = -1.5, z = 1.5)) {
@@ -155,8 +163,11 @@ plot_mirt_surface <- function(theta1, theta2, z, xlab = NULL, ylab = NULL, zlab 
 #' @examples
 #' theta <- seq(-4, 4, length.out = 50)
 #' plot_mirt_contour(
-#'   theta1 = theta, theta2 = theta, z = compute_prob_mirt(theta1 = theta, theta2 = theta),
-#'   level = 0.5, arrow = compute_item_vector()
+#'   theta1 = theta,
+#'   theta2 = theta,
+#'   z = compute_prob_mirt(theta1 = theta, theta2 = theta),
+#'   level = 0.5,
+#'   arrow = compute_item_vector()
 #' )
 plot_mirt_contour <- function(theta1, theta2, z, nlevels = 10, level = NULL, arrow = NULL,
                               xlab = NULL, ylab = NULL) {
@@ -219,7 +230,10 @@ plot_mirt_contour <- function(theta1, theta2, z, nlevels = 10, level = NULL, arr
 #' @export
 #'
 #' @examples
-#' nr <- compute_newton_raphson_rasch(responses = generate_response_pattern(score = 2), iterations = 2)
+#' nr <- compute_newton_raphson_rasch(
+#'   responses = generate_response_pattern(score = 2),
+#'   iterations = 2
+#' )
 #' plot_newton_raphson(nr = nr)
 plot_newton_raphson <- function(nr) {
   step <- nr$steps[nrow(nr$steps), ]
@@ -290,7 +304,9 @@ plot_newton_raphson <- function(nr) {
 #' set.seed(1)
 #' theta <- seq(-3, 3, length.out = 50)
 #' responses <- simulate_responses(theta = theta, a = 1, b = -0.5)
-#' plot_loglik_surface(loglik = compute_loglik_surface(responses = responses, theta = theta))
+#' plot_loglik_surface(
+#'   loglik = compute_loglik_surface(responses = responses, theta = theta)
+#' )
 plot_loglik_surface <- function(loglik, a = attr(loglik, "a"), b = attr(loglik, "b")) {
   top <- compute_surface_maximum(loglik, a, b)
   plotly::plot_ly() |>
@@ -543,7 +559,11 @@ plot_eap_combined <- function(estimate) {
 #'
 #' @examples
 #' q <- read_questionnaire(file = get_example_questionnaires()[3])
-#' s <- cat_start(bank = q, scales = c("Openness", "Extraversion"), se_threshold = 0.5)
+#' s <- cat_start(
+#'   bank = q,
+#'   scales = c("Openness", "Extraversion"),
+#'   se_threshold = 0.5
+#' )
 #' while (s$stage == "testing") s <- cat_answer(s = s, answer = sample(1:5, 1))
 #' plot_cat_trajectory(s = s)
 plot_cat_trajectory <- function(s) {
