@@ -72,7 +72,8 @@ bank <- matrix(
     c("alphaj", "bj", "c1", "c2", "c3", "c4")
   )
 )
-catR::nextItem(bank, model = "MGRM", theta = 0, criterion = "MFI") # with catR installed
+# with catR installed
+catR::nextItem(bank, model = "MGRM", theta = 0, criterion = "MFI")
 #> $item
 #> [1] 5
 #> 

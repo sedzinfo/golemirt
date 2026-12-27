@@ -34,10 +34,16 @@ Other questionnaire:
 
 ``` r
 get_example_questionnaires()
-#>                                                                IPIP-50 Big Five · RSM                                                                IPIP-50 Big Five · PCM 
-#>  "/tmp/RtmphyFpHK/temp_libpath250f55fa4d4fa/golemirt/extdata/examples/ipip50_rsm.csv"  "/tmp/RtmphyFpHK/temp_libpath250f55fa4d4fa/golemirt/extdata/examples/ipip50_pcm.csv" 
-#>                                                                IPIP-50 Big Five · GRM                                                               IPIP-50 Big Five · MGRM 
-#>  "/tmp/RtmphyFpHK/temp_libpath250f55fa4d4fa/golemirt/extdata/examples/ipip50_grm.csv" "/tmp/RtmphyFpHK/temp_libpath250f55fa4d4fa/golemirt/extdata/examples/ipip50_mgrm.csv" 
-#>                                                                   SAT12 Science · 3PL                                                                   SAT12 Science · NRM 
-#>   "/tmp/RtmphyFpHK/temp_libpath250f55fa4d4fa/golemirt/extdata/examples/sat12_3pl.csv"   "/tmp/RtmphyFpHK/temp_libpath250f55fa4d4fa/golemirt/extdata/examples/sat12_nrm.csv" 
+#>                                                                                            IPIP-50 Big Five · RSM 
+#>  "C:/Users/dzach/AppData/Local/Temp/Rtmp0g0qTE/temp_libpathf288332973f0/golemirt/extdata/examples/ipip50_rsm.csv" 
+#>                                                                                            IPIP-50 Big Five · PCM 
+#>  "C:/Users/dzach/AppData/Local/Temp/Rtmp0g0qTE/temp_libpathf288332973f0/golemirt/extdata/examples/ipip50_pcm.csv" 
+#>                                                                                            IPIP-50 Big Five · GRM 
+#>  "C:/Users/dzach/AppData/Local/Temp/Rtmp0g0qTE/temp_libpathf288332973f0/golemirt/extdata/examples/ipip50_grm.csv" 
+#>                                                                                           IPIP-50 Big Five · MGRM 
+#> "C:/Users/dzach/AppData/Local/Temp/Rtmp0g0qTE/temp_libpathf288332973f0/golemirt/extdata/examples/ipip50_mgrm.csv" 
+#>                                                                                               SAT12 Science · 3PL 
+#>   "C:/Users/dzach/AppData/Local/Temp/Rtmp0g0qTE/temp_libpathf288332973f0/golemirt/extdata/examples/sat12_3pl.csv" 
+#>                                                                                               SAT12 Science · NRM 
+#>   "C:/Users/dzach/AppData/Local/Temp/Rtmp0g0qTE/temp_libpathf288332973f0/golemirt/extdata/examples/sat12_nrm.csv" 
 ```

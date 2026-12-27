@@ -87,21 +87,33 @@ li
 #> $d2Ii
 #> [1] -0.017899929 -0.009943397 -0.088159546 -0.013383447 -0.030594294
 #> 
-data.frame(catr = li_catr[[1]], li = li[[1]], equal = li_catr[[1]] == li[[1]])
+data.frame(
+  catr = li_catr[[1]],
+  li = li[[1]],
+  equal = li_catr[[1]] == li[[1]]
+)
 #>        catr        li equal
 #> 1 0.4620661 0.4620661  TRUE
 #> 2 0.2278655 0.2278655  TRUE
 #> 3 0.8510921 0.8510921  TRUE
 #> 4 0.3159488 0.3159488  TRUE
 #> 5 1.2588474 1.2588474  TRUE
-data.frame(catr = li_catr[[2]], li = li[[2]], equal = li_catr[[2]] == li[[2]])
+data.frame(
+  catr = li_catr[[2]],
+  li = li[[2]],
+  equal = li_catr[[2]] == li[[2]]
+)
 #>            catr            li equal
 #> 1 -0.0194951744 -0.0194951744  TRUE
 #> 2  0.0004109951  0.0004109951  TRUE
 #> 3  0.0378161857  0.0378161857  TRUE
 #> 4 -0.0138745338 -0.0138745338  TRUE
 #> 5 -0.0527449600 -0.0527449600  TRUE
-data.frame(catr = li_catr[[3]], li = li[[3]], equal = li_catr[[3]] == li[[3]])
+data.frame(
+  catr = li_catr[[3]],
+  li = li[[3]],
+  equal = li_catr[[3]] == li[[3]]
+)
 #>           catr           li equal
 #> 1 -0.017899929 -0.017899929  TRUE
 #> 2 -0.009943397 -0.009943397  TRUE

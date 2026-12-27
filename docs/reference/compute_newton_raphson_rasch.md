@@ -61,7 +61,10 @@ Theory*. New York: Guilford Press.
 ## Examples
 
 ``` r
-nr <- compute_newton_raphson_rasch(responses = generate_response_pattern(score = 2), iterations = 5)
+nr <- compute_newton_raphson_rasch(
+  responses = generate_response_pattern(score = 2),
+  iterations = 5
+)
 nr$steps[, c("start", "end")]
 #>        start        end
 #> 1  0.0000000 -0.8340437

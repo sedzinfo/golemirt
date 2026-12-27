@@ -78,7 +78,8 @@ bank <- matrix(
   )
 )
 response <- c(4, 3, 2, 1, 0)
-catR::eapEst(bank, response, model = "NRM") # this will work with catR package installed
+# this will work with catR package installed
+catR::eapEst(bank, response, model = "NRM")
 #> [1] 0.3310536
 compute_eap_nrm(bank = bank, x = response)
 #> [1] 0.3310536

@@ -125,7 +125,8 @@ bank <- matrix(
     c("alpha1", "c1", "alpha2", "c2", "alpha3", "c3", "alpha4", "c4")
   )
 )
-pi_cat <- catR::Pi(th = 0, bank, model = "NRM") # this will work with catR package installed
+# this will work with catR package installed
+pi_cat <- catR::Pi(th = 0, bank, model = "NRM")
 pi <- compute_pi_nrm(theta = 0, bank = bank)
 pi_cat
 #> $Pi

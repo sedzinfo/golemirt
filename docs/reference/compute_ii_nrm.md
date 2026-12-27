@@ -77,7 +77,8 @@ bank <- matrix(
     c("alpha1", "c1", "alpha2", "c2", "alpha3", "c3", "alpha4", "c4")
   )
 )
-li_catr <- catR::Ii(th = 0, bank, model = "NRM") # this will work with catR package installed
+# this will work with catR package installed
+li_catr <- catR::Ii(th = 0, bank, model = "NRM")
 li <- compute_ii_nrm(theta = 0, bank = bank)
 li_catr
 #> $Ii
@@ -102,21 +103,33 @@ li
 #> $d3Ii
 #> [1] -0.01432536 -0.35685103  0.16250230 -0.80383781  0.49688954
 #> 
-data.frame(catr = li_catr[[1]], li = li[[1]], equal = li_catr[[1]] == li[[1]])
+data.frame(
+  catr = li_catr[[1]],
+  li = li[[1]],
+  equal = li_catr[[1]] == li[[1]]
+)
 #>        catr        li equal
 #> 1 0.5509014 0.5509014  TRUE
 #> 2 0.6793970 0.6793970  TRUE
 #> 3 0.4151954 0.4151954  TRUE
 #> 4 0.5674988 0.5674988  TRUE
 #> 5 0.5029803 0.5029803  TRUE
-data.frame(catr = li_catr[[2]], li = li[[2]], equal = li_catr[[2]] == li[[2]])
+data.frame(
+  catr = li_catr[[2]],
+  li = li[[2]],
+  equal = li_catr[[2]] == li[[2]]
+)
 #>          catr          li equal
 #> 1  0.03268822  0.03268822  TRUE
 #> 2  0.11239248  0.11239248  TRUE
 #> 3 -0.06326216 -0.06326216  TRUE
 #> 4  0.22564642  0.22564642  TRUE
 #> 5  0.28274374  0.28274374  TRUE
-data.frame(catr = li_catr[[3]], li = li[[3]], equal = li_catr[[3]] == li[[3]])
+data.frame(
+  catr = li_catr[[3]],
+  li = li[[3]],
+  equal = li_catr[[3]] == li[[3]]
+)
 #>         catr         li equal
 #> 1 -0.1263039 -0.1263039  TRUE
 #> 2 -0.2779506 -0.2779506  TRUE

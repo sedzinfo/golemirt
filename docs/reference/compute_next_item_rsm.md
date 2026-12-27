@@ -62,7 +62,8 @@ bank <- matrix(
     c("lambdaj", "delta1", "delta2", "delta3", "delta4")
   )
 )
-catR::nextItem(bank, model = "RSM", theta = 0, criterion = "MFI") # with catR installed
+# with catR installed
+catR::nextItem(bank, model = "RSM", theta = 0, criterion = "MFI")
 #> $item
 #> [1] 4
 #> 

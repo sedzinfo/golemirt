@@ -70,21 +70,33 @@ bank <- matrix(
 )
 li_catr <- catR::Ii(th = 0, bank, model = "RSM")
 li <- compute_ii_rsm(theta = 0, bank = bank)
-data.frame(catr = li_catr[[1]], li = li[[1]], equal = li_catr[[1]] == li[[1]])
+data.frame(
+  catr = li_catr[[1]],
+  li = li[[1]],
+  equal = li_catr[[1]] == li[[1]]
+)
 #>        catr        li equal
 #> 1 1.5020380 1.5020380  TRUE
 #> 2 2.7204563 2.7204563  TRUE
 #> 3 0.1074066 0.1074066  TRUE
 #> 4 3.0614345 3.0614345  TRUE
 #> 5 2.9586254 2.9586254  TRUE
-data.frame(catr = li_catr[[2]], li = li[[2]], equal = li_catr[[2]] == li[[2]])
+data.frame(
+  catr = li_catr[[2]],
+  li = li[[2]],
+  equal = li_catr[[2]] == li[[2]]
+)
 #>         catr         li equal
 #> 1 -3.4082073 -3.4082073  TRUE
 #> 2 -3.1953574 -3.1953574  TRUE
 #> 3  0.2460444  0.2460444  TRUE
 #> 4  1.3208770  1.3208770  TRUE
 #> 5  2.2026497  2.2026497  TRUE
-data.frame(catr = li_catr[[3]], li = li[[3]], equal = li_catr[[3]] == li[[3]])
+data.frame(
+  catr = li_catr[[3]],
+  li = li[[3]],
+  equal = li_catr[[3]] == li[[3]]
+)
 #>         catr         li equal
 #> 1   4.883722   4.883722  TRUE
 #> 2  -8.992374  -8.992374  TRUE

@@ -84,7 +84,8 @@ bank <- matrix(
   )
 )
 response <- c(4, 3, 2, 1, 0)
-catR::eapSem(0, bank, response, model = "NRM") # this will work with catR package installed
+# this will work with catR package installed
+catR::eapSem(0, bank, response, model = "NRM")
 #> [1] 0.6111826
 compute_eap_se_nrm(theta = 0, bank = bank, x = response)
 #> [1] 0.6111826
