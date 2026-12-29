@@ -41,6 +41,20 @@ test_that("a subtitle goes on a second, smaller line of the title, with room abo
   expect_equal(built$layout$margin$t, 60)
 })
 
+test_that("the combined chart has its title, note and two texts above the plot, clear of the curves", {
+  estimate <- compute_eap_map(responses = generate_response_pattern(score = 2))
+  built <- plotly::plotly_build(plot_eap_combined(estimate = estimate))$x
+  texts <- built$layout$annotations
+  expect_equal(vapply(texts, function(text) text$text, ""), c("Posterior Mean = -0.23", "Prior Mean = 0"))
+  # they start at the left end of the x axis and stop at its right end: a phone cut off the second
+  expect_equal(vapply(texts, function(text) text$x, 0), built$layout$xaxis$range)
+  expect_equal(vapply(texts, function(text) text$xanchor, ""), c("left", "right"))
+  # on top of the plot, whose height goes from 0 to 1 on paper
+  expect_equal(vapply(texts, function(text) c(text$yref, text$y, text$yanchor), rep("", 3))[, 1], c("paper", "1", "bottom"))
+  expect_equal(texts[[1]][c("yref", "y", "yanchor")], texts[[2]][c("yref", "y", "yanchor")])
+  expect_equal(built$layout$margin$t, 80)
+})
+
 test_that("the contour plot draws the halfway line and the item vector only when they fit", {
   with <- plotly::plotly_build(plot_mirt_contour(grid, grid, compute_prob_mirt(grid, grid), level = 0.5, arrow = compute_item_vector()))$x
   expect_length(with$data, 2)

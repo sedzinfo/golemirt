@@ -513,33 +513,41 @@ plot_posterior <- function(estimate) {
     )
 }
 ##########################################################################################
-#
+# PLOT PRIOR, LIKELIHOOD AND POSTERIOR
 ##########################################################################################
 #' @rdname plot_prior
 #' @export
 plot_eap_combined <- function(estimate) {
   x <- estimate$x
-  plotly::plot_ly() |>
+  p <- plotly::plot_ly() |>
     plotly::add_lines(x = x, y = estimate$prior, line = list(color = "red"), name = "Prior") |>
     plotly::add_lines(x = x, y = estimate$likelihood, line = list(color = "blue"), name = "Likelihood") |>
     plotly::add_lines(x = x, y = 5 * estimate$posterior, line = list(color = "black"), name = "Posterior") |>
     plotly::layout(
       title = "Prior, Likelihood, and Posterior Distributions<br><sup>Note: Posterior distribution is rescaled for comparability!</sup>",
+      # room above the plot for the title, its note and the two texts below
+      margin = list(t = 80),
       legend = list(title = list(text = "Distribution")),
       xaxis = list(title = "X<sub>r</sub>", range = c(-4, 4)),
       yaxis = list(title = "f(X<sub>r</sub>)", range = c(0, 0.20)),
-      shapes = list(generate_vline_shape(estimate$prior_mean, "red", "dash"), generate_vline_shape(estimate$eap, "black", "dash")),
+      shapes = list(
+        generate_vline_shape(x = estimate$prior_mean, color = "red", dash = "dash"),
+        generate_vline_shape(x = estimate$eap, color = "black", dash = "dash")
+      ),
+      # above the plot, clear of the curves. One text starts at the left end of the x axis and the
+      # other stops at its right end, so a phone does not cut them off
       annotations = list(
         list(
-          x = -3.5, y = 0.2, yanchor = "top", showarrow = FALSE, font = list(color = "black"),
-          text = paste("Posterior Mean =", round(estimate$eap, 2))
+          x = -4, xanchor = "left", yref = "paper", y = 1, yanchor = "bottom", showarrow = FALSE,
+          font = list(color = "black"), text = paste("Posterior Mean =", round(estimate$eap, 2))
         ),
         list(
-          x = 3.5, y = 0.2, yanchor = "top", showarrow = FALSE, font = list(color = "red"),
-          text = paste("Prior Mean =", estimate$prior_mean)
+          x = 4, xanchor = "right", yref = "paper", y = 1, yanchor = "bottom", showarrow = FALSE,
+          font = list(color = "red"), text = paste("Prior Mean =", estimate$prior_mean)
         )
       )
     )
+  return(p)
 }
 ##########################################################################################
 # CAT
